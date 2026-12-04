@@ -37,6 +37,9 @@ body.mode-tcg #traveler{display:none}
 .cg-tile:active{transform:scale(.97)}
 .cg-pic{position:relative;border-radius:16px;margin:-2px -4px 6px;background:color-mix(in srgb,var(--cc) 16%,var(--card))}
 .cg-pic .cg-art{display:block;width:100%;height:auto}
+.cg-ph{display:block}
+.cg-ph.on{display:flex;align-items:center;justify-content:center;aspect-ratio:6/5;padding:6px}
+.cg-ph img{display:block;max-width:100%;max-height:100%;object-fit:contain;border-radius:10px;box-shadow:0 6px 14px -8px rgba(93,55,19,.55)}
 .cg-q{position:absolute;right:8px;top:8px;font:800 11px/1 var(--mono);font-style:normal;background:var(--card);color:var(--brown);border-radius:999px;padding:4px 7px}
 .cg-tn{font-size:13px;font-weight:700;color:var(--brown);line-height:1.4;min-height:2.8em;margin-bottom:2px}
 .cg-tp{display:flex;justify-content:space-between;align-items:baseline;font-size:11px;color:var(--mut)}

@@ -67,4 +67,5 @@
 - **帳本本體是弟弟的 repo `hic003cih/card-ledger`**（11/12 轉過去；自己的 GitHub Pages 網站＋`cards.json`）。記帳、補原價行情、預算（`funds`）、改帳本版面都在那個 repo 做，規則在它的 `CLAUDE.md`。
 - **安全規則**：家的旅程**只讀 card-ledger 的 `cards.json`，絕不載入那邊的 js/css**（外部程式在這個網域會讀得到 localStorage 的 GitHub Token）。`cards.js` 輸出外部資料一律經 `esc()`／`num()`。
 - 資料來源寫在 `index.html` 的 `window.CARDS_SRC`，依序嘗試：① `{gh:"hic003cih/card-ledger/cards.json"}` 用這支手機的 gh_token 走 GitHub API（弟弟把 repo 設成私人、Chang 是協作者；Token 要能讀協作者的 repo 才會成功）→ ② 私有庫 `family-dividend-data/cards.json` 副本（11/25 加的；Chang 的 Token 讀不到弟弟的私人 repo，實際上是讀這份）→ ③ 弟弟 repo 的 raw（公開時才有效）→ ④ 本 repo 的 `data/cards.json` 舊備份（11/11，不再更新）。**每次在 card-ledger 記帳或改帳後，要把同一份 `cards.json` 複製到 `family-dividend-data/cards.json` 一起推（兩邊更新）**，不然收藏分頁看不到。購買紀錄下方會顯示這次讀的是哪一份。
+- **實物照片（12/5）**：品項可有 `photo`（例 `photos/bn-1204-hh.jpg`，弟弟自己拍的，不放網路照片）。照片跟 `cards.json` 放在同一個來源的 `photos/`：私人 repo 用 Token 走 API 讀成 blob，捲到附近才讀、不存快取，讀不到留示意圖。記帳加照片時，`photos/` 也要複製到 `family-dividend-data/photos/` 一起推。照片不要 commit 進本 repo。
 - 金額預設換成台幣顯示（可切 NT$／US$），匯率讀 open.er-api.com、讀不到用備用值；「原價／貴／超過上限」一律用美元依 `rule` 算。預算進度條讀 `funds`。

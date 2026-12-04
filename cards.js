@@ -29,7 +29,7 @@ const vt = v => v.c === "over" ? "超過上限 +" + money(v.d) : v.c === "warn" 
 const CAT = { pokemon: "寶可夢", nba: "NBA 卡", lorcana: "Lorcana", misc: "雜支" };
 const CATC = { pokemon: "#E8A33A", nba: "#4A80B8", lorcana: "#8A6CC9", misc: "#BFAF8E" };
 
-let C = null, loading = null, filt = "all", SRC_USED = "";
+let C = null, loading = null, filt = "all", SRC_USED = "", SRC_OBJ = null;
 
 async function load(){
   if (C) return C;
@@ -46,7 +46,7 @@ async function load(){
     const u = String(src && src.url || src);
     return fetch(u + (u.includes("?") ? "&" : "?") + "t=" + Date.now(), { cache: "no-store" }).then(json);
   };
-  const tryAll = SRC.reduce((p, src) => p.catch(() => get(src).then(j => { SRC_USED = (src && src.label) || ""; return j; })), Promise.reject());
+  const tryAll = SRC.reduce((p, src) => p.catch(() => get(src).then(j => { SRC_USED = (src && src.label) || ""; SRC_OBJ = src; return j; })), Promise.reject());
   if (!loading) loading = tryAll
     .then(j => (C = j))
     .catch(e => { loading = null; throw e; });
@@ -111,6 +111,47 @@ const ART = {
     <path d="M24 50h72M42 32v52M78 32v52" stroke="#E0B23A" stroke-width="3.5"/><rect x="54" y="45" width="12" height="13" rx="2" fill="#E0B23A" stroke="#5D3713" stroke-width="1.6"/>
     <path d="M60 14l7 8-7 8-7-8z" fill="#8A6CC9" stroke="#5D3713" stroke-width="1.6"/>${spark(80, 20, 4, "#E8A33A")}${spark(40, 22, 3, "#8A6CC9")}`
 };
+/* ── 實物照片（12/5）：品項有 photo（例 photos/bn-1204-hh.jpg，弟弟自己拍的）就換成照片 ──
+   照片跟 cards.json 放在同一個來源：私人 repo 用 Token 走 API 讀成 blob；一般網址就用同資料夾的相對路徑。
+   捲到附近才讀（不預抓、不存快取），讀不到就留著示意圖。 */
+const PH_OK = p => typeof p === "string" && /^photos\/[\w.-]+\.(jpe?g|png|webp)$/i.test(p);
+const phCache = {};
+function phURL(p){
+  if (phCache[p]) return phCache[p];
+  const src = SRC_OBJ;
+  let job;
+  if (src && src.gh) {
+    const tk = ls.get("gh_token");
+    const [o, r, ...f] = String(src.gh).split("/"); f.pop();
+    const path = [...f, ...p.split("/")].map(encodeURIComponent).join("/");
+    job = !tk ? Promise.reject(new Error("NOTOKEN")) :
+      fetch(`https://api.github.com/repos/${o}/${r}/contents/${path}`, { headers: { "Accept": "application/vnd.github.raw", "Authorization": "Bearer " + tk }, cache: "no-store" })
+        .then(x => { if (!x.ok) throw new Error("HTTP " + x.status); return x.blob(); }).then(b => URL.createObjectURL(b));
+  } else if (src) {
+    const u = String(src.url || src); job = Promise.resolve(u.slice(0, u.lastIndexOf("/") + 1) + p);
+  } else job = Promise.reject(new Error("NOSRC"));
+  phCache[p] = job.catch(e => { delete phCache[p]; throw e; });
+  return phCache[p];
+}
+function pic(it){
+  return PH_OK(it.photo) ? `<span class="cg-ph" data-ph="${esc(it.photo)}" data-name="${esc(it.name)}">${art(it)}</span>` : art(it);
+}
+let phObs = null;
+function hydratePhotos(box){
+  const show = el => {
+    const p = el.dataset.ph; if (!PH_OK(p)) return;
+    phURL(p).then(u => {
+      const img = new Image(); img.alt = el.dataset.name || ""; img.decoding = "async";
+      img.onload = () => { el.classList.add("on"); el.replaceChildren(img); };
+      img.src = u;
+    }).catch(() => {});                                            // 讀不到就留示意圖
+  };
+  const els = box.querySelectorAll(".cg-ph[data-ph]");
+  if (!("IntersectionObserver" in window)) { els.forEach(show); return; }
+  if (phObs) phObs.disconnect();
+  phObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { phObs.unobserve(e.target); show(e.target); } }), { rootMargin: "300px" });
+  els.forEach(el => phObs.observe(el));
+}
 function art(it){
   const f = ART[it.kind] || ART.collection;
   return `<svg viewBox="0 0 120 100" class="cg-art" aria-hidden="true"><ellipse cx="60" cy="88" rx="44" ry="6" fill="#5D3713" opacity=".08"/>${f()}</svg>`;
@@ -178,7 +219,7 @@ function renderShelf(c, all){
     <div class="cg-grid">${list.map(x => {
       const up = x.market != null ? ct(x.market) - ct(x.paid) : null;
       return `<button class="cg-tile" data-k="${esc(x.r.id)}-${x.i}">
-        <div class="cg-pic" style="--cc:${CATC[x.cat]}">${art(x)}${num(x.qty) > 1 ? `<i class="cg-q">×${num(x.qty)}</i>` : ""}</div>
+        <div class="cg-pic" style="--cc:${CATC[x.cat]}">${pic(x)}${num(x.qty) > 1 ? `<i class="cg-q">×${num(x.qty)}</i>` : ""}</div>
         <div class="cg-tn">${esc(x.name)}</div>
         <div class="cg-tp"><span>實付</span><b>${money(ct(x.paid))}</b></div>
         <div class="cg-tp"><span>黃牛價</span><b class="${up == null ? "q" : up >= 0 ? "g" : "cg-red"}">${x.market != null ? money(ct(x.market)) : "?"}</b></div>
@@ -191,7 +232,8 @@ function renderShelf(c, all){
           ${x.market_src ? `<p>黃牛價：${esc(x.market_src)}</p>` : ""}${x.note ? `<p>${esc(x.note)}</p>` : ""}
         </div>
       </button>`; }).join("")}</div>
-    <div class="note">點卡片看原價、上限和備註。圖是示意，不是實際商品照片。</div>`;
+    <div class="note">點卡片看原價、上限和備註。有照片的是弟弟自己拍的實物；沒照片的是示意圖。</div>`;
+  hydratePhotos($("cgShelfBox"));
 }
 
 /* ── 購買紀錄 ── */
