@@ -29,9 +29,9 @@
   ],
   "weeks": 3,
   "px_first": 63.6,
-  "px_last": 33.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -46.9
+  "px_last": 31.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -51.1
  },
  "3624": {
   "name": "光頡",
@@ -63,9 +63,9 @@
   ],
   "weeks": 3,
   "px_first": 134.0,
-  "px_last": 101.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -24.3
+  "px_last": 91.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -31.7
  },
  "6861": {
   "name": "睿生光電",
@@ -90,9 +90,9 @@
   ],
   "weeks": 2,
   "px_first": 273.0,
-  "px_last": 158.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -42.1
+  "px_last": 146.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -46.5
  },
  "7717": {
   "name": "萊德光電-KY",
@@ -124,9 +124,9 @@
   ],
   "weeks": 3,
   "px_first": 608.0,
-  "px_last": 665.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 9.4
+  "px_last": 660.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 8.6
  },
  "6525": {
   "name": "捷敏-KY",
@@ -134,8 +134,8 @@
   "status": "排除",
   "reason": "功率封測但營收以消費性/PC/工業為主，AI 未單列；產能在上海/合肥",
   "history": [],
-  "px_last": 102.5,
-  "px_last_date": "2026-12-07"
+  "px_last": 94.1,
+  "px_last_date": "2026-12-08"
  },
  "2342": {
   "name": "茂矽",
@@ -143,8 +143,8 @@
   "status": "觀察",
   "reason": "高壓矽基 MOSFET/IGBT 代工（單一來源）；營收未動",
   "history": [],
-  "px_last": 31.55,
-  "px_last_date": "2026-12-07"
+  "px_last": 29.25,
+  "px_last_date": "2026-12-08"
  },
  "7744": {
   "name": "崴寶",
@@ -176,9 +176,9 @@
   ],
   "weeks": 3,
   "px_first": 534.0,
-  "px_last": 414.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -22.4
+  "px_last": 396.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -25.7
  },
  "1316": {
   "name": "上曜",
@@ -209,9 +209,9 @@
   ],
   "weeks": 3,
   "px_first": 10.6,
-  "px_last": 8.54,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.4
+  "px_last": 8.27,
+  "px_last_date": "2026-12-08",
+  "ret_since": -22.0
  },
  "1340": {
   "name": "勝悅-KY",
@@ -242,9 +242,9 @@
   ],
   "weeks": 3,
   "px_first": 5.25,
-  "px_last": 4.06,
-  "px_last_date": "2026-12-07",
-  "ret_since": -22.7
+  "px_last": 4.11,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.7
  },
  "1342": {
   "name": "八貫",
@@ -261,9 +261,9 @@
   ],
   "weeks": 1,
   "px_first": 101.0,
-  "px_last": 95.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -5.8
+  "px_last": 92.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -8.8
  },
  "1416": {
   "name": "廣豐",
@@ -294,9 +294,9 @@
   ],
   "weeks": 3,
   "px_first": 11.5,
-  "px_last": 17.75,
-  "px_last_date": "2026-12-07",
-  "ret_since": 54.3
+  "px_last": 17.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 47.8
  },
  "1617": {
   "name": "榮星",
@@ -313,9 +313,9 @@
   ],
   "weeks": 1,
   "px_first": 20.15,
-  "px_last": 16.85,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.4
+  "px_last": 15.85,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.3
  },
  "1714": {
   "name": "和桐",
@@ -346,9 +346,9 @@
   ],
   "weeks": 3,
   "px_first": 15.8,
-  "px_last": 13.05,
-  "px_last_date": "2026-12-07",
-  "ret_since": -17.4
+  "px_last": 12.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -20.3
  },
  "1785": {
   "name": "光洋科",
@@ -379,9 +379,9 @@
   ],
   "weeks": 3,
   "px_first": 96.5,
-  "px_last": 82.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -15.0
+  "px_last": 76.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": -20.3
  },
  "1799": {
   "name": "易威",
@@ -412,9 +412,9 @@
   ],
   "weeks": 3,
   "px_first": 28.8,
-  "px_last": 23.15,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.6
+  "px_last": 25.45,
+  "px_last_date": "2026-12-08",
+  "ret_since": -11.6
  },
  "2025": {
   "name": "千興",
@@ -445,9 +445,9 @@
   ],
   "weeks": 3,
   "px_first": 12.65,
-  "px_last": 9.51,
-  "px_last_date": "2026-12-07",
-  "ret_since": -24.8
+  "px_last": 9.28,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.6
  },
  "2027": {
   "name": "大成鋼",
@@ -478,9 +478,9 @@
   ],
   "weeks": 3,
   "px_first": 46.6,
-  "px_last": 46.35,
-  "px_last_date": "2026-12-07",
-  "ret_since": -0.5
+  "px_last": 46.25,
+  "px_last_date": "2026-12-08",
+  "ret_since": -0.8
  },
  "2073": {
   "name": "雄順",
@@ -505,7 +505,7 @@
   "weeks": 2,
   "px_first": 25.9,
   "px_last": 25.45,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -1.7
  },
  "2101": {
@@ -530,9 +530,9 @@
   ],
   "weeks": 2,
   "px_first": 30.05,
-  "px_last": 26.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -10.8
+  "px_last": 26.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -13.1
  },
  "2237": {
   "name": "華德動能-創",
@@ -548,8 +548,8 @@
    }
   ],
   "weeks": 1,
-  "px_last": 19.25,
-  "px_last_date": "2026-12-07"
+  "px_last": 18.6,
+  "px_last_date": "2026-12-08"
  },
  "2241": {
   "name": "艾姆勒",
@@ -566,9 +566,9 @@
   ],
   "weeks": 1,
   "px_first": 43.65,
-  "px_last": 29.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -32.6
+  "px_last": 27.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -38.1
  },
  "2248": {
   "name": "華勝-KY",
@@ -585,9 +585,9 @@
   ],
   "weeks": 1,
   "px_first": 61.9,
-  "px_last": 57.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -7.6
+  "px_last": 55.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": -9.9
  },
  "2302": {
   "name": "麗正",
@@ -618,9 +618,9 @@
   ],
   "weeks": 3,
   "px_first": 45.75,
-  "px_last": 32.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -29.4
+  "px_last": 29.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -35.5
  },
  "2316": {
   "name": "楠梓電",
@@ -637,9 +637,9 @@
   ],
   "weeks": 1,
   "px_first": 159.0,
-  "px_last": 131.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -17.3
+  "px_last": 118.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -25.5
  },
  "2347": {
   "name": "聯強",
@@ -670,9 +670,9 @@
   ],
   "weeks": 3,
   "px_first": 94.5,
-  "px_last": 72.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -23.0
+  "px_last": 71.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -24.3
  },
  "2357": {
   "name": "華碩",
@@ -689,9 +689,9 @@
   ],
   "weeks": 1,
   "px_first": 958.0,
-  "px_last": 798.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.7
+  "px_last": 750.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.7
  },
  "2369": {
   "name": "菱生",
@@ -708,9 +708,9 @@
   ],
   "weeks": 1,
   "px_first": 31.65,
-  "px_last": 23.55,
-  "px_last_date": "2026-12-07",
-  "ret_since": -25.6
+  "px_last": 22.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -29.9
  },
  "2374": {
   "name": "佳能",
@@ -727,9 +727,9 @@
   ],
   "weeks": 1,
   "px_first": 66.1,
-  "px_last": 47.05,
-  "px_last_date": "2026-12-07",
-  "ret_since": -28.8
+  "px_last": 44.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -32.5
  },
  "2388": {
   "name": "威盛",
@@ -746,9 +746,9 @@
   ],
   "weeks": 1,
   "px_first": 70.8,
-  "px_last": 51.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -27.8
+  "px_last": 48.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": -30.9
  },
  "2395": {
   "name": "研華",
@@ -779,9 +779,9 @@
   ],
   "weeks": 3,
   "px_first": 701.0,
-  "px_last": 616.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -12.1
+  "px_last": 605.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -13.7
  },
  "2397": {
   "name": "友通",
@@ -805,9 +805,9 @@
   ],
   "weeks": 2,
   "px_first": 62.1,
-  "px_last": 58.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -6.0
+  "px_last": 57.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -7.1
  },
  "2406": {
   "name": "國碩",
@@ -838,9 +838,9 @@
   ],
   "weeks": 3,
   "px_first": 29.9,
-  "px_last": 26.15,
-  "px_last_date": "2026-12-07",
-  "ret_since": -12.5
+  "px_last": 24.55,
+  "px_last_date": "2026-12-08",
+  "ret_since": -17.9
  },
  "2425": {
   "name": "承啟",
@@ -864,9 +864,9 @@
   ],
   "weeks": 2,
   "px_first": 37.1,
-  "px_last": 24.25,
-  "px_last_date": "2026-12-07",
-  "ret_since": -34.6
+  "px_last": 22.65,
+  "px_last_date": "2026-12-08",
+  "ret_since": -38.9
  },
  "2432": {
   "name": "倚天酷碁-創",
@@ -897,9 +897,9 @@
   ],
   "weeks": 3,
   "px_first": 27.25,
-  "px_last": 28.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": 3.9
+  "px_last": 28.15,
+  "px_last_date": "2026-12-08",
+  "ret_since": 3.3
  },
  "2436": {
   "name": "偉詮電",
@@ -923,9 +923,9 @@
   ],
   "weeks": 2,
   "px_first": 69.6,
-  "px_last": 50.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -28.2
+  "px_last": 47.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -32.2
  },
  "2460": {
   "name": "建通",
@@ -956,9 +956,9 @@
   ],
   "weeks": 3,
   "px_first": 30.8,
-  "px_last": 25.85,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.1
+  "px_last": 24.35,
+  "px_last_date": "2026-12-08",
+  "ret_since": -20.9
  },
  "2476": {
   "name": "鉅祥",
@@ -989,9 +989,9 @@
   ],
   "weeks": 3,
   "px_first": 122.0,
-  "px_last": 92.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": -23.9
+  "px_last": 89.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.7
  },
  "2495": {
   "name": "普安",
@@ -1008,9 +1008,9 @@
   ],
   "weeks": 1,
   "px_first": 38.85,
-  "px_last": 28.65,
-  "px_last_date": "2026-12-07",
-  "ret_since": -26.3
+  "px_last": 27.05,
+  "px_last_date": "2026-12-08",
+  "ret_since": -30.4
  },
  "2543": {
   "name": "皇昌",
@@ -1041,9 +1041,9 @@
   ],
   "weeks": 3,
   "px_first": 38.3,
-  "px_last": 25.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -33.4
+  "px_last": 25.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -34.5
  },
  "2646": {
   "name": "星宇航空",
@@ -1074,9 +1074,9 @@
   ],
   "weeks": 3,
   "px_first": 20.35,
-  "px_last": 18.95,
-  "px_last_date": "2026-12-07",
-  "ret_since": -6.9
+  "px_last": 18.45,
+  "px_last_date": "2026-12-08",
+  "ret_since": -9.3
  },
  "2724": {
   "name": "藝舍-KY",
@@ -1100,9 +1100,9 @@
   ],
   "weeks": 2,
   "px_first": 12.3,
-  "px_last": 10.75,
-  "px_last_date": "2026-12-07",
-  "ret_since": -12.6
+  "px_last": 10.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": -12.2
  },
  "2734": {
   "name": "易飛網",
@@ -1133,9 +1133,9 @@
   ],
   "weeks": 3,
   "px_first": 14.5,
-  "px_last": 13.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -9.0
+  "px_last": 13.15,
+  "px_last_date": "2026-12-08",
+  "ret_since": -9.3
  },
  "2923": {
   "name": "鼎固-KY",
@@ -1166,9 +1166,9 @@
   ],
   "weeks": 3,
   "px_first": 25.7,
-  "px_last": 32.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": 28.0
+  "px_last": 36.15,
+  "px_last_date": "2026-12-08",
+  "ret_since": 40.7
  },
  "3004": {
   "name": "豐達科",
@@ -1199,9 +1199,9 @@
   ],
   "weeks": 3,
   "px_first": 118.0,
-  "px_last": 131.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 11.0
+  "px_last": 125.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 5.9
  },
  "3022": {
   "name": "威強電",
@@ -1225,9 +1225,9 @@
   ],
   "weeks": 2,
   "px_first": 90.7,
-  "px_last": 74.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -17.5
+  "px_last": 73.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -19.2
  },
  "3028": {
   "name": "增你強",
@@ -1251,9 +1251,9 @@
   ],
   "weeks": 2,
   "px_first": 61.7,
-  "px_last": 55.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -10.7
+  "px_last": 52.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -14.6
  },
  "3033": {
   "name": "威健",
@@ -1284,9 +1284,9 @@
   ],
   "weeks": 3,
   "px_first": 41.6,
-  "px_last": 35.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -14.4
+  "px_last": 34.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.8
  },
  "3036": {
   "name": "文曄",
@@ -1317,9 +1317,9 @@
   ],
   "weeks": 3,
   "px_first": 206.0,
-  "px_last": 169.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.0
+  "px_last": 162.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.1
  },
  "3041": {
   "name": "揚智",
@@ -1343,9 +1343,9 @@
   ],
   "weeks": 2,
   "px_first": 23.6,
-  "px_last": 18.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -22.5
+  "px_last": 17.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.7
  },
  "3048": {
   "name": "益登",
@@ -1369,9 +1369,9 @@
   ],
   "weeks": 2,
   "px_first": 50.4,
-  "px_last": 41.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -17.7
+  "px_last": 39.35,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.9
  },
  "3054": {
   "name": "立萬利",
@@ -1395,9 +1395,9 @@
   ],
   "weeks": 2,
   "px_first": 58.5,
-  "px_last": 60.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": 3.9
+  "px_last": 59.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": 1.7
  },
  "3088": {
   "name": "艾訊",
@@ -1428,9 +1428,9 @@
   ],
   "weeks": 3,
   "px_first": 127.0,
-  "px_last": 108.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -15.0
+  "px_last": 106.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.1
  },
  "3090": {
   "name": "日電貿",
@@ -1461,9 +1461,9 @@
   ],
   "weeks": 3,
   "px_first": 165.0,
-  "px_last": 118.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -28.2
+  "px_last": 115.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -30.3
  },
  "3135": {
   "name": "凌航",
@@ -1494,9 +1494,9 @@
   ],
   "weeks": 3,
   "px_first": 159.0,
-  "px_last": 112.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -29.6
+  "px_last": 104.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -34.3
  },
  "3147": {
   "name": "大綜",
@@ -1527,9 +1527,9 @@
   ],
   "weeks": 3,
   "px_first": 234.5,
-  "px_last": 304.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 29.6
+  "px_last": 294.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 25.4
  },
  "3162": {
   "name": "精確",
@@ -1560,9 +1560,9 @@
   ],
   "weeks": 3,
   "px_first": 74.7,
-  "px_last": 62.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -17.0
+  "px_last": 56.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": -24.0
  },
  "3229": {
   "name": "晟鈦",
@@ -1593,9 +1593,9 @@
   ],
   "weeks": 3,
   "px_first": 57.4,
-  "px_last": 34.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -40.6
+  "px_last": 32.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -43.4
  },
  "3276": {
   "name": "宇環",
@@ -1626,9 +1626,9 @@
   ],
   "weeks": 3,
   "px_first": 13.85,
-  "px_last": 11.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": -14.1
+  "px_last": 11.35,
+  "px_last_date": "2026-12-08",
+  "ret_since": -18.1
  },
  "3290": {
   "name": "東浦",
@@ -1659,9 +1659,9 @@
   ],
   "weeks": 3,
   "px_first": 45.75,
-  "px_last": 42.55,
-  "px_last_date": "2026-12-07",
-  "ret_since": -7.0
+  "px_last": 41.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -8.9
  },
  "3305": {
   "name": "昇貿",
@@ -1692,9 +1692,9 @@
   ],
   "weeks": 3,
   "px_first": 102.0,
-  "px_last": 106.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 3.9
+  "px_last": 100.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -1.5
  },
  "3357": {
   "name": "臺慶科",
@@ -1725,9 +1725,9 @@
   ],
   "weeks": 3,
   "px_first": 206.0,
-  "px_last": 164.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.1
+  "px_last": 151.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.5
  },
  "3360": {
   "name": "尚立",
@@ -1744,9 +1744,9 @@
   ],
   "weeks": 1,
   "px_first": 15.05,
-  "px_last": 11.65,
-  "px_last_date": "2026-12-07",
-  "ret_since": -22.6
+  "px_last": 11.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.9
  },
  "3491": {
   "name": "昇達科",
@@ -1770,9 +1770,9 @@
   ],
   "weeks": 2,
   "px_first": 1565.0,
-  "px_last": 1620.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 3.5
+  "px_last": 1470.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -6.1
  },
  "3528": {
   "name": "安馳",
@@ -1796,9 +1796,9 @@
   ],
   "weeks": 2,
   "px_first": 84.5,
-  "px_last": 61.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -27.2
+  "px_last": 58.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -30.5
  },
  "3555": {
   "name": "博士旺",
@@ -1822,9 +1822,9 @@
   ],
   "weeks": 2,
   "px_first": 171.5,
-  "px_last": 129.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -24.5
+  "px_last": 126.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.5
  },
  "3556": {
   "name": "禾瑞亞",
@@ -1855,9 +1855,9 @@
   ],
   "weeks": 3,
   "px_first": 56.6,
-  "px_last": 55.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -2.1
+  "px_last": 51.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -8.7
  },
  "3577": {
   "name": "泓格",
@@ -1874,9 +1874,9 @@
   ],
   "weeks": 1,
   "px_first": 114.0,
-  "px_last": 77.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -32.5
+  "px_last": 72.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -36.8
  },
  "3594": {
   "name": "磐儀",
@@ -1907,9 +1907,9 @@
   ],
   "weeks": 3,
   "px_first": 46.6,
-  "px_last": 40.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -13.5
+  "px_last": 38.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -17.2
  },
  "3689": {
   "name": "湧德",
@@ -1940,9 +1940,9 @@
   ],
   "weeks": 3,
   "px_first": 109.5,
-  "px_last": 89.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.2
+  "px_last": 95.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -12.9
  },
  "3691": {
   "name": "碩禾",
@@ -1973,9 +1973,9 @@
   ],
   "weeks": 3,
   "px_first": 121.5,
-  "px_last": 131.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": 8.2
+  "px_last": 127.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 4.5
  },
  "3702": {
   "name": "大聯大",
@@ -2006,9 +2006,9 @@
   ],
   "weeks": 3,
   "px_first": 114.0,
-  "px_last": 80.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -29.3
+  "px_last": 77.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -32.3
  },
  "3709": {
   "name": "鑫聯大投控",
@@ -2039,9 +2039,9 @@
   ],
   "weeks": 3,
   "px_first": 63.3,
-  "px_last": 53.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -15.6
+  "px_last": 50.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -20.5
  },
  "3713": {
   "name": "新晶投控",
@@ -2058,9 +2058,9 @@
   ],
   "weeks": 1,
   "px_first": 14.1,
-  "px_last": 14.05,
-  "px_last_date": "2026-12-07",
-  "ret_since": -0.4
+  "px_last": 13.85,
+  "px_last_date": "2026-12-08",
+  "ret_since": -1.8
  },
  "3715": {
   "name": "定穎投控",
@@ -2091,9 +2091,9 @@
   ],
   "weeks": 3,
   "px_first": 125.5,
-  "px_last": 160.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 27.5
+  "px_last": 145.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": 15.9
  },
  "4154": {
   "name": "樂威科-KY",
@@ -2124,9 +2124,9 @@
   ],
   "weeks": 3,
   "px_first": 11.85,
-  "px_last": 10.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -14.8
+  "px_last": 10.05,
+  "px_last_date": "2026-12-08",
+  "ret_since": -15.2
  },
  "4442": {
   "name": "竣邦-KY",
@@ -2157,9 +2157,9 @@
   ],
   "weeks": 3,
   "px_first": 54.1,
-  "px_last": 50.7,
-  "px_last_date": "2026-12-07",
-  "ret_since": -6.3
+  "px_last": 50.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -6.5
  },
  "4502": {
   "name": "健信",
@@ -2190,9 +2190,9 @@
   ],
   "weeks": 3,
   "px_first": 15.7,
-  "px_last": 16.05,
-  "px_last_date": "2026-12-07",
-  "ret_since": 2.2
+  "px_last": 15.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": 1.3
  },
  "4534": {
   "name": "慶騰",
@@ -2223,9 +2223,9 @@
   ],
   "weeks": 3,
   "px_first": 31.5,
-  "px_last": 23.75,
-  "px_last_date": "2026-12-07",
-  "ret_since": -24.6
+  "px_last": 23.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.3
  },
  "4576": {
   "name": "大銀微系統",
@@ -2256,9 +2256,9 @@
   ],
   "weeks": 3,
   "px_first": 223.5,
-  "px_last": 237.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 6.0
+  "px_last": 224.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": 0.4
  },
  "4760": {
   "name": "勤凱科技",
@@ -2289,9 +2289,9 @@
   ],
   "weeks": 3,
   "px_first": 265.0,
-  "px_last": 228.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -14.0
+  "px_last": 209.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.1
  },
  "4806": {
   "name": "桂田文創",
@@ -2323,7 +2323,7 @@
   "weeks": 3,
   "px_first": 10.4,
   "px_last": 9.51,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -8.6
  },
  "4807": {
@@ -2355,9 +2355,9 @@
   ],
   "weeks": 3,
   "px_first": 29.85,
-  "px_last": 32.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": 8.2
+  "px_last": 29.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -0.8
  },
  "4905": {
   "name": "台聯電",
@@ -2381,9 +2381,9 @@
   ],
   "weeks": 2,
   "px_first": 78.1,
-  "px_last": 77.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -0.6
+  "px_last": 76.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -1.8
  },
  "4912": {
   "name": "聯德控股-KY",
@@ -2407,9 +2407,9 @@
   ],
   "weeks": 2,
   "px_first": 98.4,
-  "px_last": 85.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -13.5
+  "px_last": 80.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -18.4
  },
  "4916": {
   "name": "事欣科",
@@ -2440,9 +2440,9 @@
   ],
   "weeks": 3,
   "px_first": 104.5,
-  "px_last": 109.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": 4.8
+  "px_last": 103.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -1.4
  },
  "4931": {
   "name": "新盛力",
@@ -2473,9 +2473,9 @@
   ],
   "weeks": 3,
   "px_first": 238.5,
-  "px_last": 156.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -34.6
+  "px_last": 141.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -40.9
  },
  "4934": {
   "name": "太極",
@@ -2506,9 +2506,9 @@
   ],
   "weeks": 3,
   "px_first": 14.45,
-  "px_last": 12.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -14.9
+  "px_last": 11.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -19.7
  },
  "4943": {
   "name": "康控-KY",
@@ -2525,9 +2525,9 @@
   ],
   "weeks": 1,
   "px_first": 7.0,
-  "px_last": 5.58,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.3
+  "px_last": 5.49,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.6
  },
  "4949": {
   "name": "有成精密",
@@ -2558,9 +2558,9 @@
   ],
   "weeks": 3,
   "px_first": 73.6,
-  "px_last": 61.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.3
+  "px_last": 58.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.2
  },
  "4973": {
   "name": "廣穎電通",
@@ -2591,9 +2591,9 @@
   ],
   "weeks": 3,
   "px_first": 135.0,
-  "px_last": 107.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.4
+  "px_last": 101.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -25.2
  },
  "4989": {
   "name": "榮科",
@@ -2624,9 +2624,9 @@
   ],
   "weeks": 3,
   "px_first": 59.9,
-  "px_last": 48.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.4
+  "px_last": 43.95,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.6
  },
  "5220": {
   "name": "萬達光電",
@@ -2657,9 +2657,9 @@
   ],
   "weeks": 3,
   "px_first": 19.8,
-  "px_last": 17.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -13.6
+  "px_last": 16.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -17.2
  },
  "5228": {
   "name": "鈺鎧",
@@ -2690,9 +2690,9 @@
   ],
   "weeks": 3,
   "px_first": 39.65,
-  "px_last": 36.15,
-  "px_last_date": "2026-12-07",
-  "ret_since": -8.8
+  "px_last": 33.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.5
  },
  "5263": {
   "name": "智崴",
@@ -2723,9 +2723,9 @@
   ],
   "weeks": 3,
   "px_first": 90.8,
-  "px_last": 75.7,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.6
+  "px_last": 77.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": -14.2
  },
  "5288": {
   "name": "豐祥-KY",
@@ -2756,9 +2756,9 @@
   ],
   "weeks": 3,
   "px_first": 189.0,
-  "px_last": 160.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -15.1
+  "px_last": 158.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.1
  },
  "5291": {
   "name": "邑昇",
@@ -2789,9 +2789,9 @@
   ],
   "weeks": 3,
   "px_first": 57.5,
-  "px_last": 44.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -22.8
+  "px_last": 41.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": -27.3
  },
  "5314": {
   "name": "世紀*",
@@ -2822,9 +2822,9 @@
   ],
   "weeks": 3,
   "px_first": 26.0,
-  "px_last": 20.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -21.5
+  "px_last": 18.85,
+  "px_last_date": "2026-12-08",
+  "ret_since": -27.5
  },
  "5355": {
   "name": "佳總",
@@ -2855,9 +2855,9 @@
   ],
   "weeks": 3,
   "px_first": 6.8,
-  "px_last": 12.35,
-  "px_last_date": "2026-12-07",
-  "ret_since": 81.6
+  "px_last": 11.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": 73.5
  },
  "5498": {
   "name": "凱崴",
@@ -2888,9 +2888,9 @@
   ],
   "weeks": 3,
   "px_first": 50.2,
-  "px_last": 42.35,
-  "px_last_date": "2026-12-07",
-  "ret_since": -15.6
+  "px_last": 38.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -23.3
  },
  "5516": {
   "name": "雙喜",
@@ -2914,9 +2914,9 @@
   ],
   "weeks": 2,
   "px_first": 11.95,
-  "px_last": 13.45,
-  "px_last_date": "2026-12-07",
-  "ret_since": 12.6
+  "px_last": 13.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": 9.6
  },
  "5607": {
   "name": "遠雄港",
@@ -2947,9 +2947,9 @@
   ],
   "weeks": 3,
   "px_first": 52.2,
-  "px_last": 48.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -7.7
+  "px_last": 47.45,
+  "px_last_date": "2026-12-08",
+  "ret_since": -9.1
  },
  "6028": {
   "name": "公勝保經",
@@ -2973,9 +2973,9 @@
   ],
   "weeks": 2,
   "px_first": 99.2,
-  "px_last": 99.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": 0.7
+  "px_last": 97.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -1.8
  },
  "6108": {
   "name": "競國",
@@ -3006,9 +3006,9 @@
   ],
   "weeks": 3,
   "px_first": 24.0,
-  "px_last": 37.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": 56.2
+  "px_last": 34.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": 43.3
  },
  "6113": {
   "name": "亞矽",
@@ -3039,9 +3039,9 @@
   ],
   "weeks": 3,
   "px_first": 22.3,
-  "px_last": 17.7,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.6
+  "px_last": 17.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -22.4
  },
  "6141": {
   "name": "柏承",
@@ -3072,9 +3072,9 @@
   ],
   "weeks": 3,
   "px_first": 51.8,
-  "px_last": 30.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -41.1
+  "px_last": 28.35,
+  "px_last_date": "2026-12-08",
+  "ret_since": -45.3
  },
  "6152": {
   "name": "百一",
@@ -3098,9 +3098,9 @@
   ],
   "weeks": 2,
   "px_first": 15.05,
-  "px_last": 18.35,
-  "px_last_date": "2026-12-07",
-  "ret_since": 21.9
+  "px_last": 17.55,
+  "px_last_date": "2026-12-08",
+  "ret_since": 16.6
  },
  "6166": {
   "name": "凌華",
@@ -3131,9 +3131,9 @@
   ],
   "weeks": 3,
   "px_first": 126.5,
-  "px_last": 98.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -22.4
+  "px_last": 93.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.0
  },
  "6179": {
   "name": "亞通",
@@ -3164,9 +3164,9 @@
   ],
   "weeks": 3,
   "px_first": 35.1,
-  "px_last": 27.95,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.4
+  "px_last": 27.75,
+  "px_last_date": "2026-12-08",
+  "ret_since": -20.9
  },
  "6185": {
   "name": "幃翔",
@@ -3197,9 +3197,9 @@
   ],
   "weeks": 3,
   "px_first": 12.6,
-  "px_last": 10.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -17.5
+  "px_last": 10.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -18.3
  },
  "6199": {
   "name": "天品",
@@ -3230,9 +3230,9 @@
   ],
   "weeks": 3,
   "px_first": 122.0,
-  "px_last": 175.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": 43.9
+  "px_last": 176.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": 44.7
  },
  "6206": {
   "name": "飛捷",
@@ -3249,9 +3249,9 @@
   ],
   "weeks": 1,
   "px_first": 139.0,
-  "px_last": 113.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.7
+  "px_last": 110.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -20.5
  },
  "6209": {
   "name": "今國光",
@@ -3282,9 +3282,9 @@
   ],
   "weeks": 3,
   "px_first": 78.0,
-  "px_last": 64.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -17.4
+  "px_last": 58.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -25.1
  },
  "6214": {
   "name": "精誠",
@@ -3301,9 +3301,9 @@
   ],
   "weeks": 1,
   "px_first": 190.0,
-  "px_last": 188.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -0.8
+  "px_last": 183.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -3.7
  },
  "6225": {
   "name": "天瀚",
@@ -3320,9 +3320,9 @@
   ],
   "weeks": 1,
   "px_first": 46.2,
-  "px_last": 107.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 131.6
+  "px_last": 105.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 127.3
  },
  "6227": {
   "name": "茂綸",
@@ -3353,9 +3353,9 @@
   ],
   "weeks": 3,
   "px_first": 134.5,
-  "px_last": 103.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -23.4
+  "px_last": 95.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -28.9
  },
  "6234": {
   "name": "高僑",
@@ -3379,9 +3379,9 @@
   ],
   "weeks": 2,
   "px_first": 38.2,
-  "px_last": 46.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 20.4
+  "px_last": 41.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": 8.4
  },
  "6259": {
   "name": "百徽",
@@ -3412,9 +3412,9 @@
   ],
   "weeks": 3,
   "px_first": 29.05,
-  "px_last": 21.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": -24.6
+  "px_last": 20.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -29.8
  },
  "6264": {
   "name": "富裔",
@@ -3431,9 +3431,9 @@
   ],
   "weeks": 1,
   "px_first": 6.01,
-  "px_last": 6.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -0.2
+  "px_last": 5.82,
+  "px_last_date": "2026-12-08",
+  "ret_since": -3.2
  },
  "6291": {
   "name": "沛亨",
@@ -3450,9 +3450,9 @@
   ],
   "weeks": 1,
   "px_first": 493.0,
-  "px_last": 246.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -50.1
+  "px_last": 222.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -55.0
  },
  "6415": {
   "name": "矽力*-KY",
@@ -3483,9 +3483,9 @@
   ],
   "weeks": 3,
   "px_first": 426.0,
-  "px_last": 337.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.9
+  "px_last": 310.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -27.1
  },
  "6425": {
   "name": "易發",
@@ -3516,9 +3516,9 @@
   ],
   "weeks": 3,
   "px_first": 72.8,
-  "px_last": 71.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -2.2
+  "px_last": 65.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -9.8
  },
  "6465": {
   "name": "威潤",
@@ -3542,9 +3542,9 @@
   ],
   "weeks": 2,
   "px_first": 41.7,
-  "px_last": 39.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -6.2
+  "px_last": 37.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -11.3
  },
  "6494": {
   "name": "九齊",
@@ -3561,9 +3561,9 @@
   ],
   "weeks": 1,
   "px_first": 51.4,
-  "px_last": 37.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": -26.3
+  "px_last": 36.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -29.2
  },
  "6588": {
   "name": "東典光電",
@@ -3594,9 +3594,9 @@
   ],
   "weeks": 3,
   "px_first": 112.5,
-  "px_last": 78.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -30.5
+  "px_last": 73.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -34.9
  },
  "6613": {
   "name": "朋億*",
@@ -3627,9 +3627,9 @@
   ],
   "weeks": 3,
   "px_first": 269.0,
-  "px_last": 220.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.0
+  "px_last": 215.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -19.9
  },
  "6629": {
   "name": "泰金-KY",
@@ -3646,9 +3646,9 @@
   ],
   "weeks": 1,
   "px_first": 104.0,
-  "px_last": 101.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -2.9
+  "px_last": 100.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -3.8
  },
  "6691": {
   "name": "洋基工程",
@@ -3679,9 +3679,9 @@
   ],
   "weeks": 3,
   "px_first": 646.0,
-  "px_last": 555.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -14.1
+  "px_last": 535.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -17.2
  },
  "6716": {
   "name": "應廣",
@@ -3698,9 +3698,9 @@
   ],
   "weeks": 1,
   "px_first": 117.5,
-  "px_last": 71.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -39.2
+  "px_last": 67.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -42.8
  },
  "6741": {
   "name": "91APP*-KY",
@@ -3724,9 +3724,9 @@
   ],
   "weeks": 2,
   "px_first": 55.7,
-  "px_last": 40.35,
-  "px_last_date": "2026-12-07",
-  "ret_since": -27.6
+  "px_last": 38.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -30.5
  },
  "6834": {
   "name": "天二科技",
@@ -3757,9 +3757,9 @@
   ],
   "weeks": 3,
   "px_first": 113.5,
-  "px_last": 105.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -7.5
+  "px_last": 98.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -13.6
  },
  "6863": {
   "name": "永道-KY",
@@ -3790,9 +3790,9 @@
   ],
   "weeks": 3,
   "px_first": 98.0,
-  "px_last": 87.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -10.7
+  "px_last": 82.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": -15.4
  },
  "6870": {
   "name": "騰雲",
@@ -3816,9 +3816,9 @@
   ],
   "weeks": 2,
   "px_first": 328.5,
-  "px_last": 624.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 90.0
+  "px_last": 652.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 98.5
  },
  "6874": {
   "name": "倍力",
@@ -3842,9 +3842,9 @@
   ],
   "weeks": 2,
   "px_first": 69.4,
-  "px_last": 74.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": 6.8
+  "px_last": 71.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 2.3
  },
  "6884": {
   "name": "海柏特",
@@ -3875,9 +3875,9 @@
   ],
   "weeks": 3,
   "px_first": 31.9,
-  "px_last": 31.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -2.2
+  "px_last": 30.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -5.0
  },
  "6885": {
   "name": "全福生技",
@@ -3908,9 +3908,9 @@
   ],
   "weeks": 3,
   "px_first": 30.25,
-  "px_last": 26.7,
-  "px_last_date": "2026-12-07",
-  "ret_since": -11.7
+  "px_last": 26.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -14.0
  },
  "6903": {
   "name": "巨漢",
@@ -3941,9 +3941,9 @@
   ],
   "weeks": 3,
   "px_first": 308.5,
-  "px_last": 235.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -23.8
+  "px_last": 219.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -28.8
  },
  "6907": {
   "name": "雅特力-KY",
@@ -3974,9 +3974,9 @@
   ],
   "weeks": 3,
   "px_first": 184.5,
-  "px_last": 106.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -42.5
+  "px_last": 97.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -47.1
  },
  "6922": {
   "name": "宸曜",
@@ -4007,9 +4007,9 @@
   ],
   "weeks": 3,
   "px_first": 204.5,
-  "px_last": 200.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -2.0
+  "px_last": 209.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": 2.2
  },
  "6933": {
   "name": "AMAX-KY",
@@ -4026,9 +4026,9 @@
   ],
   "weeks": 1,
   "px_first": 350.0,
-  "px_last": 278.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.4
+  "px_last": 251.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -28.3
  },
  "6947": {
   "name": "台鎔科技",
@@ -4044,8 +4044,8 @@
    }
   ],
   "weeks": 1,
-  "px_last": 53.6,
-  "px_last_date": "2026-12-07"
+  "px_last": 52.1,
+  "px_last_date": "2026-12-08"
  },
  "7631": {
   "name": "聚賢研發-創",
@@ -4076,9 +4076,9 @@
   ],
   "weeks": 3,
   "px_first": 138.0,
-  "px_last": 98.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -28.4
+  "px_last": 95.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -31.2
  },
  "7721": {
   "name": "微程式",
@@ -4109,9 +4109,9 @@
   ],
   "weeks": 3,
   "px_first": 62.0,
-  "px_last": 48.45,
-  "px_last_date": "2026-12-07",
-  "ret_since": -21.9
+  "px_last": 46.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -25.8
  },
  "7749": {
   "name": "意騰-KY",
@@ -4128,9 +4128,9 @@
   ],
   "weeks": 1,
   "px_first": 402.0,
-  "px_last": 255.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -36.6
+  "px_last": 242.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -39.7
  },
  "7750": {
   "name": "新代",
@@ -4161,9 +4161,9 @@
   ],
   "weeks": 3,
   "px_first": 1950.0,
-  "px_last": 1315.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -32.6
+  "px_last": 1190.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -39.0
  },
  "7767": {
   "name": "仁大資訊",
@@ -4187,9 +4187,9 @@
   ],
   "weeks": 2,
   "px_first": 46.65,
-  "px_last": 74.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": 60.3
+  "px_last": 67.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": 44.5
  },
  "7780": {
   "name": "大研生醫*",
@@ -4220,9 +4220,9 @@
   ],
   "weeks": 3,
   "px_first": 16.2,
-  "px_last": 14.15,
-  "px_last_date": "2026-12-07",
-  "ret_since": -12.7
+  "px_last": 13.65,
+  "px_last_date": "2026-12-08",
+  "ret_since": -15.7
  },
  "7794": {
   "name": "宏碁智新",
@@ -4246,9 +4246,9 @@
   ],
   "weeks": 2,
   "px_first": 30.2,
-  "px_last": 26.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -11.9
+  "px_last": 25.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -15.2
  },
  "7810": {
   "name": "捷創科技",
@@ -4279,9 +4279,9 @@
   ],
   "weeks": 3,
   "px_first": 234.5,
-  "px_last": 179.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -23.5
+  "px_last": 168.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -28.1
  },
  "7828": {
   "name": "創新服務",
@@ -4312,9 +4312,9 @@
   ],
   "weeks": 3,
   "px_first": 1970.0,
-  "px_last": 1390.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -29.4
+  "px_last": 1255.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -36.3
  },
  "7842": {
   "name": "天能綠電",
@@ -4346,7 +4346,7 @@
   "weeks": 3,
   "px_first": 96.2,
   "px_last": 86.7,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -9.9
  },
  "8027": {
@@ -4378,9 +4378,9 @@
   ],
   "weeks": 3,
   "px_first": 176.5,
-  "px_last": 121.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -31.4
+  "px_last": 110.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -37.7
  },
  "8032": {
   "name": "光菱",
@@ -4404,9 +4404,9 @@
   ],
   "weeks": 2,
   "px_first": 36.0,
-  "px_last": 28.65,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.4
+  "px_last": 27.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": -22.5
  },
  "8040": {
   "name": "九暘",
@@ -4437,9 +4437,9 @@
   ],
   "weeks": 3,
   "px_first": 91.1,
-  "px_last": 66.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -26.7
+  "px_last": 64.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -29.4
  },
  "8042": {
   "name": "金山電",
@@ -4456,9 +4456,9 @@
   ],
   "weeks": 1,
   "px_first": 111.5,
-  "px_last": 91.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.4
+  "px_last": 81.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.5
  },
  "8043": {
   "name": "蜜望實",
@@ -4475,9 +4475,9 @@
   ],
   "weeks": 1,
   "px_first": 131.5,
-  "px_last": 82.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -37.2
+  "px_last": 74.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": -43.0
  },
  "8054": {
   "name": "安國",
@@ -4494,9 +4494,9 @@
   ],
   "weeks": 1,
   "px_first": 84.5,
-  "px_last": 68.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.1
+  "px_last": 64.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -24.1
  },
  "8068": {
   "name": "全達",
@@ -4527,9 +4527,9 @@
   ],
   "weeks": 3,
   "px_first": 18.5,
-  "px_last": 13.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": -24.9
+  "px_last": 12.95,
+  "px_last_date": "2026-12-08",
+  "ret_since": -30.0
  },
  "8076": {
   "name": "伍豐",
@@ -4546,9 +4546,9 @@
   ],
   "weeks": 1,
   "px_first": 21.5,
-  "px_last": 17.15,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.2
+  "px_last": 16.75,
+  "px_last_date": "2026-12-08",
+  "ret_since": -22.1
  },
  "8088": {
   "name": "品安",
@@ -4572,9 +4572,9 @@
   ],
   "weeks": 2,
   "px_first": 42.2,
-  "px_last": 31.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -25.1
+  "px_last": 29.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": -29.9
  },
  "8093": {
   "name": "保銳",
@@ -4598,9 +4598,9 @@
   ],
   "weeks": 2,
   "px_first": 23.85,
-  "px_last": 21.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": -8.2
+  "px_last": 22.65,
+  "px_last_date": "2026-12-08",
+  "ret_since": -5.0
  },
  "8096": {
   "name": "擎亞",
@@ -4617,9 +4617,9 @@
   ],
   "weeks": 1,
   "px_first": 83.9,
-  "px_last": 61.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -26.6
+  "px_last": 56.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -33.0
  },
  "8103": {
   "name": "瀚荃",
@@ -4636,9 +4636,9 @@
   ],
   "weeks": 1,
   "px_first": 123.5,
-  "px_last": 83.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -32.7
+  "px_last": 75.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -39.0
  },
  "8109": {
   "name": "博大",
@@ -4670,7 +4670,7 @@
   "weeks": 3,
   "px_first": 132.0,
   "px_last": 124.0,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -6.1
  },
  "8112": {
@@ -4702,9 +4702,9 @@
   ],
   "weeks": 3,
   "px_first": 82.6,
-  "px_last": 78.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -4.6
+  "px_last": 76.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": -7.0
  },
  "8155": {
   "name": "博智",
@@ -4728,9 +4728,9 @@
   ],
   "weeks": 2,
   "px_first": 347.0,
-  "px_last": 217.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -37.5
+  "px_last": 195.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -43.7
  },
  "8374": {
   "name": "羅昇",
@@ -4747,9 +4747,9 @@
   ],
   "weeks": 1,
   "px_first": 76.1,
-  "px_last": 61.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.1
+  "px_last": 58.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -23.1
  },
  "8383": {
   "name": "千附",
@@ -4780,9 +4780,9 @@
   ],
   "weeks": 3,
   "px_first": 66.1,
-  "px_last": 62.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -5.7
+  "px_last": 57.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -13.5
  },
  "8390": {
   "name": "金益鼎",
@@ -4806,9 +4806,9 @@
   ],
   "weeks": 2,
   "px_first": 90.4,
-  "px_last": 70.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -22.2
+  "px_last": 66.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.4
  },
  "8438": {
   "name": "昶昕",
@@ -4839,9 +4839,9 @@
   ],
   "weeks": 3,
   "px_first": 78.0,
-  "px_last": 53.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -31.0
+  "px_last": 51.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -34.5
  },
  "8499": {
   "name": "鼎炫-KY",
@@ -4858,9 +4858,9 @@
   ],
   "weeks": 1,
   "px_first": 253.0,
-  "px_last": 163.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -35.4
+  "px_last": 147.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -41.7
  },
  "9958": {
   "name": "世紀鋼",
@@ -4891,9 +4891,9 @@
   ],
   "weeks": 3,
   "px_first": 91.9,
-  "px_last": 57.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -37.6
+  "px_last": 54.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": -40.4
  },
  "1312": {
   "name": "國喬",
@@ -4910,9 +4910,9 @@
   ],
   "px_first": 15.15,
   "weeks": 1,
-  "px_last": 10.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -30.7
+  "px_last": 10.05,
+  "px_last_date": "2026-12-08",
+  "ret_since": -33.7
  },
  "1595": {
   "name": "川寶",
@@ -4929,9 +4929,9 @@
   ],
   "px_first": 73.4,
   "weeks": 1,
-  "px_last": 58.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.9
+  "px_last": 54.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.0
  },
  "2221": {
   "name": "大甲",
@@ -4955,9 +4955,9 @@
   ],
   "px_first": 192.0,
   "weeks": 2,
-  "px_last": 122.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -36.2
+  "px_last": 115.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -39.8
  },
  "2486": {
   "name": "一詮",
@@ -4981,9 +4981,9 @@
   ],
   "px_first": 238.5,
   "weeks": 2,
-  "px_last": 150.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -36.9
+  "px_last": 137.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -42.6
  },
  "2855": {
   "name": "統一證",
@@ -5000,9 +5000,9 @@
   ],
   "px_first": 58.6,
   "weeks": 1,
-  "px_last": 49.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -15.0
+  "px_last": 48.65,
+  "px_last_date": "2026-12-08",
+  "ret_since": -17.0
  },
  "3354": {
   "name": "律勝",
@@ -5019,9 +5019,9 @@
   ],
   "px_first": 32.0,
   "weeks": 1,
-  "px_last": 29.65,
-  "px_last_date": "2026-12-07",
-  "ret_since": -7.3
+  "px_last": 27.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -15.6
  },
  "3466": {
   "name": "德晉",
@@ -5039,7 +5039,7 @@
   "px_first": 28.6,
   "weeks": 1,
   "px_last": 25.7,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -10.1
  },
  "3546": {
@@ -5064,9 +5064,9 @@
   ],
   "px_first": 73.5,
   "weeks": 2,
-  "px_last": 70.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -4.6
+  "px_last": 68.9,
+  "px_last_date": "2026-12-08",
+  "ret_since": -6.3
  },
  "3550": {
   "name": "聯穎",
@@ -5090,9 +5090,9 @@
   ],
   "px_first": 23.9,
   "weeks": 2,
-  "px_last": 16.75,
-  "px_last_date": "2026-12-07",
-  "ret_since": -29.9
+  "px_last": 15.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": -33.9
  },
  "4142": {
   "name": "國光生",
@@ -5109,9 +5109,9 @@
   ],
   "px_first": 19.2,
   "weeks": 1,
-  "px_last": 15.55,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.0
+  "px_last": 15.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.4
  },
  "4510": {
   "name": "高鋒",
@@ -5128,9 +5128,9 @@
   ],
   "px_first": 41.65,
   "weeks": 1,
-  "px_last": 35.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.0
+  "px_last": 32.65,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.6
  },
  "5340": {
   "name": "建榮",
@@ -5154,9 +5154,9 @@
   ],
   "px_first": 94.4,
   "weeks": 2,
-  "px_last": 76.7,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.8
+  "px_last": 70.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -25.5
  },
  "6016": {
   "name": "康和證",
@@ -5173,9 +5173,9 @@
   ],
   "px_first": 23.95,
   "weeks": 1,
-  "px_last": 16.35,
-  "px_last_date": "2026-12-07",
-  "ret_since": -31.7
+  "px_last": 15.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -34.4
  },
  "6156": {
   "name": "松上",
@@ -5199,9 +5199,9 @@
   ],
   "px_first": 23.8,
   "weeks": 2,
-  "px_last": 23.05,
-  "px_last_date": "2026-12-07",
-  "ret_since": -3.2
+  "px_last": 22.35,
+  "px_last_date": "2026-12-08",
+  "ret_since": -6.1
  },
  "6190": {
   "name": "萬泰科",
@@ -5225,9 +5225,9 @@
   ],
   "px_first": 76.5,
   "weeks": 2,
-  "px_last": 73.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -3.8
+  "px_last": 68.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -10.8
  },
  "6414": {
   "name": "樺漢",
@@ -5251,9 +5251,9 @@
   ],
   "px_first": 399.0,
   "weeks": 2,
-  "px_last": 320.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.7
+  "px_last": 308.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -22.8
  },
  "6548": {
   "name": "長科*",
@@ -5277,9 +5277,9 @@
   ],
   "px_first": 77.3,
   "weeks": 2,
-  "px_last": 62.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.8
+  "px_last": 58.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -24.5
  },
  "6574": {
   "name": "霈方",
@@ -5303,9 +5303,9 @@
   ],
   "px_first": 123.0,
   "weeks": 2,
-  "px_last": 103.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.3
+  "px_last": 101.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -17.9
  },
  "6756": {
   "name": "威鋒電子",
@@ -5329,9 +5329,9 @@
   ],
   "px_first": 97.6,
   "weeks": 2,
-  "px_last": 87.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -10.3
+  "px_last": 81.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.8
  },
  "6776": {
   "name": "展碁國際",
@@ -5355,9 +5355,9 @@
   ],
   "px_first": 53.0,
   "weeks": 2,
-  "px_last": 50.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -4.2
+  "px_last": 50.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -5.5
  },
  "6811": {
   "name": "宏碁資訊",
@@ -5381,9 +5381,9 @@
   ],
   "px_first": 281.0,
   "weeks": 2,
-  "px_last": 284.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": 1.1
+  "px_last": 256.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -8.9
  },
  "6829": {
   "name": "千附精密",
@@ -5407,9 +5407,9 @@
   ],
   "px_first": 210.0,
   "weeks": 2,
-  "px_last": 177.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -15.5
+  "px_last": 165.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.4
  },
  "6894": {
   "name": "衛司特",
@@ -5433,9 +5433,9 @@
   ],
   "px_first": 362.0,
   "weeks": 2,
-  "px_last": 297.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -17.8
+  "px_last": 280.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -22.7
  },
  "6944": {
   "name": "兆聯實業",
@@ -5459,9 +5459,9 @@
   ],
   "px_first": 860.0,
   "weeks": 2,
-  "px_last": 600.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -30.2
+  "px_last": 551.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -35.9
  },
  "8147": {
   "name": "正淩",
@@ -5485,9 +5485,9 @@
   ],
   "px_first": 139.0,
   "weeks": 2,
-  "px_last": 92.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -33.6
+  "px_last": 84.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -39.4
  },
  "4991": {
   "name": "環宇-KY",
@@ -5504,9 +5504,9 @@
   ],
   "px_first": 510.0,
   "weeks": 1,
-  "px_last": 282.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -44.6
+  "px_last": 254.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -50.1
  },
  "6598": {
   "name": "ABC-KY",
@@ -5523,9 +5523,9 @@
   ],
   "px_first": 28.3,
   "weeks": 1,
-  "px_last": 22.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.4
+  "px_last": 22.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.6
  },
  "6924": {
   "name": "榮惠-KY創",
@@ -5549,9 +5549,9 @@
   ],
   "px_first": 146.5,
   "weeks": 2,
-  "px_last": 125.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -14.7
+  "px_last": 119.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -18.4
  },
  "4950": {
   "name": "金耘國際",
@@ -5575,9 +5575,9 @@
   ],
   "px_first": 15.55,
   "weeks": 2,
-  "px_last": 14.65,
-  "px_last_date": "2026-12-07",
-  "ret_since": -5.8
+  "px_last": 14.45,
+  "px_last_date": "2026-12-08",
+  "ret_since": -7.1
  },
  "8050": {
   "name": "廣積",
@@ -5601,9 +5601,9 @@
   ],
   "px_first": 66.7,
   "weeks": 2,
-  "px_last": 54.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.0
+  "px_last": 52.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.9
  },
  "8084": {
   "name": "巨虹",
@@ -5628,7 +5628,7 @@
   "px_first": 15.8,
   "weeks": 2,
   "px_last": 5.54,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -64.9
  },
  "8489": {
@@ -5646,9 +5646,9 @@
   ],
   "px_first": 22.0,
   "weeks": 1,
-  "px_last": 20.55,
-  "px_last_date": "2026-12-07",
-  "ret_since": -6.6
+  "px_last": 20.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -7.7
  },
  "3432": {
   "name": "台端",
@@ -5672,9 +5672,9 @@
   ],
   "px_first": 14.45,
   "weeks": 2,
-  "px_last": 12.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -11.4
+  "px_last": 12.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.3
  },
  "6005": {
   "name": "群益證",
@@ -5691,9 +5691,9 @@
   ],
   "px_first": 32.95,
   "weeks": 1,
-  "px_last": 24.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -25.3
+  "px_last": 23.7,
+  "px_last_date": "2026-12-08",
+  "ret_since": -28.1
  },
  "1303": {
   "name": "南亞",
@@ -5710,9 +5710,9 @@
   ],
   "px_first": 289.0,
   "weeks": 1,
-  "px_last": 263.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -9.0
+  "px_last": 237.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -18.0
  },
  "1727": {
   "name": "中華化",
@@ -5729,9 +5729,9 @@
   ],
   "px_first": 84.5,
   "weeks": 1,
-  "px_last": 72.4,
-  "px_last_date": "2026-12-07",
-  "ret_since": -14.3
+  "px_last": 68.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -19.4
  },
  "2511": {
   "name": "太子",
@@ -5748,9 +5748,9 @@
   ],
   "px_first": 7.94,
   "weeks": 1,
-  "px_last": 7.62,
-  "px_last_date": "2026-12-07",
-  "ret_since": -4.0
+  "px_last": 7.47,
+  "px_last_date": "2026-12-08",
+  "ret_since": -5.9
  },
  "2636": {
   "name": "台驊控股",
@@ -5767,9 +5767,9 @@
   ],
   "px_first": 69.3,
   "weeks": 1,
-  "px_last": 71.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": 3.3
+  "px_last": 70.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": 1.7
  },
  "2945": {
   "name": "三商家購",
@@ -5786,9 +5786,9 @@
   ],
   "px_first": 38.55,
   "weeks": 1,
-  "px_last": 35.35,
-  "px_last_date": "2026-12-07",
-  "ret_since": -8.3
+  "px_last": 34.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -10.5
  },
  "3002": {
   "name": "歐格",
@@ -5805,9 +5805,9 @@
   ],
   "px_first": 17.0,
   "weeks": 1,
-  "px_last": 14.95,
-  "px_last_date": "2026-12-07",
-  "ret_since": -12.1
+  "px_last": 15.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -11.2
  },
  "3030": {
   "name": "德律",
@@ -5824,9 +5824,9 @@
   ],
   "px_first": 225.5,
   "weeks": 1,
-  "px_last": 224.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -0.7
+  "px_last": 209.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -7.3
  },
  "3085": {
   "name": "新零售",
@@ -5844,7 +5844,7 @@
   "px_first": 14.9,
   "weeks": 1,
   "px_last": 15.2,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": 2.0
  },
  "3205": {
@@ -5862,9 +5862,9 @@
   ],
   "px_first": 44.75,
   "weeks": 1,
-  "px_last": 41.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -7.7
+  "px_last": 40.55,
+  "px_last_date": "2026-12-08",
+  "ret_since": -9.4
  },
  "3209": {
   "name": "全科",
@@ -5881,9 +5881,9 @@
   ],
   "px_first": 46.8,
   "weeks": 1,
-  "px_last": 45.75,
-  "px_last_date": "2026-12-07",
-  "ret_since": -2.2
+  "px_last": 43.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": -6.4
  },
  "3219": {
   "name": "倚強科",
@@ -5900,9 +5900,9 @@
   ],
   "px_first": 109.0,
   "weeks": 1,
-  "px_last": 87.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -19.4
+  "px_last": 81.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -25.3
  },
  "3285": {
   "name": "微端",
@@ -5919,9 +5919,9 @@
   ],
   "px_first": 44.2,
   "weeks": 1,
-  "px_last": 58.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": 33.0
+  "px_last": 57.8,
+  "px_last_date": "2026-12-08",
+  "ret_since": 30.8
  },
  "3467": {
   "name": "台灣精材",
@@ -5938,9 +5938,9 @@
   ],
   "px_first": 64.2,
   "weeks": 1,
-  "px_last": 52.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.8
+  "px_last": 48.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -24.5
  },
  "3564": {
   "name": "其陽",
@@ -5957,9 +5957,9 @@
   ],
   "px_first": 52.6,
   "weeks": 1,
-  "px_last": 47.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": -9.5
+  "px_last": 44.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.0
  },
  "3708": {
   "name": "上緯投控",
@@ -5976,9 +5976,9 @@
   ],
   "px_first": 94.2,
   "weeks": 1,
-  "px_last": 87.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -7.1
+  "px_last": 84.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -10.5
  },
  "4561": {
   "name": "健椿",
@@ -5995,9 +5995,9 @@
   ],
   "px_first": 39.35,
   "weeks": 1,
-  "px_last": 42.05,
-  "px_last_date": "2026-12-07",
-  "ret_since": 6.9
+  "px_last": 39.15,
+  "px_last_date": "2026-12-08",
+  "ret_since": -0.5
  },
  "4577": {
   "name": "達航科技",
@@ -6014,9 +6014,9 @@
   ],
   "px_first": 125.0,
   "weeks": 1,
-  "px_last": 100.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -20.0
+  "px_last": 92.4,
+  "px_last_date": "2026-12-08",
+  "ret_since": -26.1
  },
  "5443": {
   "name": "均豪",
@@ -6033,9 +6033,9 @@
   ],
   "px_first": 88.8,
   "weeks": 1,
-  "px_last": 79.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -10.8
+  "px_last": 73.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -17.6
  },
  "5460": {
   "name": "同協",
@@ -6052,9 +6052,9 @@
   ],
   "px_first": 16.15,
   "weeks": 1,
-  "px_last": 14.85,
-  "px_last_date": "2026-12-07",
-  "ret_since": -8.0
+  "px_last": 14.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -10.2
  },
  "5536": {
   "name": "聖暉*",
@@ -6071,9 +6071,9 @@
   ],
   "px_first": 723.0,
   "weeks": 1,
-  "px_last": 694.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -4.0
+  "px_last": 651.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -10.0
  },
  "6163": {
   "name": "華電網",
@@ -6090,9 +6090,9 @@
   ],
   "px_first": 37.55,
   "weeks": 1,
-  "px_last": 41.6,
-  "px_last_date": "2026-12-07",
-  "ret_since": 10.8
+  "px_last": 37.6,
+  "px_last_date": "2026-12-08",
+  "ret_since": 0.1
  },
  "6173": {
   "name": "信昌電",
@@ -6109,9 +6109,9 @@
   ],
   "px_first": 208.0,
   "weeks": 1,
-  "px_last": 181.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -12.7
+  "px_last": 163.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.4
  },
  "6175": {
   "name": "立敦",
@@ -6128,9 +6128,9 @@
   ],
   "px_first": 59.8,
   "weeks": 1,
-  "px_last": 49.95,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.5
+  "px_last": 46.1,
+  "px_last_date": "2026-12-08",
+  "ret_since": -22.9
  },
  "6547": {
   "name": "高端疫苗",
@@ -6147,9 +6147,9 @@
   ],
   "px_first": 51.5,
   "weeks": 1,
-  "px_last": 42.1,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.3
+  "px_last": 40.3,
+  "px_last_date": "2026-12-08",
+  "ret_since": -21.7
  },
  "6645": {
   "name": "金萬林-創",
@@ -6166,9 +6166,9 @@
   ],
   "px_first": 12.8,
   "weeks": 1,
-  "px_last": 12.3,
-  "px_last_date": "2026-12-07",
-  "ret_since": -3.9
+  "px_last": 12.35,
+  "px_last_date": "2026-12-08",
+  "ret_since": -3.5
  },
  "6654": {
   "name": "天正國際",
@@ -6185,9 +6185,9 @@
   ],
   "px_first": 174.0,
   "weeks": 1,
-  "px_last": 145.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -16.7
+  "px_last": 139.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -19.8
  },
  "7711": {
   "name": "永擎",
@@ -6204,9 +6204,9 @@
   ],
   "px_first": 528.0,
   "weeks": 1,
-  "px_last": 411.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -22.2
+  "px_last": 370.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -29.9
  },
  "7712": {
   "name": "博盛半導體",
@@ -6223,9 +6223,9 @@
   ],
   "px_first": 134.0,
   "weeks": 1,
-  "px_last": 119.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -11.2
+  "px_last": 111.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.8
  },
  "7856": {
   "name": "漢測",
@@ -6257,9 +6257,9 @@
   ],
   "px_first": 10.75,
   "weeks": 1,
-  "px_last": 11.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": 4.2
+  "px_last": 10.55,
+  "px_last_date": "2026-12-08",
+  "ret_since": -1.9
  },
  "8131": {
   "name": "福懋科",
@@ -6276,9 +6276,9 @@
   ],
   "px_first": 53.9,
   "weeks": 1,
-  "px_last": 50.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -6.9
+  "px_last": 46.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -13.7
  },
  "8487": {
   "name": "愛爾達-創",
@@ -6295,9 +6295,9 @@
   ],
   "px_first": 63.6,
   "weeks": 1,
-  "px_last": 56.8,
-  "px_last_date": "2026-12-07",
-  "ret_since": -10.7
+  "px_last": 57.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -10.1
  },
  "3115": {
   "name": "富榮綱",
@@ -6314,9 +6314,9 @@
   ],
   "px_first": 7.49,
   "weeks": 1,
-  "px_last": 7.24,
-  "px_last_date": "2026-12-07",
-  "ret_since": -3.3
+  "px_last": 7.38,
+  "px_last_date": "2026-12-08",
+  "ret_since": -1.5
  },
  "4542": {
   "name": "科嶠",
@@ -6333,9 +6333,9 @@
   ],
   "px_first": 259.0,
   "weeks": 1,
-  "px_last": 180.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -30.3
+  "px_last": 163.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -36.9
  },
  "5302": {
   "name": "太欣",
@@ -6352,9 +6352,9 @@
   ],
   "px_first": 8.62,
   "weeks": 1,
-  "px_last": 7.25,
-  "px_last_date": "2026-12-07",
-  "ret_since": -15.9
+  "px_last": 7.06,
+  "px_last_date": "2026-12-08",
+  "ret_since": -18.1
  },
  "5386": {
   "name": "青雲",
@@ -6371,9 +6371,9 @@
   ],
   "px_first": 189.5,
   "weeks": 1,
-  "px_last": 145.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -23.2
+  "px_last": 131.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -30.6
  },
  "6101": {
   "name": "寬魚國際",
@@ -6390,9 +6390,9 @@
   ],
   "px_first": 37.8,
   "weeks": 1,
-  "px_last": 37.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -2.1
+  "px_last": 36.85,
+  "px_last_date": "2026-12-08",
+  "ret_since": -2.5
  },
  "6111": {
   "name": "光聚晶電",
@@ -6409,9 +6409,9 @@
   ],
   "px_first": 28.95,
   "weeks": 1,
-  "px_last": 30.9,
-  "px_last_date": "2026-12-07",
-  "ret_since": 6.7
+  "px_last": 30.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": 4.3
  },
  "6229": {
   "name": "研通",
@@ -6428,9 +6428,9 @@
   ],
   "px_first": 22.05,
   "weeks": 1,
-  "px_last": 20.2,
-  "px_last_date": "2026-12-07",
-  "ret_since": -8.4
+  "px_last": 19.55,
+  "px_last_date": "2026-12-08",
+  "ret_since": -11.3
  },
  "6265": {
   "name": "方土昶",
@@ -6447,9 +6447,9 @@
   ],
   "px_first": 34.55,
   "weeks": 1,
-  "px_last": 31.25,
-  "px_last_date": "2026-12-07",
-  "ret_since": -9.6
+  "px_last": 29.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -15.5
  },
  "6419": {
   "name": "京晨科",
@@ -6466,9 +6466,9 @@
   ],
   "px_first": 125.5,
   "weeks": 1,
-  "px_last": 114.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -8.8
+  "px_last": 105.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -16.3
  },
  "6578": {
   "name": "達邦蛋白",
@@ -6486,7 +6486,7 @@
   "px_first": 17.0,
   "weeks": 1,
   "px_last": 15.5,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -8.8
  },
  "6913": {
@@ -6504,9 +6504,9 @@
   ],
   "px_first": 131.0,
   "weeks": 1,
-  "px_last": 125.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -4.2
+  "px_last": 123.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -5.7
  },
  "6938": {
   "name": "藍新資訊",
@@ -6539,7 +6539,7 @@
   "px_first": 69.7,
   "weeks": 1,
   "px_last": 68.0,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -2.4
  },
  "8171": {
@@ -6558,7 +6558,7 @@
   "px_first": 18.15,
   "weeks": 1,
   "px_last": 16.9,
-  "px_last_date": "2026-12-07",
+  "px_last_date": "2026-12-08",
   "ret_since": -6.9
  },
  "8227": {
@@ -6576,9 +6576,9 @@
   ],
   "px_first": 234.0,
   "weeks": 1,
-  "px_last": 216.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -7.5
+  "px_last": 205.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -12.2
  },
  "1256": {
   "name": "鮮活果汁-KY",
@@ -6595,9 +6595,9 @@
   ],
   "px_first": 167.0,
   "weeks": 1,
-  "px_last": 156.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -6.6
+  "px_last": 152.5,
+  "px_last_date": "2026-12-08",
+  "ret_since": -8.7
  },
  "2236": {
   "name": "百達-KY",
@@ -6614,9 +6614,9 @@
   ],
   "px_first": 92.1,
   "weeks": 1,
-  "px_last": 90.5,
-  "px_last_date": "2026-12-07",
-  "ret_since": -1.7
+  "px_last": 88.2,
+  "px_last_date": "2026-12-08",
+  "ret_since": -4.2
  },
  "7792": {
   "name": "安葆",
@@ -6633,8 +6633,8 @@
   ],
   "px_first": 277.0,
   "weeks": 1,
-  "px_last": 227.0,
-  "px_last_date": "2026-12-07",
-  "ret_since": -18.1
+  "px_last": 207.0,
+  "px_last_date": "2026-12-08",
+  "ret_since": -25.3
  }
 }
