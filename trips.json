@@ -1,39 +1,6 @@
 {
-  "updated": "2026-11-02",
+  "updated": "2026-12-14",
   "trips": [
-    {
-      "id": "taipei2027-pikmin",
-      "title": "台北・皮克敏散步之旅",
-      "place": "台灣 台北",
-      "start": "2027-01-30",
-      "end": "2027-01-31",
-      "people": 2,
-      "path": "taipei2027-trip/",
-      "pages": [
-        {
-          "label": "行程",
-          "href": "index.html",
-          "icon": "list"
-        },
-        {
-          "label": "地圖",
-          "href": "map.html",
-          "icon": "map"
-        }
-      ],
-      "hotels": [
-        "Tango Inn 台北開封"
-      ],
-      "highlights": [
-        "Pikmin Bloom Journey 台北場",
-        "約 7 公里散步路線"
-      ],
-      "days": [
-        "北上 → 皮克敏散步之旅 → 入住",
-        "退房 → 活動第二天 → 回家"
-      ],
-      "color": "#9BC86A"
-    },
     {
       "id": "sapporo2027-04",
       "title": "札幌・小樽・賞櫻",
@@ -65,7 +32,7 @@
         }
       ],
       "hotels": [
-        "東急 Stay 札幌大通（鎖定，7 晚）"
+        "東急 Stay 札幌大通（已訂，7 晚）"
       ],
       "highlights": [
         "第一次去北海道",
