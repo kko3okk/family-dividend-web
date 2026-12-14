@@ -5,7 +5,10 @@ Claude 依這份規則處理，把結果寫進這趟資料夾的 `journal-data.j
 
 一律用繁體中文回覆。
 
-## 記帳：網站和 Notion 兩邊都寫（2026-11-03 起）
+## 記帳：網站和 Notion 兩邊都寫（2026-11-03 起；**12/14 起暫停，只寫網站**）
+
+> 12/14 起 Notion 免費方案額度用完：記帳只寫 `journal-data.json`，不要在 Notion 新增消費紀錄。細節見根目錄 CLAUDE.md「Notion 免費方案模式」。
+
 
 每一筆收據、出發前預付，都要**同時**寫進這趟的 `journal-data.json`（照下面的規則）和 Notion《資金與時程總覽》→《旅遊》底下的「消費紀錄」資料庫（「旅程」欄位關聯到這一趟）。沒有自動同步，兩邊都由 Claude 寫。
 - Notion 欄位對照：`id`→來源ID（兩邊一定要一樣）、`store_zh`→店家、`total`→日圓（台幣計價填「台幣」）、`card`→付款方式（U=uniopen、K=熊本熊卡、KP=玉山 PayPay、J=吉鶴 Apple Pay、W=老婆 JCB、S=Suica、C=現金…）、`who`→誰付（Chang／老婆）、`cat`→分類（food 餐飲、conv 超商超市、shop 購物、play 遊樂扭蛋、trans 交通、stay 住宿、sight 景點門票、other 其他）、`tax_free`→免稅、`suica`→西瓜卡、`notes`→備註、日期＋時間→日期（當地時間照寫，加 `+08:00`）。品項寫在頁面內容，一行一項：`- 中文品名 ×數量 ¥價格`。預付的勾「預付」。
