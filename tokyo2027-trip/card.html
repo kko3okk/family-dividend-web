@@ -140,7 +140,9 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
   /* 先讀算好的小檔 spend-summary.json（build-spend-summary.py 產生），沒有才讀整份手帳現算 */
   fetch('spend-summary.json?t='+Date.now(),opt).then(function(r){ if(r.ok) return r.json(); return fetch('journal-data.json?t='+Date.now(),opt).then(function(r2){ if(!r2.ok) throw new Error('HTTP '+r2.status); return r2.json(); }); }).then(function(j){ clearTimeout(to); try{
     var R=(j.receipts||[]).filter(function(r){return +r.total>0;});
-    if(!R.length){hint('手帳還沒有收據');done=true;return;}
+    if(!R.length && !(j.prepaid||[]).length){hint('還沒有消費紀錄');done=true;return;}
+    var h='',tot=0,tf=0,N=0;
+    if(R.length){
     var tot=0,tf=0,who={},pay={},cat={},day={},cross={};
     R.forEach(function(r){
       var t=+r.total,w=r.who==='wife'?'wife':'me',p=r.card||'U',c=CAT.some(function(x){return x[0]===r.cat;})?r.cat:'other';
@@ -167,6 +169,7 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
     h+='<h4>📋 誰 × 用什麼付</h4><div style="overflow-x:auto"><table><tr><th>付款方式</th><th>我</th><th>老婆</th><th>合計</th></tr>';
     P.forEach(function(k){ h+='<tr><td>'+esc(CN[k]||k)+'</td><td>'+(pay[k].me?y(pay[k].me):'—')+'</td><td>'+(pay[k].wife?y(pay[k].wife):'—')+'</td><td><b>'+y(sum(pay[k]))+'</b></td></tr>'; });
     h+='<tr><td><b>合計</b></td><td><b>'+y(who.me||0)+'</b></td><td><b>'+y(who.wife||0)+'</b></td><td><b>'+y(tot)+'</b></td></tr></table></div>';
+    }
     var PP=(j.prepaid||[]);
     if(PP.length){
       var ntd=function(p){return p.cur==='JPY'?p.amount*fx:p.amount;}, ppt=0, ppc={};
@@ -182,7 +185,8 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
     }
     h+='<div class="note">上面「誰付的／用什麼付／類型／每天」只算手帳裡的收據；出發前預付的機票、住宿、USJ 門票、接送另外列在「出發前預付」。日圓換台幣用 '+fx+' 粗估，實際以信用卡帳單為準。</div>';
     document.getElementById('ssBody').innerHTML=h;
-    document.getElementById('ssHint').textContent=y(tot)+'・'+N+' 筆';
+    document.getElementById('ssHint').textContent=R.length?(y(tot)+'・'+N+' 筆'):('出發前預付 '+PP.length+' 筆・NT$'+Math.round(PP.reduce(function(a,p){return a+(p.cur==='JPY'?p.amount*fx:p.amount);},0)).toLocaleString('en-US'));
+    if(!R.length) box.open=true;
     var now=new Date(Date.now()+9*3600e3).toISOString().slice(0,10);
     if(end && now>=end) box.open=true;
     done=true;
