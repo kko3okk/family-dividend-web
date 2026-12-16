@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-11",
+  "updated": "2026-12-15",
   "buyer": "弟弟",
   "currency": "USD",
   "rule": {
@@ -17,6 +17,148 @@
   ],
   "receipts": [
     {
+      "id": "tg-1213",
+      "date": "2026-12-13",
+      "store": "Target",
+      "ref": "實體店補貨",
+      "items": [
+        {
+          "name": "30th Ultra-Premium Collection Night 版",
+          "cat": "pokemon",
+          "kind": "upc",
+          "paid": 249.99,
+          "tax": 17.5,
+          "msrp": 179.99,
+          "market": null,
+          "market_src": "Night 版市價還沒查",
+          "note": "上午 10:14；收據品名只寫 Pokémon，商品編號 361007783；Final sale, no return；PA 稅 7%；Night 版是 12/13 口述（收據沒寫）；收據沒拍到分店名；原價沿用 bn-1110 的 $179.99；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-upc-night.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bn-7623",
+      "date": null,
+      "store": "Barnes & Noble Shady Ave",
+      "ref": "交易 #7623",
+      "items": [
+        {
+          "name": "Lorcana Hyperia City（Chapter 14）Booster Pack",
+          "cat": "lorcana",
+          "kind": "collection",
+          "qty": 3,
+          "paid": 12.97,
+          "tax": 0.91,
+          "msrp": 17.97,
+          "market": null,
+          "market_src": "還沒查到成交價；Hot Topic 售價每包 $9.90（零售，不是二手價）",
+          "note": "每包 $5.99 ×3，B&N 會員點數折 $1.67＋$1.67＋$1.66（共 $5），實付每包約 $4.32；原價用 B&N 標價每包 $5.99；收據沒拍到日期",
+          "photo": "photos/bn-7623-lorcana.jpg"
+        },
+        {
+          "name": "30th Celebration Mewtwo 贈品卡（What's Your Favorite?）",
+          "cat": "pokemon",
+          "kind": "collection",
+          "paid": 0,
+          "tax": 0,
+          "msrp": 0,
+          "market": null,
+          "market_src": "還沒查",
+          "note": "B&N 收藏卡消費滿額送的 30 週年 promo 卡（免費）；照片跟這三包 Lorcana 一起拍，所以記在這張，也可能是 12/4 那張（bn-1204）送的",
+          "photo": "photos/bn-promo-mewtwo.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bn-1204",
+      "date": "2026-12-04",
+      "store": "Barnes & Noble Shady Ave",
+      "items": [
+        {
+          "name": "Unova Heavy Hitters Premium Collection",
+          "cat": "pokemon",
+          "kind": "collection",
+          "paid": 79.99,
+          "tax": 5.6,
+          "msrp": 79.99,
+          "market": 142,
+          "market_src": "用最低值：DittoBase $142（11/27）；TCGplayer $180.55（Pokemon Wizard，日期未標）、Out of Games $177.95",
+          "note": "12/4 是零售再版發售日，B&N 和 Target 架上都標 $79.99，用它當原價（舊版定價 $159.99）；收據寫 Heavy Hitters Box (2025)；稅是整張 $10.15 按金額分的；收據抬頭 The Meridian, Pittsburgh 15206",
+          "photo": "photos/bn-1204-hh.jpg"
+        },
+        {
+          "name": "30th Celebration Binder Collection",
+          "cat": "pokemon",
+          "kind": "collection",
+          "paid": 39.99,
+          "tax": 2.8,
+          "msrp": 39.99,
+          "market": 64.08,
+          "market_src": "用最低值：Out of Games $64.08（日期未標）；Pokemon Wizard $94.27（11/15）、Out of Games $89.20",
+          "note": "原價用 12/4 B&N 和 Target 架上價 $39.99（英國建議售價 £37.99）；收據 UPC 0196214158672 跟一般版 196214145146 不同，可能是 12/4 再版；稅是整張 $10.15 按金額分的",
+          "photo": "photos/bn-1204-binder.jpg"
+        },
+        {
+          "name": "Mega Forces Tin（Mega Dragonite ex）",
+          "cat": "pokemon",
+          "kind": "tin",
+          "paid": 24.99,
+          "tax": 1.75,
+          "msrp": 21.99,
+          "market": null,
+          "market_src": "還沒查到成交價",
+          "note": "原價 $21.99 出處 PokeBeach；三款 Mega Dragonite／Darkrai／Zeraora ex，買的是 Mega Dragonite（使用者 12/5 說）；稅是整張 $10.15 按金額分的；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-mega-tin.jpg"
+        },
+        {
+          "name": "袋子費",
+          "cat": "misc",
+          "paid": 0.1,
+          "tax": 0
+        }
+      ]
+    },
+    {
+      "id": "bn-1124",
+      "date": "2026-11-24",
+      "store": "Barnes & Noble Shady Ave",
+      "ref": "11/24 口述，沒有收據",
+      "items": [
+        {
+          "name": "Mega Evolution Delta Reign Elite Trainer Box",
+          "cat": "pokemon",
+          "kind": "etb",
+          "paid": 61,
+          "tax": 0,
+          "msrp": 49.99,
+          "market": 104.99,
+          "market_src": "用最低值：Misprint 售價 $104.99（日期未標）；Out of Games $133.04",
+          "note": "口述每盒 $61，原本共 2 盒，另一盒是 Amazon 訂單（az-1123），12/5 說已取消；日期是 11/24 口述「今天買的」；沒有收據，稅額不知道（12/13 確認），稅記 0，$61 可能已含稅",
+          "photo": "photos/delta-reign-etb.jpg"
+        }
+      ]
+    },
+    {
+      "id": "bn-1124-2",
+      "date": "2026-11-24",
+      "store": "Barnes & Noble Shady Ave",
+      "ref": "11/24 口述，沒有收據",
+      "items": [
+        {
+          "name": "30th Celebration Mini Tin（Mewtwo）",
+          "cat": "pokemon",
+          "kind": "tin",
+          "paid": 13,
+          "tax": 0,
+          "msrp": 9.99,
+          "market": 21.55,
+          "market_src": "Mewtwo 款：DittoBase $21.55（11/28）；之前查的各款 $25–$98（Misprint 10/23 最低 $25.39）",
+          "note": "口述含稅 $13，稅沒有拆開（paid 已含稅）；日期是 11/24 口述「今天買的」；款式依 12/5 弟弟傳的實物照（跟 Delta Reign ETB 同一袋）判斷是 Mewtwo，對應哪一筆是推論",
+          "photo": "photos/bn-1124-mewtwo-tin.jpg"
+        }
+      ]
+    },
+    {
       "id": "bn-4551",
       "date": null,
       "store": "Barnes & Noble Shady Ave",
@@ -31,7 +173,8 @@
           "msrp": 49.99,
           "market": 173.08,
           "market_src": "TCGIndex，日期未標",
-          "note": "原價 $49.99 出處 ICv2；收據的 T 是 Trove"
+          "note": "原價 $49.99 出處 ICv2；收據的 T 是 Trove；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-trove.jpg"
         },
         {
           "name": "袋子費",
@@ -56,7 +199,8 @@
           "msrp": 21.99,
           "market": 95.43,
           "market_src": "Sylveon $95.43、Greninja $108.18（Out of Games，日期未標）；不確定哪個，先用較低的",
-          "note": "收據只寫 EX Box 1，是 Sylveon 還是 Greninja 不確定；稅是整張 $3.36 按金額分的"
+          "note": "收據只寫 EX Box 1，是 Sylveon 還是 Greninja 不確定；稅是整張 $3.36 按金額分的；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-ex-box.jpg"
         },
         {
           "name": "First Partner Illustration Collection",
@@ -67,7 +211,8 @@
           "msrp": null,
           "market": null,
           "market_src": "查了，但不確定是哪一系列，價格對不起來，先不填",
-          "note": "原價還沒查"
+          "note": "原價還沒查；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-first-partner.jpg"
         }
       ]
     },
@@ -85,7 +230,8 @@
           "msrp": null,
           "market": null,
           "market_src": "還不知道是哪個商品，查不到",
-          "note": "收據品名被截斷，UPC 0196214158368，還沒查到是哪個商品"
+          "note": "收據品名被截斷，UPC 0196214158368，還沒查到是哪個商品；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-display.jpg"
         },
         {
           "name": "Mega Evolution Delta Reign Elite Trainer Box",
@@ -96,7 +242,8 @@
           "msrp": 49.99,
           "market": 133.04,
           "market_src": "一般 ETB 市價（Out of Games，日期未標；9/30 預購期 $133.50），發售後可能會降",
-          "note": "收據寫 S6 ETB；B&N 可能是自家版本，原價用一般 ETB 的 $49.99 計算"
+          "note": "收據寫 S6 ETB；B&N 可能是自家版本，原價用一般 ETB 的 $49.99 計算",
+          "photo": "photos/delta-reign-etb.jpg"
         },
         {
           "name": "30th Ultra-Premium Collection Day 版（Espeon ex）",
@@ -107,7 +254,8 @@
           "msrp": 179.99,
           "market": 373.85,
           "market_src": "Day 版市價（11/7 查的）",
-          "note": "已確認是 Day 版"
+          "note": "已確認是 Day 版；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-upc-day.jpg"
         },
         {
           "name": "2026-27 Topps NBA Flagship Blaster",
@@ -118,7 +266,8 @@
           "msrp": null,
           "market": null,
           "market_src": "剛發售，還沒有二手成交資料",
-          "note": "Topps 沒公布官方原價；卡店預售標 $49.94（Diamond Cards Online），付的比卡店便宜"
+          "note": "Topps 沒公布官方原價；卡店預售標 $49.94（Diamond Cards Online），付的比卡店便宜；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-nba-blaster.jpg"
         },
         {
           "name": "袋子費",
@@ -142,7 +291,8 @@
           "msrp": null,
           "market": null,
           "market_src": "剛發售，還沒有二手成交資料",
-          "note": "標價 $29.99，會員折 $5.00"
+          "note": "標價 $29.99，會員折 $5.00；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-nba-blaster.jpg"
         },
         {
           "name": "袋子費",
@@ -168,7 +318,8 @@
           "msrp": 43.98,
           "market": 203.61,
           "market_src": "Sylveon $95.43 ＋ Greninja $108.18（Out of Games，日期未標）",
-          "note": "Walmart 抽籤中的；總額 $74.84，稅用總額減 $69.94 算；日期用 10/14 抽籤日（推論，實際扣款日不確定）；原價 2 × $21.99"
+          "note": "Walmart 抽籤中的；總額 $74.84，稅用總額減 $69.94 算；日期用 10/14 抽籤日（推論，實際扣款日不確定）；原價 2 × $21.99；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-ex-bundle.jpg"
         }
       ]
     },
@@ -186,7 +337,8 @@
           "msrp": 49.99,
           "market": 178.28,
           "market_src": "TCGplayer 市價（Pokemon Wizard，日期未標）",
-          "note": "上午 10:15；標價 $69.99，會員折 $3.89；稅是整張收據 $5.95 按金額分的"
+          "note": "上午 10:15；標價 $69.99，會員折 $3.89；稅是整張收據 $5.95 按金額分的；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-etb-30th.jpg"
         },
         {
           "name": "30th Poster Collection",
@@ -197,7 +349,8 @@
           "msrp": 14.99,
           "market": 38.91,
           "market_src": "用最低值：The Hobby Bin 10/3 $38.91；其他來源 $61–$88，沒標日期",
-          "note": "上午 10:15；標價 $19.99，會員折 $1.11；原價 $14.99 已由 Pokémon Center 官網確認（11/11）"
+          "note": "上午 10:15；標價 $19.99，會員折 $1.11；原價 $14.99 已由 Pokémon Center 官網確認（11/11）；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-poster.jpg"
         },
         {
           "name": "袋子費",
@@ -215,7 +368,8 @@
           "msrp": 14.99,
           "market": 38.91,
           "market_src": "用最低值：The Hobby Bin 10/3 $38.91；其他來源 $61–$88，沒標日期",
-          "note": "下午 4:56 第二張收據；原價 $14.99 已由 Pokémon Center 官網確認（11/11）"
+          "note": "下午 4:56 第二張收據；原價 $14.99 已由 Pokémon Center 官網確認（11/11）；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-poster.jpg"
         },
         {
           "name": "袋子費",
@@ -240,7 +394,8 @@
           "msrp": 49.99,
           "market": 178.28,
           "market_src": "TCGplayer 市價（Pokemon Wizard，日期未標）；其他來源 $191–196",
-          "note": "收據交易 #1951 沒拍到日期，依 10/6 說的；這次順便辦了 B&N 會員"
+          "note": "收據交易 #1951 沒拍到日期，依 10/6 說的；這次順便辦了 B&N 會員；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-etb-30th.jpg"
         },
         {
           "name": "袋子費",
@@ -264,7 +419,8 @@
           "msrp": 14.99,
           "market": 38.91,
           "market_src": "用最低值：The Hobby Bin 10/3 $38.91；其他來源 $61–$88，沒標日期",
-          "note": "上午 9:21；原價 $14.99 已由 Pokémon Center 官網確認（11/11）"
+          "note": "上午 9:21；原價 $14.99 已由 Pokémon Center 官網確認（11/11）；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-poster.jpg"
         },
         {
           "name": "30th Mini Tin（款式隨機）",
@@ -276,7 +432,8 @@
           "msrp": 19.98,
           "market": 50.78,
           "market_src": "每個看款式 $25–$98；用最低值 Misprint 10/23 $25.39 ×2",
-          "note": "每個 $12.99；原價每個 $9.99 已由 Pokémon Center 官網確認（11/11），上限每個 $12.49"
+          "note": "每個 $12.99；原價每個 $9.99 已由 Pokémon Center 官網確認（11/11），上限每個 $12.49；圖片是 Claude 畫的動畫風示意圖（原創，不是實物照）",
+          "photo": "photos/art-mini-tin.jpg"
         }
       ]
     }

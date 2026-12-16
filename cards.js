@@ -2,6 +2,7 @@
    同一支檔案有兩份：card-ledger 獨立網站自己一份、家的旅程（family-dividend-web）的「收藏」分頁一份。
    家的旅程「只讀資料、不載入 card-ledger 的程式」——兩邊網域不同，避免外部程式碰到家的旅程存的 Token。
    設定（載入前設在 window）：
+     CARDS_SHARE 「分享」按鈕給出的網址（預設＝目前這頁）
      CARDS_SRC   要讀的 cards.json 來源陣列，依序嘗試（預設 ["cards.json"]）。
                  字串＝一般網址；{ gh: "owner/repo/path" }＝用這支手機的 GitHub Token（localStorage gh_token）走 API 讀私人 repo。
                  每個來源可加 label（顯示在購買紀錄下方，讓人知道現在讀的是哪一份）。
@@ -14,6 +15,7 @@
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const SRC = window.CARDS_SRC || ["cards.json"];
+const SHARE = window.CARDS_SHARE || location.href.split(/[?#]/)[0];
 const num = v => (typeof v === "number" && isFinite(v)) ? v : 0;
 const ct = n => Math.round((+n || 0) * 100);                       // 一律用「分」算，避免浮點誤差
 const usd = c => "$" + (c / 100).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
@@ -291,7 +293,22 @@ function loadFx(){
   }).catch(() => {}).finally(() => { fxBusy = false; });
   (window.requestIdleCallback || (f => setTimeout(f, 300)))(go);
 }
+/* 分享（12/17 加回）：給訪客連結（collection/?guest=1），手機用系統分享，電腦複製到剪貼簿 */
+async function share(btn){
+  const url = SHARE;
+  const label = btn.lastChild, old = label.textContent;
+  try {
+    if (navigator.share) { await navigator.share({ title: "卡牌收藏帳本", url }); return; }
+    await navigator.clipboard.writeText(url); label.textContent = "已複製連結";
+  } catch (err) {
+    if (err && err.name === "AbortError") return;
+    label.textContent = "複製失敗"; console.log(url);
+  }
+  setTimeout(() => { label.textContent = old; }, 1800);
+}
 document.addEventListener("click", e => {
+  const sh = e.target.closest("#cgShare");
+  if (sh){ share(sh); return; }
   const cu = e.target.closest("#cgOverBox .cg-cur button[data-cur]");
   if (cu && C){ CUR = cu.dataset.cur; ls.set("cg_cur", CUR); const all = flat(C); renderOver(C, all); renderShelf(C, all); renderLog(C); return; }
   const f = e.target.closest("#cgShelfBox .cg-chips button[data-f]");
