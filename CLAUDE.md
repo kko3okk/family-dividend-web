@@ -49,6 +49,13 @@
 - 畫面在 `home.js`，資料在**私有庫** `family-dividend-data/home.json`（金額、分工、仲介電話都只放私有庫，這裡不要寫任何數字）。
 - 結構有改（新增卡片、欄位）才改 `home.js`，並更新 `index.html` 的 `?v=`、`APP_VERSION` 和 `version.json`。
 
+## 家 → 購屋追蹤（12/16）
+
+- 「家」分頁最上面五張卡（候選社區、3 房成交走勢、在售物件、周邊行情、檢查紀錄），畫面在 `housing.js`，資料在**私有庫** `family-dividend-data/housing.json`（成交價、目標價只放私有庫，這裡不要寫數字）。`housing.js` 包住 `window.Home.render`，切到家分頁時一起畫。
+- 資料由 Claude 排程任務「房市實價登錄追蹤（內政部原始檔）」每月 2、12、22 日 18:51 更新：用 Mac mini 的 Chrome 在內政部網站同源讀實價登錄原始檔，加上 591／樂居在售物件，改 `housing.json`（每次要更新 `updated_at`，排程紅綠燈靠它）並同步寫 Google 試算表「台中中科周邊購屋時機研究」的「實價追蹤紀錄」分頁。
+- 候選社區有增減時改 `housing.json` 的 `communities`（id／name／target／rank…）和排程任務的追蹤清單。結構有改才改 `housing.js`，並更新 `index.html` 的 `?v=`、`APP_VERSION` 和 `version.json`。
+- 上面「家（買房計畫）」那段的舊卡片（home.json）仍在購屋追蹤下方，維持不動。
+
 ## 主動池出場判定
 
 第 7 條（2026-10-13 G 規則）三條出場線由私有庫 `holdings_check.py` 的 `exit_eval()` 每日計算，寫進 `holdings/status.json` 每檔的 `exit`（lines／hits／nearest／h55）；網站 `posCard()` 再用即時價重算並顯示「觸發出場：原因」。規則文字以 `RULES.md` 第 7 條為準；兩邊的算法要跟 `research/bt/trim.py` 一致（前 55 日不含當日、持有高點含當日）。改規則時三處一起改。
