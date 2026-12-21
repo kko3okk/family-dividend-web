@@ -6,9 +6,9 @@
 <script src="gate.js?v=9"></script>
 <script src="trip-kit/icons.js?v=11"></script>
 <script>/* 外觀主題（設定 → 外觀主題）：繪製前套上，避免閃一下 */
-(function(){try{var t=localStorage.getItem("uiTheme")||"";if(!/^[abc]$/.test(t))return;var d=document.documentElement;d.setAttribute("data-theme",t);
-var bg={a:"#FBF6E6",b:"#F5F0E4",c:"#F2F2F7"}[t];document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=bg;});
-if(t==="b"){var l=document.createElement("link");l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap";document.head.appendChild(l);}}catch(e){}})();</script>
+(function(){try{var t=localStorage.getItem("uiTheme")||"";if(!/^[abcd]$/.test(t))return;var d=document.documentElement;d.setAttribute("data-theme",t);
+var bg={a:"#FBF6E6",b:"#F5F0E4",c:"#F2F2F7",d:"#2B2F6E"}[t];document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=bg;});
+var fu={b:"family=Noto+Serif+TC:wght@600;700",d:"family=Cinzel:wght@600;700&family=Noto+Serif+TC:wght@600;700"}[t];if(fu){var l=document.createElement("link");l.id="fontSerif";l.rel="stylesheet";l.href="https://fonts.googleapis.com/css2?"+fu+"&display=swap";document.head.appendChild(l);}}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
@@ -1465,7 +1465,7 @@ if(t==="b"){var l=document.createElement("link");l.rel="stylesheet";l.href="http
     .sp-hd{padding-left:max(18px,calc(50% - 280px));padding-right:max(18px,calc(50% - 280px))}
   }
 </style>
-<link rel="stylesheet" href="themes.css?v=2026.12.21-1700">
+<link rel="stylesheet" href="themes.css?v=2026.12.21-1720">
 </head>
 <body>
 
@@ -1861,6 +1861,7 @@ if(t==="b"){var l=document.createElement("link");l.rel="stylesheet";l.href="http
         <button class="th-card" data-th="a"><span class="th-pv" style="background:#FBF6E6"><span class="th-bar" style="background:#D9A40A"></span><span class="th-cd" style="background:#fff;border-radius:11px;box-shadow:0 1px 2px rgba(78,48,21,.08),0 6px 14px -10px rgba(78,48,21,.3)"><i style="background:#4E3015;width:70%"></i><i style="background:#DB7396;width:45%"></i></span></span><span class="th-nm">A｜みのわ精修<small>同一套暖色，圓角、陰影收斂，數字更清楚</small></span></button>
         <button class="th-card" data-th="b"><span class="th-pv" style="background:#F5F0E4 repeating-linear-gradient(0deg,transparent 0 10px,rgba(120,100,70,.12) 10px 11px)"><span class="th-bar" style="background:#3E5F8A"></span><span class="th-cd" style="background:#FFFDF7;border-radius:3px;border:1px solid #DDD3BE"><i style="background:#2A241D;width:70%"></i><i style="background:#C4553F;width:45%"></i></span></span><span class="th-nm">B｜和紙手帳<small>方格紙、明體標題、紙膠帶小標、藍染與朱</small></span></button>
         <button class="th-card" data-th="c"><span class="th-pv" style="background:#F2F2F7"><span class="th-bar" style="background:#1C1C1E"></span><span class="th-cd" style="background:#fff;border-radius:9px;"><i style="background:#0A84FF;width:70%"></i><i style="background:#AF52DE;width:45%"></i></span></span><span class="th-nm">C｜清爽 App<small>iOS 系統灰底、白卡無陰影、系統藍紫</small></span></button>
+        <button class="th-card" data-th="d"><span class="th-pv" style="background:linear-gradient(180deg,#2B2F6E,#5B4C9A 55%,#C9B8E8)"><span class="th-bar" style="background:linear-gradient(90deg,#A8822F,#F2D98A,#A8822F)"></span><span class="th-cd" style="background:#fff;border-radius:12px;border:1px solid rgba(201,162,74,.6)"><i style="background:#1A2160;width:70%"></i><i style="background:#D9508A;width:45%"></i></span></span><span class="th-nm">D｜童話故事書<small>夜空星光、皇家藍與燙金、襯線標題</small></span></button>
       </div>
       <div class="sp-note">點一下馬上換，可以切回去比較。只影響這支手機；旅程手帖頁目前維持原本的樣式。</div>
     </div>
@@ -2017,7 +2018,7 @@ function setSndIcon(state){const b=document.getElementById("sndBtn");if(!b)retur
   b.innerHTML=SND_ICON[state==="off"?"off":"on"];b.classList.toggle("dim",state==="pending");b.classList.toggle("on",state==="on");}
 setSndIcon("off");
 const TODO_ICON={"💰": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"7\" rx=\"6.5\" ry=\"2.8\"/><path d=\"M5.5 7v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V7\"/><path d=\"M5.5 12v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5\"/></svg>", "📅": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"4\"/><path d=\"M8 3.5v4M16 3.5v4M4 10.5h16\"/></svg>", "📝": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4h7l4 4v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/><path d=\"M14 4v4h4M8.5 12.5h7M8.5 16h4.5\"/></svg>", "🛒": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 8.5h13l-1.2 10a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8Z\"/><path d=\"M9 8.5V7a3 3 0 0 1 6 0v1.5\"/></svg>"};
-const APP_VERSION="2026.12.21-1700";
+const APP_VERSION="2026.12.21-1720";
 const OWNER="kko3okk", REPO="family-dividend-data", FILE="data.json";
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
 const MILES=[{name:"旅遊站",amt:150000,icon:"🎈"},{name:"房貸站",amt:610000,icon:"🏡"},{name:"退休站",amt:1000000,icon:"🏯"}];
@@ -3419,6 +3420,6 @@ addEventListener("resize",()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(DATA)
 <!-- 收藏帳本：資料讀 hic003cih/card-ledger 的 cards.json（只讀資料，不載入那邊的程式）；讀不到退回 data/cards.json -->
 <script>window.CARDS_SRC=[{gh:"hic003cih/card-ledger/cards.json",label:"弟弟的 card-ledger（即時）"},{gh:"kko3okk/family-dividend-data/cards.json",label:"自己私有庫的副本（記帳時同步）"},{url:"https://raw.githubusercontent.com/hic003cih/card-ledger/main/cards.json",label:"弟弟的 card-ledger（公開網址）"},{url:"data/cards.json",label:"網站的公開副本（分享頁用，記帳時同步）"}];window.CARDS_SHARE=new URL("collection/?guest=1",location.href).href;</script>
 <script src="cards.js?v=2026.12.17-0010"></script>
-<script src="settings.js?v=2026.12.21-1700"></script>
+<script src="settings.js?v=2026.12.21-1720"></script>
 </body>
 </html>
