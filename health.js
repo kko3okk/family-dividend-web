@@ -497,7 +497,8 @@ function render(){
 
 /* ── 財務 / 健康 切換 ── */
 function setMode(m, scroll){
-  const h = m === "health", t = m === "travel", k = m === "home", g = m === "tcg";
+  const h = m === "health", t = m === "travel", k = m === "home", g = m === "tcg", td = m === "today";
+  document.body.classList.toggle("mode-today", td);
   document.body.classList.toggle("mode-health", h);
   document.body.classList.toggle("mode-travel", t);
   document.body.classList.toggle("mode-home", k);
@@ -505,7 +506,8 @@ function setMode(m, scroll){
   $("domain").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.d === m));
   try { localStorage.setItem(LS_MODE, m); } catch(e){}
   const br = document.querySelector(".gbrand"); if (br) br.setAttribute("href", h ? "#secHBody" : t ? "#secTNext" : k ? "#secKPlan" : g ? "#secCgOver" : "#secMap");
-  if (h) { render(); if (!TRIP.size) loadTrips(); if (!loaded && token()) pull(); }
+  if (td) { try { window.Today?.render(); } catch(e){} }
+  else if (h) { render(); if (!TRIP.size) loadTrips(); if (!loaded && token()) pull(); }
   else if (t) { try { window.Travel?.render(); } catch(e){} }
   else if (k) { try { window.Home?.render(); } catch(e){} }
   else if (g) { try { window.Cards?.render(); } catch(e){} }
@@ -578,12 +580,13 @@ const hashK = /^#(secK|home)/.test(location.hash);
 const hashG = /^#(secCg|tcg)/.test(location.hash);
 let mode = "fin"; try {
   const st = localStorage.getItem("startTab");            // 設定頁「打開時先看」
-  mode = st && st !== "last" ? st : (localStorage.getItem(LS_MODE) || "fin");
+  mode = st === null ? "today" : st !== "last" ? st : (localStorage.getItem(LS_MODE) || "today");   // 12/21 新排版：沒設定過就先看「今天」
 } catch(e){}
 setMode(hashH ? "health" : hashT ? "travel" : hashK ? "home" : hashG ? "tcg" : mode, false);
 if (!document.body.classList.contains("mode-health")) pull();   // 背景先載入，切過去就有資料
 loadTrips();
 window.Health = { render, pull, setMode,
+  todayStat(){ if (!HD) return null; const p = who(); return { ...dayStat(p, today()), trip: isTrip(today()), moves: MV(p).map(m => { const e = entry(p, today()), c = e && e.c ? (e.c[m.id] || 0) : 0, t = (targetsFor(p, today())[m.id]) || plan(p).targets[m.id] || defOf(m); return { name: m.name, c, t }; }) }; },   // 給「今天」頁
   info(){                                                  // 給設定頁看的摘要
     const txt = { ok:"已同步", pending:"等待同步", syncing:"同步中", local:"只存在這支手機", err:"同步失敗", idle:token() ? (loaded ? "已同步" : "載入中") : "只存在這支手機" };
     if (!HD) return { ready:false, syncText: txt[syncState] || "–" };

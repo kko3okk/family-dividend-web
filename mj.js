@@ -434,5 +434,8 @@ loadLocal();
 let sub = "kb"; try { sub = localStorage.getItem(LS_SUB) || "kb"; } catch(e){}
 if (/^#(mj|secMJ)/.test(location.hash)) sub = "mj";
 setSub(sub);
-window.MJ = { render, pull, setSub };
+window.MJ = { render, pull, setSub,
+  info(){ if (!D) return null; const p = who(), L = logs(p); if (!L.length) return null;   // 給「今天」頁：下一針與筆的到期
+    const pen = activePen(p), pi = pen ? penInfo(p, pen) : null;
+    return { next: nextDate(p), site: nextSite(p).name, penExp: pi ? pi.exp : null, penLeft: pi ? pi.left : null }; } };
 })();

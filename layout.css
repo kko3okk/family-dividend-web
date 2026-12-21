@@ -1,0 +1,127 @@
+/* ═══ 家的旅程 · 新排版（2026-12-21）：「今天」首頁＋總覽磚塊＋底部滑出視窗
+   畫面邏輯在 layout.js。顏色只用主題變數，四個外觀主題共用。 ═══ */
+
+/* 收成磚塊的卡片平常藏起來，只在滑出視窗裡出現 */
+body.ly .ly-tiled:not(.ly-in){display:none!important}
+body.ly .glinks{display:none!important}
+body.ly .gprog{display:none}
+
+/* 「今天」分頁的顯示切換 */
+body:not(.mode-today) .td{display:none!important}
+body.mode-today .fin,body.mode-today .hl,body.mode-today .tv,body.mode-today .hm,body.mode-today .cg,
+body.mode-today .pseg,body.mode-today .mjseg,body.mode-today .fab{display:none!important}
+
+/* 手機版：底部分頁列換成「今天」，設定改到右上角 */
+@media(max-width:760px){ #gearBtn{display:grid!important} }
+
+/* ── 重點卡（財務） ── */
+.ly-hero{margin:0 0 14px}
+.ly-hero-in{width:100%;display:flex;align-items:center;gap:16px;padding:20px;border:none;text-align:left;cursor:pointer;font:inherit;color:var(--ink);
+  background:var(--card);border-radius:28px;box-shadow:var(--soft);-webkit-tap-highlight-color:transparent}
+.ly-hero-in:active{transform:scale(.99)}
+.ly-ring{flex:none;width:96px;height:96px}
+.ly-ring circle{fill:none;stroke-width:10}
+.ly-ring .bg{stroke:var(--card2)}
+.ly-ring .fg{stroke:var(--pcol,var(--chang));stroke-linecap:round;transform:rotate(-90deg);transform-origin:48px 48px;stroke-dasharray:0 251.3;transition:stroke-dasharray .8s cubic-bezier(.22,.61,.36,1)}
+.ly-ring text{font:600 19px/1 var(--mono);fill:var(--brown)}
+.ly-hero-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.ly-en{font:700 11px/1.2 var(--mono);letter-spacing:.2em;color:color-mix(in srgb,var(--pcol,var(--chang)) 72%,var(--brown))}
+.ly-k{font-size:13px;color:var(--mut)}
+.ly-big{font:600 28px/1.1 var(--mono);color:var(--brown);font-variant-numeric:tabular-nums;letter-spacing:0}
+.ly-sub{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
+
+/* 重點卡（其他分頁＝原本的卡片）放最上面 */
+.ly-herocard{margin-bottom:14px!important}
+
+/* ── 兩欄磚塊 ── */
+.ly-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 18px}
+.ly-grid:empty{display:none}
+.cards.fin + .ly-grid,.ly-grid + .scene{margin-top:0}
+.ly-tile{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-height:104px;padding:14px;border:none;border-radius:22px;
+  background:var(--card);box-shadow:var(--soft);text-align:left;font:inherit;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent;
+  transition:transform .15s}
+.ly-tile:active{transform:scale(.97)}
+.ly-tile[hidden]{display:none}
+.ly-tile .ly-t{font-size:15px;font-weight:700;color:var(--brown);letter-spacing:.06em;line-height:1.3}
+.ly-tile .ly-s{font-size:12.5px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
+.ly-tile.t-y{background:var(--chang-soft);box-shadow:none}
+.ly-tile.t-g{background:var(--green-soft);box-shadow:none}
+.ly-tile.t-p{background:var(--wife-soft);box-shadow:none}
+.ly-tile.t-v{background:color-mix(in srgb,var(--card2) 55%,#E9E1F5);box-shadow:none}
+.ly-tile.t-g .ly-en{color:var(--green-ink)}
+.ly-tile.t-p .ly-en{color:color-mix(in srgb,var(--wife) 75%,var(--brown))}
+@media(min-width:960px){ .ly-grid{grid-template-columns:repeat(4,minmax(0,1fr))} }
+
+/* ── 底部滑出視窗 ── */
+.ly-sheet{position:fixed;inset:0;z-index:80;visibility:hidden;pointer-events:none}
+.ly-sheet.on{visibility:visible;pointer-events:auto}
+.ly-scrim{position:absolute;inset:0;background:rgba(40,30,20,.36);opacity:0;transition:opacity .25s}
+.ly-sheet.on .ly-scrim{opacity:1}
+.ly-panel{position:absolute;left:0;right:0;bottom:0;max-height:90vh;max-height:90dvh;display:flex;flex-direction:column;margin:0 auto;max-width:760px;
+  background:var(--paper);border-radius:26px 26px 0 0;box-shadow:0 -20px 40px -20px rgba(0,0,0,.35);transform:translateY(102%);
+  transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.ly-sheet.on .ly-panel{transform:none}
+.ly-grab{width:40px;height:5px;border-radius:999px;background:var(--line);margin:8px auto 0;flex:none}
+.ly-sh-hd{display:flex;align-items:center;gap:10px;padding:8px 16px 8px 20px;flex:none}
+.ly-sh-tt{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ly-sh-tt b{font-size:18px;color:var(--brown);letter-spacing:.08em}
+.ly-x{flex:none;width:40px;height:40px;border:none;border-radius:50%;background:var(--card);color:var(--brown);display:grid;place-items:center;cursor:pointer;box-shadow:var(--soft)}
+.ly-x svg{width:18px;height:18px}
+.ly-sh-body{overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:4px 12px calc(24px + env(safe-area-inset-bottom))}
+.ly-sh-body>.card{margin:0!important}
+.ly-sh-body>.card>h3:first-child{display:none}           /* 標題已經在視窗頂端 */
+.ly-sh-body>.card>h3:first-child:has(button,.tv-mode,.cg-share){display:flex;font-size:0;margin-bottom:6px;justify-content:flex-end}
+.ly-sh-body>.card>h3:first-child:has(button,.tv-mode,.cg-share)::before{display:none}
+.ly-sh-body>.card>h3:first-child:has(button,.tv-mode,.cg-share) *{font-size:12.5px}
+.ly-sh-body>.scene{margin:0!important}
+body.ly-sheet-open{overflow:hidden}
+body.ly-sheet-open .tabbar,body.ly-sheet-open .fab{visibility:hidden}
+@media(prefers-reduced-motion:reduce){.ly-panel,.ly-scrim{transition:none}}
+
+/* ═══ 今天 ═══ */
+#todayApp{margin-top:4px}
+.td-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 6px}
+.td-head b{font:600 20px/1.2 var(--mono);color:var(--brown)}
+.td-head span{font-size:13px;color:var(--mut)}
+.td-gh{margin:16px 0 8px 58px;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--pcol,var(--chang)) 70%,var(--brown));letter-spacing:.16em}
+.td-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
+.td-ev{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px}
+.td-when{padding-top:15px;text-align:right;font:600 12.5px/1.2 var(--mono);color:var(--mut)}
+.td-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border-radius:20px;background:var(--card);box-shadow:var(--soft);cursor:pointer}
+.td-card[data-go=""][data-href=""]{cursor:default}
+.td-tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--card2);color:var(--mut)}
+.td-tag.k-fin{background:var(--chang-soft);color:color-mix(in srgb,var(--chang) 60%,#000)}
+.td-tag.k-health{background:var(--green-soft);color:var(--green-ink)}
+.td-tag.k-mj{background:var(--wife-soft);color:color-mix(in srgb,var(--wife) 70%,#000)}
+.td-tag.k-home{background:color-mix(in srgb,var(--card2) 40%,#DDEFF1);color:#2F6E78}
+.td-tag.k-travel{background:color-mix(in srgb,var(--card2) 40%,#ECE4F7);color:#5E4594}
+.td-t{font-size:15px;color:var(--brown);letter-spacing:.04em;line-height:1.4}
+.td-s{font-size:12.5px;color:var(--mut);line-height:1.55}
+.td-act{margin-top:4px;border:none;padding:8px 16px;border-radius:999px;background:var(--brown);color:var(--card);font:700 12.5px/1 inherit;font-family:inherit;cursor:pointer}
+.td-ev.done .td-card{background:var(--green-soft);box-shadow:none}
+.td-ev.done .td-t{color:var(--green-ink)}
+@media(min-width:960px){ #todayApp{max-width:640px;margin-left:auto;margin-right:auto} }
+
+/* ── 主題細節 ── */
+html[data-theme="b"] .ly-hero-in,html[data-theme="b"] .ly-tile,html[data-theme="b"] .td-card{border-radius:6px;border:1px solid var(--line)}
+html[data-theme="b"] .ly-tile.t-y,html[data-theme="b"] .ly-tile.t-g,html[data-theme="b"] .ly-tile.t-p,html[data-theme="b"] .ly-tile.t-v{border-style:dashed}
+html[data-theme="b"] .ly-panel{border-radius:10px 10px 0 0}
+html[data-theme="b"] .td-act,html[data-theme="b"] .ly-x{border-radius:6px}
+html[data-theme="c"] .ly-hero-in{border-radius:14px}
+html[data-theme="c"] .ly-tile,html[data-theme="c"] .td-card{border-radius:14px}
+html[data-theme="c"] .ly-tile .ly-t,html[data-theme="c"] .td-t{letter-spacing:0}
+html[data-theme="c"] .ly-en{color:var(--mut2);letter-spacing:.04em;font-family:var(--font-round)}
+html[data-theme="c"] .td-act{background:var(--pcol,var(--chang));color:#fff}
+html[data-theme="c"] .ly-panel{border-radius:14px 14px 0 0}
+html[data-theme="d"] .ly-hero-in,html[data-theme="d"] .ly-tile,html[data-theme="d"] .td-card{border:1px solid rgba(201,162,74,.38)}
+html[data-theme="d"] .ly-tile .ly-en,html[data-theme="d"] .ly-hero .ly-en{font-family:"Cinzel",serif;color:#9A7426}
+html[data-theme="d"] .td-act{background:var(--chang);color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold2)}
+html[data-theme="d"] .td-gh{color:#9A7426;font-family:var(--d-title)}
+html[data-theme="d"] .ly-sh-hd{background:transparent}
+html[data-theme="d"] .ly-panel{background:var(--paper);box-shadow:0 0 0 1px rgba(201,162,74,.4),0 -20px 40px -20px rgba(31,37,82,.5)}
+/* 童話主題：時間線最上面落在夜空漸層上，日期與分組標題加一層底 */
+html[data-theme="d"] .td-head{background:var(--card);padding:12px 16px;border-radius:18px;border:1px solid rgba(201,162,74,.38);margin:0 0 6px}
+html[data-theme="d"] .td-gh,html[data-theme="d"] .td-when span{position:relative}
+html[data-theme="d"] .td-gh{display:inline-block;background:rgba(255,253,247,.9);padding:3px 10px;border-radius:999px;margin-left:52px}
+html[data-theme="d"] .td-when{color:var(--brown)}
+html[data-theme="d"] .td-when{text-shadow:0 0 6px #fff,0 0 2px #fff}

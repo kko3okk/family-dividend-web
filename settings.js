@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const page = $("setPage"); if (!page) return;
 page.classList.add("gone");
 const NAME = { chang: "CHANG", wife: "老婆" };
-const TAB = { last: "記住上次", home: "家", fin: "財務", health: "健康", tcg: "收藏", travel: "旅遊" };
+const TAB = { last: "記住上次", today: "今天", home: "家", fin: "財務", health: "健康", tcg: "收藏", travel: "旅遊" };
 const LS_START = "startTab", LS_THEME = "uiTheme";
 const THEME = { "": "目前", a: "A 精修", b: "B 手帳", c: "C 清爽", d: "D 童話" };
 const THEME_BG = { "": "#FDF7E1", a: "#FBF6E6", b: "#F5F0E4", c: "#F2F2F7", d: "#2B2F6E" };
@@ -53,7 +53,7 @@ function showViews(anim){
 
 /* ── 內容 ── */
 function hasToken(){ try { return !!token(); } catch(e){ return false; } }
-function startTab(){ try { return localStorage.getItem(LS_START) || "last"; } catch(e){ return "last"; } }
+function startTab(){ try { return localStorage.getItem(LS_START) || "today"; } catch(e){ return "today"; } }
 function curTheme(){ try { const t = localStorage.getItem(LS_THEME) || ""; return THEME[t] ? t : ""; } catch(e){ return ""; } }
 function applyTheme(t){
   try { localStorage.setItem(LS_THEME, t); } catch(e){}
