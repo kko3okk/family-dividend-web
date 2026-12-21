@@ -18,6 +18,19 @@
   function sset(k, v) { try { sessionStorage.setItem(k, v); } catch (e) {} }
   function hash(s) { var h = 5381; for (var i = 0; i < s.length; i++) h = ((h << 5) + h + s.charCodeAt(i)) | 0; return (h >>> 0).toString(36) + ":" + s.length; }
 
+  // 外觀主題（12/21）：首頁「設定 → 外觀主題」存在 uiTheme；每頁 <head> 都會先跑這支，所以旅程頁也一起套
+  (function theme() {
+    var t = get("uiTheme") || "";
+    if (!/^[abcd]$/.test(t)) return;
+    var d = document.documentElement; d.setAttribute("data-theme", t);
+    var bg = { a: "#FBF6E6", b: "#F5F0E4", c: "#F2F2F7", d: "#2B2F6E" }[t];
+    document.addEventListener("DOMContentLoaded", function () { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = bg; });
+    if (t === "d" && !document.getElementById("fontSerif")) {
+      var l = document.createElement("link"); l.id = "fontSerif"; l.rel = "stylesheet";
+      l.href = "https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&display=swap"; document.head.appendChild(l);
+    }
+  })();
+
   var tok = get("gh_token") || "";
   var rec = null; try { rec = JSON.parse(get("authOK") || "null"); } catch (e) {}
   var verified = !!(tok && rec && rec.h === hash(tok));

@@ -206,3 +206,80 @@ details summary{cursor:pointer}
   .day-cols{columns:2;column-gap:22px}
   .day-cols .day-block{break-inside:avoid}
 }
+
+/* ═══ 外觀主題（2026-12-21）：跟著首頁「設定 → 外觀主題」
+   gate.js 在每頁 <head> 讀 localStorage「uiTheme」，套 <html data-theme="a|b|c|d">；沒選＝みのわ（上面原本的樣子）。 ═══ */
+html[data-theme] nav.pages, html[data-theme] body>nav{background:color-mix(in srgb,var(--paper) 90%,transparent)!important}
+html[data-theme] .daytabs{background:color-mix(in srgb,var(--paper) 92%,transparent)}
+html[data-theme] .cb{border-color:var(--line-c)!important}
+html[data-theme] .syncpanel textarea,html[data-theme] .qlog input,html[data-theme] .paypanel input,html[data-theme] .paypanel select,html[data-theme] .pf input,html[data-theme] .pf select{background:var(--card)!important}
+html[data-theme] .progress-bar{background:var(--card2)!important}
+html[data-theme] .gm,html[data-theme] a.ext{color:var(--mustard)!important}
+
+/* A｜みのわ精修 */
+html[data-theme="a"]{--paper:#FBF6E6;--card2:#F8F1DD;--line-c:#ECE1C4;--ink:#4A3319;--ink2:#86704F;--ink3:#A8936F;--brown:#4E3015;
+  --mustard:#D9A40A;--green:#8DC234;--green-ink:#557F12;--pink:#DB7396;--r:22px;--dot:1px solid #EFE6CF;
+  --soft:0 1px 2px rgba(78,48,21,.06),0 8px 24px -16px rgba(78,48,21,.28)}
+html[data-theme="a"] .hero{border-radius:24px}
+
+/* B｜和紙手帳 */
+html[data-theme="b"]{--paper:#F5F0E4;--card:#FFFDF7;--card2:#F3EDDF;--line-c:#DDD3BE;--ink:#2E2923;--ink2:#6F6658;--ink3:#958B7A;--brown:#2A241D;
+  --mustard:#3E5F8A;--green:#5E8C5A;--green-ink:#456B42;--pink:#C4553F;
+  --yama-l:#F3EBD6;--coral-l:#F6E1DA;--mizu-l:#E2E8F0;--waka-l:#E4EDDF;--fuji-l:#ECE6F0;--yama:#E8D9A8;--mizu:#C9D6E6;--waka:#CFDDC4;--coral:#EBC3B8;
+  --r:6px;--dot:1px dashed #D3C8B0;--soft:0 1px 0 #E6DDCA,1px 3px 0 -1px rgba(46,41,35,.06)}
+html[data-theme="b"] body{background-color:var(--paper)!important;
+  background-image:linear-gradient(rgba(120,100,70,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,100,70,.07) 1px,transparent 1px)!important;
+  background-size:22px 22px!important;background-attachment:fixed!important}
+html[data-theme="b"] .card,html[data-theme="b"] .row,html[data-theme="b"] .dayb,html[data-theme="b"] .leg,html[data-theme="b"] .tw,
+html[data-theme="b"] .paypanel,html[data-theme="b"] .syncpanel,html[data-theme="b"] .stay-bar,html[data-theme="b"] .flight-bar,
+html[data-theme="b"] .fcard,html[data-theme="b"] .hero{border:1px solid var(--line-c)!important;border-radius:6px!important}
+html[data-theme="b"] nav.pages a, html[data-theme="b"] body>nav a,html[data-theme="b"] .dtab,html[data-theme="b"] .chip{border-radius:6px!important}
+html[data-theme="b"] .tip,html[data-theme="b"] .warn,html[data-theme="b"] .principle,html[data-theme="b"] .tldr,html[data-theme="b"] .transit,
+html[data-theme="b"] .altbox,html[data-theme="b"] .payl,html[data-theme="b"] .alt{border-radius:4px!important;border:1px dashed var(--line-c)!important}
+html[data-theme="b"] .sbtn,html[data-theme="b"] .pbtn,html[data-theme="b"] .qlog button{border-radius:6px!important;box-shadow:none!important}
+html[data-theme="b"] .countdown{border-radius:6px}
+
+/* C｜清爽 App */
+html[data-theme="c"]{--paper:#F2F2F7;--card:#FFFFFF;--card2:#F2F2F7;--line-c:#E5E5EA;--ink:#1C1C1E;--ink2:#6C6C70;--ink3:#8E8E93;--brown:#1C1C1E;
+  --mustard:#0A84FF;--green:#34C759;--green-ink:#1F8A3B;--pink:#AF52DE;
+  --yama-l:#FFF4DB;--coral-l:#FDE8F0;--mizu-l:#E5F0FF;--waka-l:#E6F7EA;--fuji-l:#F1EAFB;--yama:#FFE3A3;--mizu:#CFE3FF;--waka:#C9EED2;--coral:#F8C9DA;
+  --r:14px;--dot:.5px solid #D1D1D6;--soft:none;
+  --round:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC",sans-serif;--num:-apple-system,BlinkMacSystemFont,"SF Pro Display",sans-serif}
+html[data-theme="c"] body{letter-spacing:0!important}
+html[data-theme="c"] h1,html[data-theme="c"] h2,html[data-theme="c"] .day-title,html[data-theme="c"] .section-title{letter-spacing:0!important}
+html[data-theme="c"] nav.pages a, html[data-theme="c"] body>nav a,html[data-theme="c"] .dtab,html[data-theme="c"] .chip{box-shadow:none!important;border-radius:10px!important}
+html[data-theme="c"] .hero{border-radius:16px;box-shadow:none}
+html[data-theme="c"] .sbtn,html[data-theme="c"] .pbtn,html[data-theme="c"] .qlog button{border-radius:12px!important;box-shadow:none!important}
+html[data-theme="c"] .day-block .card::before{border-left-style:solid;opacity:.25}
+
+/* D｜童話故事書 */
+html[data-theme="d"]{--paper:#FBF7EE;--card:#FFFFFF;--card2:#F3F0FA;--line-c:#E4DCF0;--ink:#1F2552;--ink2:#5E6390;--ink3:#8A8EB3;--brown:#1A2160;
+  --mustard:#2F4FB0;--green:#2FA58A;--green-ink:#1D7A64;--pink:#D9508A;--gold:#C9A24A;--gold2:#F2D98A;
+  --yama-l:#FBF1D6;--coral-l:#FBE4EF;--mizu-l:#E3E9FA;--waka-l:#DDF3EC;--fuji-l:#ECE6FA;--yama:#F2D98A;--mizu:#C7D3F5;--waka:#B8E6D6;--coral:#F5BFD6;
+  --r:22px;--dot:1px solid #ECE5F5;--soft:0 1px 0 rgba(201,162,74,.35),0 14px 30px -18px rgba(31,37,82,.45)}
+html[data-theme="d"] body{background-color:var(--paper)!important;
+  background-image:radial-gradient(1.4px 1.4px at 12% 18px,#fff 50%,transparent 51%),radial-gradient(1.1px 1.1px at 37% 44px,#fff 50%,transparent 51%),
+    radial-gradient(1.6px 1.6px at 68% 12px,#FFF3C4 50%,transparent 51%),radial-gradient(1px 1px at 84% 50px,#fff 50%,transparent 51%),
+    linear-gradient(180deg,#2B2F6E 0,#4A3F8A 58px,#D9CCEE 110px,var(--paper) 170px)!important;
+  background-repeat:no-repeat!important;background-size:100% 260px!important}
+html[data-theme="d"] nav.pages, html[data-theme="d"] body>nav{background:rgba(43,47,110,.88)!important;box-shadow:0 1px 0 rgba(242,217,138,.35)}
+html[data-theme="d"] nav.pages a, html[data-theme="d"] body>nav a{background:rgba(255,246,218,.12)!important;color:rgba(255,246,218,.82)!important;box-shadow:none!important}
+html[data-theme="d"] nav.pages a.on, html[data-theme="d"] body>nav a.on{background:var(--mustard)!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px var(--gold2)!important}
+html[data-theme="d"] .card,html[data-theme="d"] .row,html[data-theme="d"] .dayb,html[data-theme="d"] .leg,html[data-theme="d"] .tw,
+html[data-theme="d"] .paypanel,html[data-theme="d"] .syncpanel,html[data-theme="d"] .stay-bar,html[data-theme="d"] .flight-bar,
+html[data-theme="d"] .fcard,html[data-theme="d"] .hero{border:1px solid rgba(201,162,74,.38)!important}
+html[data-theme="d"] .countdown{box-shadow:inset 0 0 0 2px var(--gold)}
+html[data-theme="d"] .dtab.on,html[data-theme="d"] .chip.on{box-shadow:inset 0 0 0 1.5px var(--gold2)!important}
+html[data-theme="d"] .sbtn,html[data-theme="d"] .pbtn,html[data-theme="d"] .qlog button{box-shadow:inset 0 0 0 1.5px var(--gold2),0 8px 16px -8px var(--mustard)!important}
+html[data-theme="d"] .fplane::before{border-top-color:var(--gold)}
+html[data-theme="d"] .day-block .card::before{border-left-color:var(--gold)}
+/* 左下「家的旅程」浮動膠囊（trip-home.js 注入）也跟著主題 */
+html[data-theme] #tripHomeFab{background:var(--mustard)!important}
+html[data-theme] #tripShareFab{color:var(--brown)!important}
+html[data-theme] #tripBar{background:color-mix(in srgb,var(--card) 94%,transparent)!important}
+html[data-theme="b"] #tripBar,html[data-theme="b"] #tripHomeFab{border-radius:8px!important}
+html[data-theme="c"] #tripBar{box-shadow:0 6px 18px -8px rgba(0,0,0,.25)!important}
+html[data-theme="c"] #tripHomeFab{font-family:var(--round)!important;letter-spacing:0!important}
+html[data-theme="d"] #tripBar{background:rgba(43,47,110,.92)!important;box-shadow:0 0 0 1px rgba(242,217,138,.4),0 12px 28px -12px rgba(31,37,82,.6)!important}
+html[data-theme="d"] #tripHomeFab{box-shadow:inset 0 0 0 1.5px var(--gold2)}
+html[data-theme="d"] #tripShareFab{color:#FFF6DA!important}
