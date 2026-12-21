@@ -231,3 +231,99 @@ html[data-theme="d"] .yrcard::after{content:"ANNUAL";font-family:var(--serif);co
 html[data-theme="d"] .toast,html[data-theme="d"] #sndMsg{background:#2B2F6E;color:#FFF6DA;box-shadow:0 0 0 1px rgba(242,217,138,.4)}
 @keyframes d-tw{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
 @media(prefers-reduced-motion:reduce){html[data-theme="d"] *{animation:none!important}}
+
+/* ═══ 設定頁跟著主題（12/21：原本標題列、圖示、圓角寫死みのわ）═══ */
+/* 共通：圖示底色、步驟編號改用主題變數 */
+html[data-theme] .sp-ic.y{background:var(--chang-soft);color:color-mix(in srgb,var(--chang) 75%,#000)}
+html[data-theme] .sp-ic.p{background:var(--wife-soft);color:color-mix(in srgb,var(--wife) 80%,#000)}
+html[data-theme] .sp-ic.g{background:var(--green-soft);color:var(--green-ink)}
+html[data-theme] .sp-steps li::before{color:color-mix(in srgb,var(--chang) 75%,#000)}
+html[data-theme] .sp-view.cur{box-shadow:-18px 0 30px -26px rgba(0,0,0,.4)}
+html[data-theme] .sp-view[data-v="home"]{box-shadow:none}
+
+/* A｜精修 */
+html[data-theme="a"] .sp-hd{background:rgba(251,246,230,.92)}
+html[data-theme="a"] .sp-group,html[data-theme="a"] .sp-steps{border-radius:var(--r-lg)}
+html[data-theme="a"] .sp-me,html[data-theme="a"] .sp-hero,html[data-theme="a"] .sp-app{border-radius:var(--r-lg)}
+html[data-theme="a"] .sp-ic{border-radius:10px}
+html[data-theme="a"] .sp-ic.b{background:#E4F0F1;color:#3A7783}
+html[data-theme="a"] .sp-hd h2{letter-spacing:.08em}
+
+/* B｜和紙手帳 */
+html[data-theme="b"] .sp,html[data-theme="b"] .sp-view{background-color:var(--paper);
+  background-image:linear-gradient(rgba(120,100,70,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,100,70,.07) 1px,transparent 1px);background-size:22px 22px}
+html[data-theme="b"] .sp-hd{background:rgba(245,240,228,.94);box-shadow:0 1px 0 var(--line)}
+html[data-theme="b"] .sp-hd h2{font-family:var(--serif)}
+html[data-theme="b"] .sp-back,html[data-theme="b"] .sp-x{border-radius:6px;box-shadow:none;border:1px solid var(--line)}
+html[data-theme="b"] .sp-group,html[data-theme="b"] .sp-steps,html[data-theme="b"] .sp-me,html[data-theme="b"] .sp-hero,html[data-theme="b"] .sp-app:not(.center){border-radius:6px;border:1px solid var(--line);box-shadow:var(--soft)}
+html[data-theme="b"] .sp-me{border-left:4px solid var(--pcol,var(--chang))}
+html[data-theme="b"] .sp-gl{font-family:var(--serif)}
+html[data-theme="b"] .sp-gl::before{padding:3px 8px;color:#4D4335;transform:rotate(-1.5deg);
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--chang) 18%,#FFF8E6) 0 6px,color-mix(in srgb,var(--chang) 26%,#FFF8E6) 6px 12px)}
+html[data-theme="b"] .sp-ic{border-radius:6px}
+html[data-theme="b"] .sp-ic.b{background:#E5ECE4;color:#4F7350}
+html[data-theme="b"] .sp-seg,html[data-theme="b"] .sp-seg button{border-radius:4px}
+html[data-theme="b"] .sp-btn,html[data-theme="b"] .sp-in{border-radius:6px}
+html[data-theme="b"] .sp-sw{border-radius:6px}
+html[data-theme="b"] .sp-sw i{border-radius:4px}
+html[data-theme="b"] .th-card{border-radius:6px}
+
+/* C｜清爽 App（iOS 設定 app 的樣子） */
+html[data-theme="c"] .sp-hd{background:rgba(242,242,247,.88);box-shadow:0 .5px 0 rgba(0,0,0,.12)}
+html[data-theme="c"] .sp-hd h2{font-size:30px;font-weight:700;letter-spacing:0;color:var(--ink)}
+html[data-theme="c"] .sp-hd.sub h2{font-size:17px;font-weight:600}
+html[data-theme="c"] .sp-back{background:none;box-shadow:none;color:var(--chang);font-weight:400;font-size:17px;letter-spacing:0;padding-left:0}
+html[data-theme="c"] .sp-x{background:#E3E3E8;box-shadow:none;color:var(--mut)}
+html[data-theme="c"] .sp-gl{font-size:13px;font-weight:400;color:var(--mut2);letter-spacing:0;margin:24px 16px 6px}
+html[data-theme="c"] .sp-gl::before{display:none}
+html[data-theme="c"] .sp-group,html[data-theme="c"] .sp-steps{border-radius:12px;box-shadow:none}
+html[data-theme="c"] .sp-me,html[data-theme="c"] .sp-hero,html[data-theme="c"] .sp-app:not(.center){border-radius:12px;box-shadow:none}
+html[data-theme="c"] .sp-me{border-left:none}
+html[data-theme="c"] .sp-row{min-height:48px;padding:8px 16px}
+html[data-theme="c"] .sp-row+.sp-row{border-top:none;background:linear-gradient(#D1D1D6,#D1D1D6) 58px 0/calc(100% - 58px) .5px no-repeat}
+html[data-theme="c"] .sp-row:not(:has(.sp-ic))+.sp-row{background-position:16px 0;background-size:calc(100% - 16px) .5px}
+html[data-theme="c"] .sp-l{font-size:16px;font-weight:400;letter-spacing:0}
+html[data-theme="c"] .sp-l small{font-size:12px;letter-spacing:0}
+html[data-theme="c"] .sp-v{font-size:15px;letter-spacing:0}
+html[data-theme="c"] .sp-v:not(.ok):not(.warn){color:var(--mut2)}
+html[data-theme="c"] .sp-row.nav::after{width:7px;height:7px;border-width:2px;border-color:#C4C4C7}
+html[data-theme="c"] .sp-ic{width:30px;height:30px;border-radius:7px}
+html[data-theme="c"] .sp-ic svg{width:18px;height:18px}
+html[data-theme="c"] .sp-ic.y{background:var(--chang);color:#fff}
+html[data-theme="c"] .sp-ic.p{background:var(--wife);color:#fff}
+html[data-theme="c"] .sp-ic.g{background:var(--green);color:#fff}
+html[data-theme="c"] .sp-ic.b{background:#FF9500;color:#fff}
+html[data-theme="c"] .sp-seg{border-radius:9px;background:#E3E3E8;padding:2px}
+html[data-theme="c"] .sp-seg button{border-radius:7px;letter-spacing:0;font-weight:600}
+html[data-theme="c"] .sp-seg button.on{box-shadow:0 1px 3px rgba(0,0,0,.15)}
+html[data-theme="c"] .sp-btn,html[data-theme="c"] .sp-in{border-radius:12px;letter-spacing:0}
+html[data-theme="c"] .sp-btn.main{box-shadow:none}
+html[data-theme="c"] .sp-sw[aria-checked="true"]{background:#34C759}
+html[data-theme="c"] .sp-note{margin:8px 16px 0;font-size:13px;color:var(--mut2);letter-spacing:0}
+html[data-theme="c"] .sp-foot{letter-spacing:.05em}
+html[data-theme="c"] .th-card{border-radius:12px}
+
+/* D｜童話故事書：夜空標題列、金邊卡片、星星 */
+html[data-theme="d"] .sp,html[data-theme="d"] .sp-view{background-color:var(--paper);
+  background-image:radial-gradient(1.4px 1.4px at 15% 30px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 48% 60px,#FFF3C4 50%,transparent 51%),
+    radial-gradient(1px 1px at 78% 24px,#fff 50%,transparent 51%),linear-gradient(180deg,#2B2F6E 0,#5B4C9A 120px,#C9B8E8 220px,var(--paper) 360px);
+  background-repeat:no-repeat;background-size:100% 420px}
+html[data-theme="d"] .sp-hd{background:rgba(43,47,110,.9);box-shadow:0 1px 0 rgba(242,217,138,.35)}
+html[data-theme="d"] .sp-hd h2{color:#FFF6DA;font-family:var(--d-title);text-shadow:0 0 12px rgba(242,217,138,.55)}
+html[data-theme="d"] .sp-hd:not(.sub) h2::after{content:" ✦";font-size:.55em;color:var(--gold2);vertical-align:.4em;animation:d-tw 2.6s ease-in-out infinite;display:inline-block}
+html[data-theme="d"] .sp-back,html[data-theme="d"] .sp-x{background:rgba(255,246,218,.14);color:#FFF6DA;box-shadow:inset 0 0 0 1px rgba(242,217,138,.45)}
+html[data-theme="d"] .sp-gl{color:#3A3F80}
+html[data-theme="d"] .sp-gl::before{font-family:"Cinzel",serif;font-weight:700;color:#9A7426}
+html[data-theme="d"] .sp-group,html[data-theme="d"] .sp-steps,html[data-theme="d"] .sp-me,html[data-theme="d"] .sp-hero,html[data-theme="d"] .sp-app:not(.center){
+  border:1px solid rgba(201,162,74,.38);box-shadow:var(--soft)}
+html[data-theme="d"] .sp-me{border-left:5px solid var(--pcol,var(--chang));position:relative}
+html[data-theme="d"] .sp-me::after{content:"✦";position:absolute;top:10px;right:14px;font-size:12px;color:var(--gold);animation:d-tw 3.2s ease-in-out infinite}
+html[data-theme="d"] .sp-ava{box-shadow:0 0 0 2px var(--gold2),0 0 16px -2px var(--pcol,var(--chang))}
+html[data-theme="d"] .sp-me-t b,html[data-theme="d"] .sp-hero b,html[data-theme="d"] .sp-app b{font-family:var(--d-title)}
+html[data-theme="d"] .sp-ic.b{background:#EAE4FA;color:#5B4C9A}
+html[data-theme="d"] .sp-seg button.on{box-shadow:0 0 0 1.5px var(--gold2) inset,0 4px 10px -4px var(--pcol,var(--chang))}
+html[data-theme="d"] .sp-sw[aria-checked="true"]{background:linear-gradient(90deg,var(--chang),#5B4C9A)}
+html[data-theme="d"] .sp-btn.main{background:var(--chang);box-shadow:0 0 0 1.5px var(--gold2) inset,0 8px 16px -8px var(--chang)}
+html[data-theme="d"] .sp-foot{color:var(--gold)}
+html[data-theme="d"] .sp-foot::before,html[data-theme="d"] .sp-foot::after{content:" ✦ ";color:var(--gold2)}
+html[data-theme="d"] .th-card{background:var(--card)}
