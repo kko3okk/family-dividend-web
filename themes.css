@@ -38,7 +38,7 @@ html[data-theme="a"] .strip .v{font-size:22px;font-weight:700}
 html[data-theme="a"] .strip .k{letter-spacing:.08em}
 
 /* ─────────────────────────────────────────────
-   B｜和紙手帳：米白方格紙、墨色字、朱印與藍染、紙膠帶標題
+   B｜和紙手帳：米白方格紙、墨色字、朱印與藍染、紙膠帶標題、圓體標題
    ───────────────────────────────────────────── */
 html[data-theme="b"]{
   --paper:#F5F0E4; --card:#FFFDF7; --card2:#F3EDDF; --line:#DDD3BE;
@@ -49,7 +49,7 @@ html[data-theme="b"]{
   --sky:#F5F0E4;
   --dot:1px dashed #D3C8B0;
   --soft:0 1px 0 #E6DDCA,1px 3px 0 -1px rgba(46,41,35,.06);
-  --serif:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif;
+  --serif:"Chiron GoRound TC","jf-openhuninn-2.1","PingFang TC",sans-serif;   /* 標題字（12/21 從明體改成圓體）*/
   --font-round:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
   --mono:"Fredoka","PingFang TC",ui-rounded,sans-serif;
 }
@@ -162,7 +162,7 @@ html[data-theme="c"] .toast,html[data-theme="c"] #sndMsg{background:rgba(28,28,3
 .th-card .th-nm small{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:2px;line-height:1.4}
 
 /* ─────────────────────────────────────────────
-   D｜童話故事書（2026-12-21）：象牙紙＋皇家藍＋燙金、星光閃爍、襯線標題
+   D｜童話故事書（2026-12-21）：象牙紙＋皇家藍＋燙金、星光閃爍、圓體標題＋Cinzel 英文小標
    只取「經典童話動畫」的氛圍，不用任何角色、城堡、商標或品牌字體。
    ───────────────────────────────────────────── */
 html[data-theme="d"]{
@@ -175,7 +175,8 @@ html[data-theme="d"]{
   --sky:#FBF7EE;
   --dot:1px solid #ECE5F5;
   --soft:0 1px 0 rgba(201,162,74,.35),0 14px 30px -18px rgba(31,37,82,.45);
-  --serif:"Cinzel","Noto Serif TC","Songti TC","PMingLiU",serif;
+  --serif:"Cinzel","Chiron GoRound TC",serif;   /* 英文燙金小標 */
+  --d-title:"Chiron GoRound TC","jf-openhuninn-2.1","PingFang TC",sans-serif;   /* 標題字（12/21 從宋體改成圓體）*/
   --font-round:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
 }
 /* 背景：頂端一片藍紫夜空漸層、灑上小星星，往下融成象牙紙 */
@@ -189,7 +190,7 @@ html[data-theme="d"] body{letter-spacing:.03em;background-color:var(--paper);
     linear-gradient(180deg,#2B2F6E 0,#5B4C9A 140px,#C9B8E8 260px,var(--paper) 420px);
   background-repeat:no-repeat;background-size:100% 520px,100% 520px,100% 520px,100% 520px,100% 520px,100% 520px}
 html[data-theme="d"] .gnav{background:rgba(43,47,110,.86);box-shadow:0 1px 0 rgba(242,217,138,.35)}
-html[data-theme="d"] .gnav .gtitle,html[data-theme="d"] .gbrand{color:#FFF6DA;font-family:var(--serif);text-shadow:0 0 12px rgba(242,217,138,.55)}
+html[data-theme="d"] .gnav .gtitle,html[data-theme="d"] .gbrand{color:#FFF6DA;font-family:var(--d-title);text-shadow:0 0 12px rgba(242,217,138,.55)}
 html[data-theme="d"] .gnav .gtitle::after{content:" ✦";font-size:.6em;color:var(--gold2);vertical-align:.35em;animation:d-tw 2.6s ease-in-out infinite}
 html[data-theme="d"] .glinks a{color:rgba(255,246,218,.72)}
 html[data-theme="d"] .glinks a.on{background:rgba(255,246,218,.16);color:#FFF6DA;box-shadow:inset 0 0 0 1px rgba(242,217,138,.5)}
@@ -202,10 +203,10 @@ html[data-theme="d"] .card{border:1px solid rgba(201,162,74,.38);border-radius:2
 html[data-theme="d"] .card::after{content:"✦";position:absolute;top:12px;right:16px;font-size:12px;color:var(--gold);opacity:.7;pointer-events:none;animation:d-tw 3.4s ease-in-out infinite}
 html[data-theme="d"] .card:nth-child(3n+2)::after{animation-delay:1.1s}
 html[data-theme="d"] .card:nth-child(3n)::after{animation-delay:2.2s}
-html[data-theme="d"] .card h3{font-family:"Noto Serif TC","Songti TC",serif;font-weight:700;letter-spacing:.1em;color:var(--brown)}
+html[data-theme="d"] .card h3{font-family:var(--d-title);font-weight:700;letter-spacing:.1em;color:var(--brown)}
 html[data-theme="d"] .card h3::before{font-family:var(--serif);font-size:11px;letter-spacing:.24em;font-weight:700;
   background:linear-gradient(90deg,#A8822F,#E9C766 45%,#A8822F);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-theme="d"] .h-title,html[data-theme="d"] .yrhead .big,html[data-theme="d"] dialog h2,html[data-theme="d"] .sp-hd h2,html[data-theme="d"] .t-title{font-family:"Noto Serif TC","Songti TC",serif}
+html[data-theme="d"] .h-title,html[data-theme="d"] .yrhead .big,html[data-theme="d"] dialog h2,html[data-theme="d"] .sp-hd h2,html[data-theme="d"] .t-title{font-family:var(--d-title)}
 html[data-theme="d"] .adv,html[data-theme="d"] .qsum,html[data-theme="d"] .exnext,html[data-theme="d"] .more,
 html[data-theme="d"] .h-chal,html[data-theme="d"] .h-stats div,html[data-theme="d"] .paysum div{border-radius:16px}
 html[data-theme="d"] .h-row{border-width:1px;border-radius:16px}

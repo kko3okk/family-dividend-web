@@ -60,7 +60,7 @@ function applyTheme(t){
   const d = document.documentElement;
   if (t) d.setAttribute("data-theme", t); else d.removeAttribute("data-theme");
   const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME_BG[t];
-  const fu = { b: "family=Noto+Serif+TC:wght@600;700", d: "family=Cinzel:wght@600;700&family=Noto+Serif+TC:wght@600;700" }[t];
+  const fu = { d: "family=Cinzel:wght@600;700" }[t];
   if (fu){
     let l = document.getElementById("fontSerif");
     if (!l){ l = document.createElement("link"); l.id = "fontSerif"; l.rel = "stylesheet"; document.head.appendChild(l); }
