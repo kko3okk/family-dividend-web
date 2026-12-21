@@ -6,13 +6,17 @@ body.ly .ly-tiled:not(.ly-in){display:none!important}
 body.ly .glinks{display:none!important}
 body.ly .gprog{display:none}
 
+/* 原本排版（沒選新排版）：不顯示「今天」，底部最右邊維持「設定」 */
+html:not(.ly-new) .td,html:not(.ly-new) [data-go="today"],html:not(.ly-new) [data-d="today"]{display:none!important}
+html.ly-new .tabbar [data-go="set"]{display:none!important}
+
 /* 「今天」分頁的顯示切換 */
 body:not(.mode-today) .td{display:none!important}
 body.mode-today .fin,body.mode-today .hl,body.mode-today .tv,body.mode-today .hm,body.mode-today .cg,
 body.mode-today .pseg,body.mode-today .mjseg,body.mode-today .fab{display:none!important}
 
 /* 手機版：底部分頁列換成「今天」，設定改到右上角 */
-@media(max-width:760px){ #gearBtn{display:grid!important} }
+@media(max-width:760px){ html.ly-new #gearBtn{display:grid!important} }
 
 /* ── 重點卡（財務） ── */
 .ly-hero{margin:0 0 14px}

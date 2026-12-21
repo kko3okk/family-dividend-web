@@ -17,6 +17,9 @@ const diff = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
 const md = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()}`; };
 const WD = "日一二三四五六";
 
+const NEW = (() => { try { return localStorage.getItem("uiLayout") === "new"; } catch(e){ return false; } })();
+window.Layout = { isNew: NEW };
+if (!NEW) { window.Today = { render(){} }; return; }   // 原本排版：什麼都不動
 document.body.classList.add("ly");
 
 /* ── 磚塊設定：hero＝留在原位的重點卡；tiles＝收成磚塊的卡片 ── */
@@ -290,7 +293,7 @@ const tv = $("traveler"); if (tv) tv.addEventListener("click", () => setTimeout(
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") queueToday(); });
 
 window.Today = { render: renderToday };
-window.Layout = { open: openCard, close: closeSheet, refresh: refreshSums };
+window.Layout = { isNew: true, open: openCard, close: closeSheet, refresh: refreshSums };
 
 // 手機版右上角的設定按鈕（底部分頁列已改成「今天」）
 build();

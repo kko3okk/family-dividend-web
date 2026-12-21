@@ -53,7 +53,7 @@ function showViews(anim){
 
 /* ── 內容 ── */
 function hasToken(){ try { return !!token(); } catch(e){ return false; } }
-function startTab(){ try { return localStorage.getItem(LS_START) || "today"; } catch(e){ return "today"; } }
+function startTab(){ try { return localStorage.getItem(LS_START) || (localStorage.getItem("uiLayout") === "new" ? "today" : "last"); } catch(e){ return "last"; } }
 function curTheme(){ try { const t = localStorage.getItem(LS_THEME) || ""; return THEME[t] ? t : ""; } catch(e){ return ""; } }
 function applyTheme(t){
   try { localStorage.setItem(LS_THEME, t); } catch(e){}
@@ -88,6 +88,9 @@ function refresh(){
     syncV.className = "sp-v " + (!t ? "warn" : conn && !conn.ok ? "warn" : "ok"); }
   setText("spStartV", TAB[startTab()] || "記住上次");
   setText("spThemeV", THEME[curTheme()]);
+  { let lv = ""; try { lv = localStorage.getItem("uiLayout") || ""; } catch(e){}
+    page.querySelectorAll("#spLayout button").forEach(b => b.classList.toggle("on", b.dataset.l === lv));
+    const tdRow = page.querySelector('.sp-row.pick[data-t="today"]'); if (tdRow) tdRow.hidden = lv !== "new"; }
   page.querySelectorAll("#spThemeList .th-card").forEach(b => b.classList.toggle("on", b.dataset.th === curTheme()));
   setText("spVerV", "v" + APP_VERSION);
   const sw = $("spSnd"); if (sw) sw.setAttribute("aria-checked", (typeof Snd !== "undefined" && Snd.on) ? "true" : "false");
@@ -180,6 +183,12 @@ page.addEventListener("click", async e => {
   if (who){ const d = document.querySelector(`#traveler div[data-p="${who.dataset.p}"]`); if (d) d.click(); refresh(); return; }
   const st = t.closest("#spStartList button");
   if (st){ try { localStorage.setItem(LS_START, st.dataset.t); } catch(e){} refresh(); setTimeout(back, 220); return; }
+  const lb = t.closest("#spLayout button");
+  if (lb){ let cur = ""; try { cur = localStorage.getItem("uiLayout") || ""; } catch(e){}
+    if (lb.dataset.l !== cur){ try { if (lb.dataset.l) localStorage.setItem("uiLayout", lb.dataset.l); else localStorage.removeItem("uiLayout");
+      if (!lb.dataset.l && localStorage.getItem(LS_START) === "today") localStorage.removeItem(LS_START); } catch(e){}
+      location.reload(); }
+    return; }
   const th = t.closest("#spThemeList .th-card");
   if (th){ applyTheme(th.dataset.th); refresh(); try { Snd.fx("tap"); } catch(e){} return; }
   if (t.closest("#spSnd")){ if (typeof Snd !== "undefined") Snd.toggle(); setTimeout(refresh, 60); return; }

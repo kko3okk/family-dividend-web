@@ -580,7 +580,9 @@ const hashK = /^#(secK|home)/.test(location.hash);
 const hashG = /^#(secCg|tcg)/.test(location.hash);
 let mode = "fin"; try {
   const st = localStorage.getItem("startTab");            // 設定頁「打開時先看」
-  mode = st === null ? "today" : st !== "last" ? st : (localStorage.getItem(LS_MODE) || "today");   // 12/21 新排版：沒設定過就先看「今天」
+  const lyNew = localStorage.getItem("uiLayout") === "new";   // 12/21：新排版才有「今天」
+  mode = st === null ? (lyNew ? "today" : (localStorage.getItem(LS_MODE) || "fin")) : st !== "last" ? st : (localStorage.getItem(LS_MODE) || "fin");
+  if (mode === "today" && !lyNew) mode = "fin";
 } catch(e){}
 setMode(hashH ? "health" : hashT ? "travel" : hashK ? "home" : hashG ? "tcg" : mode, false);
 if (!document.body.classList.contains("mode-health")) pull();   // 背景先載入，切過去就有資料
