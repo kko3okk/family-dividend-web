@@ -9,7 +9,9 @@ const page = $("setPage"); if (!page) return;
 page.classList.add("gone");
 const NAME = { chang: "CHANG", wife: "老婆" };
 const TAB = { last: "記住上次", home: "家", fin: "財務", health: "健康", tcg: "收藏", travel: "旅遊" };
-const LS_START = "startTab";
+const LS_START = "startTab", LS_THEME = "uiTheme";
+const THEME = { "": "目前", a: "A 精修", b: "B 手帳", c: "C 清爽" };
+const THEME_BG = { "": "#FDF7E1", a: "#FBF6E6", b: "#F5F0E4", c: "#F2F2F7" };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 let stack = ["home"], conn = null, goneT = null;   // conn：最近一次測試連線結果 {ok, msg}
 
@@ -52,6 +54,23 @@ function showViews(anim){
 /* ── 內容 ── */
 function hasToken(){ try { return !!token(); } catch(e){ return false; } }
 function startTab(){ try { return localStorage.getItem(LS_START) || "last"; } catch(e){ return "last"; } }
+function curTheme(){ try { const t = localStorage.getItem(LS_THEME) || ""; return THEME[t] ? t : ""; } catch(e){ return ""; } }
+function applyTheme(t){
+  try { localStorage.setItem(LS_THEME, t); } catch(e){}
+  const d = document.documentElement;
+  if (t) d.setAttribute("data-theme", t); else d.removeAttribute("data-theme");
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = THEME_BG[t];
+  if (t === "b" && !document.getElementById("fontSerif")){
+    const l = document.createElement("link"); l.id = "fontSerif"; l.rel = "stylesheet";
+    l.href = "https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap"; document.head.appendChild(l);
+  }
+  // 兩位旅人的顏色跟著主題換：重設目前人物色
+  const p = (typeof person !== "undefined" && person) || "chang";
+  if (typeof PCOL !== "undefined"){
+    document.body.style.setProperty("--pcol", PCOL[p]);
+    if (document.body.style.getPropertyValue("--ocol")) document.body.style.setProperty("--ocol", PCOL[p === "chang" ? "wife" : "chang"]);
+  }
+}
 function setText(id, t){ const el = $(id); if (el) el.textContent = t; }
 
 function refresh(){
@@ -66,6 +85,8 @@ function refresh(){
   if (syncV){ syncV.textContent = !t ? "未設定" : conn && !conn.ok ? "連線失敗" : "已連線";
     syncV.className = "sp-v " + (!t ? "warn" : conn && !conn.ok ? "warn" : "ok"); }
   setText("spStartV", TAB[startTab()] || "記住上次");
+  setText("spThemeV", THEME[curTheme()]);
+  page.querySelectorAll("#spThemeList .th-card").forEach(b => b.classList.toggle("on", b.dataset.th === curTheme()));
   setText("spVerV", "v" + APP_VERSION);
   const sw = $("spSnd"); if (sw) sw.setAttribute("aria-checked", (typeof Snd !== "undefined" && Snd.on) ? "true" : "false");
 
@@ -157,6 +178,8 @@ page.addEventListener("click", async e => {
   if (who){ const d = document.querySelector(`#traveler div[data-p="${who.dataset.p}"]`); if (d) d.click(); refresh(); return; }
   const st = t.closest("#spStartList button");
   if (st){ try { localStorage.setItem(LS_START, st.dataset.t); } catch(e){} refresh(); setTimeout(back, 220); return; }
+  const th = t.closest("#spThemeList .th-card");
+  if (th){ applyTheme(th.dataset.th); refresh(); try { Snd.fx("tap"); } catch(e){} return; }
   if (t.closest("#spSnd")){ if (typeof Snd !== "undefined") Snd.toggle(); setTimeout(refresh, 60); return; }
   if (t.closest("#tokenSave")){ saveToken(); return; }
   if (t.closest("#spTest")){ test(); return; }

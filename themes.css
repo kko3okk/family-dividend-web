@@ -1,0 +1,162 @@
+/* ═══ 家的旅程 · 可切換主題（2026-12-21）═══
+   預設（沒有 data-theme）＝目前的みのわ風格，完全不動。
+   設定 → 偏好 → 外觀主題 選 A／B／C 時，<html data-theme="a|b|c">，這支檔案在 みのわ 之後載入、覆蓋。
+   選擇存在這支手機的 localStorage「uiTheme」；<head> 的小腳本在繪製前就套上，不會閃。
+   兩位旅人的顏色一律走 --chang／--wife，JS 的 PCOL 會讀這兩個變數。 */
+
+/* ─────────────────────────────────────────────
+   A｜みのわ精修：同一套暖色，收斂圓角、陰影、分隔線，數字更清楚
+   ───────────────────────────────────────────── */
+html[data-theme="a"]{
+  --paper:#FBF6E6; --card:#FFFFFF; --card2:#F8F1DD; --line:#ECE1C4;
+  --ink:#4A3319; --brown:#4E3015; --mut:#86704F; --mut2:#A8936F;
+  --chang:#D9A40A; --chang-soft:#FAEFC9;
+  --wife:#DB7396; --wife-soft:#FBE5EC;
+  --green:#8DC234; --green-soft:#EDF5DA; --green-ink:#557F12;
+  --dot:1px solid #EFE6CF;
+  --soft:0 1px 2px rgba(78,48,21,.06),0 8px 24px -16px rgba(78,48,21,.28);
+  --r-lg:22px; --r-md:16px; --r-sm:10px;
+}
+html[data-theme="a"] body{letter-spacing:.02em}
+html[data-theme="a"] .card{border-radius:var(--r-lg);box-shadow:var(--soft);padding:20px 18px 18px}
+html[data-theme="a"] .card h3{letter-spacing:.06em;font-size:17px}
+html[data-theme="a"] .card h3::before{letter-spacing:.18em;font-size:10.5px}
+html[data-theme="a"] .adv,html[data-theme="a"] .qsum,html[data-theme="a"] .exnext,
+html[data-theme="a"] .h-chal,html[data-theme="a"] .h-stats div,html[data-theme="a"] .paysum div,html[data-theme="a"] .more{border-radius:var(--r-md)}
+html[data-theme="a"] .exdate{border-radius:var(--r-sm)}
+html[data-theme="a"] .h-row{border-width:1px;border-radius:var(--r-md)}
+html[data-theme="a"] .sp-group{border-radius:var(--r-lg)}
+html[data-theme="a"] dialog{border-radius:24px}
+html[data-theme="a"] .scene{border-radius:var(--r-lg)}
+html[data-theme="a"] .gnav{background:rgba(251,246,230,.9);box-shadow:0 1px 0 var(--line)}
+html[data-theme="a"] .tabbar{border-radius:22px;box-shadow:0 1px 0 rgba(78,48,21,.05),0 12px 28px -16px rgba(78,48,21,.45)}
+html[data-theme="a"] .btn,html[data-theme="a"] dialog button.go,html[data-theme="a"] .fab{box-shadow:0 6px 14px -8px rgba(78,48,21,.5)}
+/* 數字：等寬、粗一點、單位小一號 */
+html[data-theme="a"] .strip .v,html[data-theme="a"] .paysum .v,html[data-theme="a"] .h-stats .v,html[data-theme="a"] .yrhead .big,
+html[data-theme="a"] td.num,html[data-theme="a"] th.num{font-variant-numeric:tabular-nums;letter-spacing:0}
+html[data-theme="a"] .strip .v{font-size:22px;font-weight:700}
+html[data-theme="a"] .strip .k{letter-spacing:.08em}
+
+/* ─────────────────────────────────────────────
+   B｜和紙手帳：米白方格紙、墨色字、朱印與藍染、紙膠帶標題
+   ───────────────────────────────────────────── */
+html[data-theme="b"]{
+  --paper:#F5F0E4; --card:#FFFDF7; --card2:#F3EDDF; --line:#DDD3BE;
+  --ink:#2E2923; --brown:#2A241D; --mut:#6F6658; --mut2:#958B7A;
+  --chang:#3E5F8A; --chang-soft:#E2E8F0;          /* 藍染 */
+  --wife:#C4553F;  --wife-soft:#F6E1DA;           /* 朱 */
+  --green:#5E8C5A; --green-soft:#E4EDDF; --green-ink:#456B42;
+  --sky:#F5F0E4;
+  --dot:1px dashed #D3C8B0;
+  --soft:0 1px 0 #E6DDCA,1px 3px 0 -1px rgba(46,41,35,.06);
+  --serif:"Noto Serif TC","Songti TC","PMingLiU","MingLiU",serif;
+  --font-round:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --mono:"Fredoka","PingFang TC",ui-rounded,sans-serif;
+}
+html[data-theme="b"] body{
+  background-color:var(--paper);letter-spacing:.03em;
+  background-image:
+    linear-gradient(rgba(120,100,70,.07) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(120,100,70,.07) 1px,transparent 1px);
+  background-size:22px 22px;background-attachment:fixed}
+html[data-theme="b"] .card{border:1px solid var(--line);border-radius:6px;box-shadow:var(--soft);position:relative}
+html[data-theme="b"] .card h3{font-family:var(--serif);font-weight:700;letter-spacing:.12em;color:var(--brown)}
+/* 英文小標＝斜貼的紙膠帶 */
+html[data-theme="b"] .card h3::before{position:absolute;top:-8px;left:14px;flex:none;width:auto;padding:3px 12px;
+  font-size:10px;letter-spacing:.22em;color:#4D4335;transform:rotate(-1.5deg);
+  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--pcol,var(--chang)) 20%,#FFF8E6) 0 6px,color-mix(in srgb,var(--pcol,var(--chang)) 28%,#FFF8E6) 6px 12px);
+  box-shadow:0 1px 1px rgba(0,0,0,.06)}
+html[data-theme="b"] .card{padding-top:24px}
+html[data-theme="b"] .h-title,html[data-theme="b"] .gtitle,html[data-theme="b"] .yrhead .big,html[data-theme="b"] dialog h2,
+html[data-theme="b"] .sp-hd h2,html[data-theme="b"] .t-title{font-family:var(--serif)}
+html[data-theme="b"] .adv,html[data-theme="b"] .qsum,html[data-theme="b"] .exnext,html[data-theme="b"] .more,
+html[data-theme="b"] .h-chal,html[data-theme="b"] .h-stats div,html[data-theme="b"] .paysum div{border-radius:4px;border:1px dashed var(--line)}
+html[data-theme="b"] .exdate{border-radius:4px;border:1px solid var(--line)}
+html[data-theme="b"] .h-row{border-width:1px;border-radius:4px}
+html[data-theme="b"] .scene{border-radius:6px;border:1px solid var(--line)}
+html[data-theme="b"] .sp-group{border-radius:6px;border:1px solid var(--line);box-shadow:none}
+html[data-theme="b"] dialog{border-radius:8px}
+/* 按鈕＝印章：方圓角、朱／藍實色 */
+html[data-theme="b"] .btn,html[data-theme="b"] dialog button.go{border-radius:6px;box-shadow:none;letter-spacing:.12em}
+html[data-theme="b"] .fab{border-radius:14px;box-shadow:2px 3px 0 rgba(46,41,35,.18)}
+html[data-theme="b"] .domain,html[data-theme="b"] .seg,html[data-theme="b"] .gnav .traveler{border-radius:6px}
+html[data-theme="b"] .domain button,html[data-theme="b"] .seg div,html[data-theme="b"] .gnav .traveler div{border-radius:4px}
+html[data-theme="b"] .glinks a{border-radius:4px}
+html[data-theme="b"] .glinks a.on{background:transparent;box-shadow:inset 0 -2px 0 var(--pcol,var(--chang))}
+html[data-theme="b"] .gnav{background:rgba(245,240,228,.93);box-shadow:0 1px 0 var(--line)}
+html[data-theme="b"] .tabbar{border-radius:8px;background:rgba(255,253,247,.96);border:1px solid var(--line);box-shadow:0 6px 18px -12px rgba(46,41,35,.4)}
+html[data-theme="b"] .tabbar button{border-radius:6px}
+html[data-theme="b"] .tabbar button.on{background:transparent;color:var(--pcol,var(--chang))}
+html[data-theme="b"] .tabbar button.on svg{color:var(--pcol,var(--chang))}
+
+html[data-theme="b"] .sp-ic{border-radius:6px}
+html[data-theme="b"] .yrcard::after{color:rgba(62,95,138,.07);font-family:var(--serif)}
+html[data-theme="b"] .gsum b,html[data-theme="b"] .exnext .big,html[data-theme="b"] .tabbar button.on svg{color:var(--pcol,var(--chang))}
+html[data-theme="b"] .strip .v{color:var(--brown)}
+
+/* ─────────────────────────────────────────────
+   C｜清爽 App：iOS 系統灰底、白卡、無陰影、系統藍紫
+   ───────────────────────────────────────────── */
+html[data-theme="c"]{
+  --paper:#F2F2F7; --card:#FFFFFF; --card2:#F2F2F7; --line:#E5E5EA;
+  --ink:#1C1C1E; --brown:#1C1C1E; --mut:#6C6C70; --mut2:#8E8E93;
+  --chang:#0A84FF; --chang-soft:#E5F0FF;
+  --wife:#AF52DE;  --wife-soft:#F4E9FB;
+  --green:#34C759; --green-soft:#E6F7EA; --green-ink:#1F8A3B;
+  --sky:#F2F2F7;
+  --dot:.5px solid #D1D1D6;
+  --soft:none;
+  --font-round:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --mono:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC",sans-serif;
+}
+html[data-theme="c"] body{letter-spacing:0;font-family:var(--font-round)}
+html[data-theme="c"] .card{border:none;border-radius:14px;box-shadow:none;padding:16px 16px 14px;margin-bottom:14px}
+html[data-theme="c"] .card h3{font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink);margin-bottom:10px}
+html[data-theme="c"] .card h3::before{font-family:var(--font-round);font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut2);text-transform:none}
+html[data-theme="c"] .adv,html[data-theme="c"] .qsum,html[data-theme="c"] .exnext,html[data-theme="c"] .more,
+html[data-theme="c"] .h-chal,html[data-theme="c"] .h-stats div,html[data-theme="c"] .paysum div{border-radius:10px}
+html[data-theme="c"] .exdate{border-radius:8px}
+html[data-theme="c"] .h-row{border-width:.5px;border-color:#D1D1D6;border-radius:12px}
+html[data-theme="c"] .scene{border-radius:14px;box-shadow:none}
+html[data-theme="c"] .sp-group{border-radius:12px;box-shadow:none}
+html[data-theme="c"] .sp-ic{border-radius:8px}
+html[data-theme="c"] .sp-ic.y{background:var(--chang);color:#fff}
+html[data-theme="c"] .sp-ic.p{background:var(--wife);color:#fff}
+html[data-theme="c"] .sp-ic.g{background:var(--green);color:#fff}
+html[data-theme="c"] .sp-ic.b{background:#5AC8FA;color:#fff}
+html[data-theme="c"] dialog{border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
+html[data-theme="c"] dialog::backdrop,html[data-theme="c"] .milestone{background:rgba(0,0,0,.3)}
+html[data-theme="c"] .btn,html[data-theme="c"] dialog button.go{border-radius:12px;box-shadow:none;font-weight:600}
+html[data-theme="c"] .fab{box-shadow:0 6px 16px -6px rgba(0,0,0,.3)}
+html[data-theme="c"] .gnav{background:rgba(242,242,247,.85);box-shadow:0 .5px 0 rgba(0,0,0,.15)}
+html[data-theme="c"] .gtitle{font-size:28px;font-weight:700;letter-spacing:0;color:var(--ink)}
+html[data-theme="c"] .glinks a{font-weight:500;letter-spacing:0}
+html[data-theme="c"] .glinks a.on{background:var(--ink);color:#fff;font-weight:600}
+html[data-theme="c"] .domain,html[data-theme="c"] .seg,html[data-theme="c"] .gnav .traveler{border-radius:9px;background:#E3E3E8;padding:2px}
+html[data-theme="c"] .domain button,html[data-theme="c"] .seg div,html[data-theme="c"] .gnav .traveler div{border-radius:7px;letter-spacing:0;font-weight:600}
+html[data-theme="c"] .domain button.on{box-shadow:0 1px 3px rgba(0,0,0,.12)}
+html[data-theme="c"] .tabbar{left:0;right:0;bottom:0;border-radius:0;height:calc(58px + env(safe-area-inset-bottom));
+  padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(249,249,249,.92);box-shadow:0 -.5px 0 rgba(0,0,0,.18)}
+html[data-theme="c"] .tabbar button{border-radius:10px;font-size:10px;font-weight:500;letter-spacing:0}
+html[data-theme="c"] .tabbar button.on{background:transparent;color:var(--pcol,var(--chang))}
+html[data-theme="c"] .tabbar button.on svg{color:var(--pcol,var(--chang))}
+html[data-theme="c"] .fab{bottom:calc(env(safe-area-inset-bottom) + 72px)}
+html[data-theme="c"] .gsum b,html[data-theme="c"] .exnext .big,html[data-theme="c"] .adv .d b,html[data-theme="c"] .preview b{color:var(--pcol,var(--chang))}
+html[data-theme="c"] .strip .k{font-size:12px;letter-spacing:0;font-weight:500;color:var(--mut2)}
+html[data-theme="c"] .strip .v{font-size:24px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
+html[data-theme="c"] .strip .v,html[data-theme="c"] .paysum .v,html[data-theme="c"] .h-stats .v,html[data-theme="c"] td.num{font-variant-numeric:tabular-nums}
+html[data-theme="c"] .yrcard::after{display:none}
+html[data-theme="c"] .toast,html[data-theme="c"] #sndMsg{background:rgba(28,28,30,.92);color:#fff}
+
+/* ─── 設定頁：主題選擇的小色票 ─── */
+.sp-theme{display:flex;gap:4px;flex:none}
+.sp-theme i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
+.th-prev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
+.th-card{border:2px solid transparent;border-radius:16px;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:var(--ink);overflow:hidden}
+.th-card.on{border-color:var(--pcol,var(--chang))}
+.th-card .th-pv{height:92px;padding:10px;display:flex;flex-direction:column;gap:6px}
+.th-card .th-pv .th-bar{height:10px;width:55%;border-radius:3px}
+.th-card .th-pv .th-cd{flex:1;padding:8px;display:flex;flex-direction:column;gap:5px}
+.th-card .th-pv .th-cd i{display:block;height:6px;border-radius:3px}
+.th-card .th-nm{display:block;padding:8px 10px 10px;font-size:13px;font-weight:700;background:var(--card)}
+.th-card .th-nm small{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:2px;line-height:1.4}
