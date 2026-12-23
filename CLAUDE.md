@@ -102,6 +102,6 @@
 
 ## Fantasy 陣容助手（12/24）
 
-- 頁面 `fantasy/index.html`（要 Token；入口在「設定 → 資料」），只顯示私有庫 `family-dividend-data/fantasy/today.json`。
+- 頁面 `fantasy/index.html`（要 Token；入口是分頁列的「球隊」`data-ball`，12/24 Chang 說放設定裡太奇怪；「今天」時間線也會列要換的先發），只顯示私有庫 `family-dividend-data/fantasy/today.json`。
 - 程式和偏好都在私有庫 `fantasy/`：`assistant.js`（在已登入 Yahoo 的 Chrome 裡執行，**只用 GET 讀，不送出陣容或交易**）、`strategy.json`（不能放掉的人、要穩拿的項目、撿人門檻）、`README.md`。球員名單、對手名稱只放私有庫。
 - 每天 07:16 由 Claude 排程任務「Fantasy 陣容助手」更新。Yahoo 的 Fantasy API 要另外申請核准，所以走 Chrome。換聯盟或新賽季時改 `strategy.json` 的 `league`／`team`，以及頁面最下面的 Yahoo 連結。

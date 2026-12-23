@@ -200,7 +200,7 @@ if ("MutationObserver" in window){
 }
 
 /* ═══ 今天：時間線 ═══ */
-const TAG = { fin: "財務", health: "健康", mj: "猛健樂", home: "家", travel: "旅遊", tcg: "收藏" };
+const TAG = { fin: "財務", health: "健康", mj: "猛健樂", home: "家", travel: "旅遊", tcg: "收藏", ball: "球隊" };
 function evHTML(e){
   const act = e.act ? `<button type="button" class="td-act" data-go="${esc(e.go || "")}" data-open="${esc(e.open || "")}" data-href="${esc(e.href || "")}">${esc(e.act)}</button>` : "";
   return `<li class="td-ev${e.done ? " done" : ""}">
@@ -264,6 +264,16 @@ async function renderToday(){
     try {
       const dl = window.Travel && window.Travel.deadlines ? await window.Travel.deadlines() : [];
       dl.forEach(x => add(x.date, { k: "travel", t: x.title, s: (x.date < d0 ? `${md(x.date)} 已過期・` : "") + (x.s || ""), go: "travel", open: "secTNext" }));
+    } catch(e){}
+
+    // 球隊：Fantasy 助手建議的先發調整（Yahoo 用美國日期，台灣是隔天）
+    try {
+      if ((localStorage.getItem("person") || "chang") === "chang" && localStorage.getItem("gh_token")){
+        if (!window.__ball) window.__ball = fetch("https://api.github.com/repos/kko3okk/family-dividend-data/contents/fantasy/today.json", { headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + localStorage.getItem("gh_token") }, cache: "no-store" }).then(r => r.ok ? r.json() : null).catch(() => null);
+        const f = await window.__ball;
+        ((f && f.moves) || []).forEach(m => { const d = new Date(m.day + "T12:00:00"); d.setDate(d.getDate() + 1); const k = ymd(d);
+          if (k >= d0) add(k, { k: "ball", t: `${m.start.join("、")} 換上先發`, s: m.sit.length ? `換下 ${m.sit.join("、")}` : "", href: "fantasy/", act: k === d0 ? "看建議" : "" }); });
+      }
     } catch(e){}
 
     evs.sort((a, b) => a.days - b.days || (a.now ? -1 : 0) - (b.now ? -1 : 0));
