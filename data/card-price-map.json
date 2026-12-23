@@ -1,0 +1,19 @@
+{
+  "_": "收藏品名（跟 cards.json 的 name 完全一樣）→ TCGplayer 商品。ids：[分類, 系列, 商品編號]。mode：sum＝加總、min＝款式不確定取最低。per_line＝true 時 ids 已是整筆的價格，不再乘數量。查不到或不確定是哪個商品的不要放，會繼續用帳本手動填的行情。",
+  "items": {
+    "30th Ultra-Premium Collection Night 版": {"ids": [[3, 24722, 704191]]},
+    "30th Ultra-Premium Collection Day 版（Espeon ex）": {"ids": [[3, 24722, 704190]]},
+    "30th Celebration Elite Trainer Box": {"ids": [[3, 24722, 704143]]},
+    "30th Celebration Binder Collection": {"ids": [[3, 24722, 704169]]},
+    "30th Poster Collection": {"ids": [[3, 24722, 704153]]},
+    "30th Celebration Pokémon ex Box Bundle（Sylveon ex＋Greninja ex）": {"ids": [[3, 24722, 704155], [3, 24722, 704168]], "mode": "sum", "per_line": true, "note": "兩盒各一加總"},
+    "30th Anniversary EX Box 1（2026）": {"ids": [[3, 24722, 704155], [3, 24722, 704168]], "mode": "min", "note": "不確定是 Sylveon 還是 Greninja，取較低的"},
+    "30th Celebration Mini Tin（Mewtwo）": {"ids": [[3, 24722, 704183]]},
+    "30th Mini Tin（款式隨機）": {"ids": [[3, 24722, 704176], [3, 24722, 704177], [3, 24722, 704178], [3, 24722, 704179], [3, 24722, 704180], [3, 24722, 704181], [3, 24722, 704182], [3, 24722, 704183], [3, 24722, 704184], [3, 24722, 704185]], "mode": "min", "note": "款式隨機，取最低的一款"},
+    "Unova Heavy Hitters Premium Collection": {"ids": [[3, 24325, 668632]]},
+    "Mega Forces Tin（Mega Dragonite ex）": {"ids": [[3, 2374, 702505]]},
+    "Mega Evolution Delta Reign Elite Trainer Box": {"ids": [[3, 24831, 712102]], "note": "用一般版 ETB"},
+    "Lorcana Hyperia City（Chapter 14）Booster Pack": {"ids": [[71, 24740, 706241]]},
+    "Lorcana Hyperia City（Chapter 14）Illumineer's Trove": {"ids": [[71, 24740, 706243]]}
+  }
+}
