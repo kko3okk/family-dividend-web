@@ -33,6 +33,7 @@ const SUM = {
     return cut(`${nm ? nm.childNodes[0].textContent : ""} ${n ? n.textContent : ""}`, 26); },
   secPay: c => { const y = txt("payYear"), p = c.querySelectorAll(".payrow.pend").length;
     return (y && y !== "–" ? `今年 ${y}` : "") + (p ? ` · ${p} 筆待確認` : ""); },
+  secSpend: c => { const t = c.querySelector(".sp2-ht"); return t ? t.textContent : ""; },
   secTx: () => txt("txLab"),
   yrCard: () => "逐年股息",
   secMap: () => { const v = txt("famDiv"); return v && v !== "–" ? `家庭合計 ${v}` : "存股里程碑地圖"; },
@@ -40,7 +41,7 @@ const SUM = {
   secHMoves: () => "動作圖解與每日目標",
 };
 const CONF = {
-  fin:    { tiles: [["secTodo","y"],["secAdv"],["secHold"],["secEx"],["secPay","g"],["yrCard"],["secMap","v",{ en:"JOURNEY", t:"存股旅程地圖" }],["secTx"]] },
+  fin:    { tiles: [["secTodo","y"],["secSpend"],["secAdv"],["secHold"],["secEx"],["secPay","g"],["yrCard"],["secMap","v",{ en:"JOURNEY", t:"存股旅程地圖" }],["secTx"]] },
   health: { hero: "secHToday", tiles: [["secHBody"],["secHCal"],["secHMoves","g"]] },
   mj:     { hero: "secMJNext", tiles: [["secMJPen"],["secMJLog","p"],["secMJGuide"]] },
   home:   { hero: "secHsOver", tiles: [["secHsTrade"],["secHsList"],["secHsArea"],["secHsLog"],["secKPlan","y"],["secKMoney"],["secKUnit"],["secKMarket"],["secKTime"],["secKTodo","g"]] },

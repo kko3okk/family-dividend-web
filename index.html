@@ -1466,6 +1466,7 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
   }
 </style>
 <link rel="stylesheet" href="themes.css?v=2026.12.21-2100">
+<link rel="stylesheet" href="spending.css?v=2026.12.23-1330">
 <script>try{if(localStorage.getItem("uiLayout")==="new")document.documentElement.classList.add("ly-new")}catch(e){}</script>
 <link rel="stylesheet" href="layout.css?v=2026.12.21-2110">
 </head>
@@ -1626,6 +1627,8 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
 
 <main class="cards fin">
 <div class="card wide" id="secTodo"><h3 data-en="TODAY">今日待辦</h3><div id="todoBox"></div></div>
+
+<div class="card" id="secSpend" style="display:none"><h3 data-en="SPENDING">消費分析</h3><div id="spHomeBox"></div></div>
 
 <div class="card" id="secAdv"><h3 data-en="GUIDE">買入指引<button class="info" data-more="advMore">ⓘ</button></h3>
   <div class="more" id="advMore"><div id="ruleNote"></div></div>
@@ -2028,7 +2031,7 @@ function setSndIcon(state){const b=document.getElementById("sndBtn");if(!b)retur
   b.innerHTML=SND_ICON[state==="off"?"off":"on"];b.classList.toggle("dim",state==="pending");b.classList.toggle("on",state==="on");}
 setSndIcon("off");
 const TODO_ICON={"💰": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"7\" rx=\"6.5\" ry=\"2.8\"/><path d=\"M5.5 7v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V7\"/><path d=\"M5.5 12v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5\"/></svg>", "📅": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"4\"/><path d=\"M8 3.5v4M16 3.5v4M4 10.5h16\"/></svg>", "📝": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4h7l4 4v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/><path d=\"M14 4v4h4M8.5 12.5h7M8.5 16h4.5\"/></svg>", "🛒": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 8.5h13l-1.2 10a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8Z\"/><path d=\"M9 8.5V7a3 3 0 0 1 6 0v1.5\"/></svg>"};
-const APP_VERSION="2026.12.21-2110";
+const APP_VERSION="2026.12.23-1330";
 const OWNER="kko3okk", REPO="family-dividend-data", FILE="data.json";
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
 const MILES=[{name:"旅遊站",amt:150000,icon:"🎈"},{name:"房貸站",amt:610000,icon:"🏡"},{name:"退休站",amt:1000000,icon:"🏯"}];
@@ -3432,6 +3435,7 @@ addEventListener("resize",()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(DATA)
 <script>window.CARDS_SRC=[{gh:"hic003cih/card-ledger/cards.json",label:"弟弟的 card-ledger（即時）"},{gh:"kko3okk/family-dividend-data/cards.json",label:"自己私有庫的副本（記帳時同步）"},{url:"https://raw.githubusercontent.com/hic003cih/card-ledger/main/cards.json",label:"弟弟的 card-ledger（公開網址）"},{url:"data/cards.json",label:"網站的公開副本（分享頁用，記帳時同步）"}];window.CARDS_SHARE=new URL("collection/?guest=1",location.href).href;</script>
 <script src="cards.js?v=2026.12.17-0010"></script>
 <script src="settings.js?v=2026.12.21-2110"></script>
-<script src="layout.js?v=2026.12.21-2110"></script>
+<script src="layout.js?v=2026.12.23-1330"></script>
+<script src="spending.js?v=2026.12.23-1330"></script>
 </body>
 </html>

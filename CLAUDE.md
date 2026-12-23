@@ -72,6 +72,13 @@
 
 `data/ai_tag.json` 給每檔推薦標的一個 AI 關聯標籤（ai 直接鏈／aix 擴產間接／mix 部分 AI／non 非 AI），先查 `by_code` 再查 `by_sub` 子產業預設；`abtest.py` 寫進 `paper/picks.json`（`ai`、`ai_why`）與 `picks.md`，網站推薦清單顯示標籤並可篩選。這只是分類資訊，不影響第 6 條排序與進出場。新標的或看法改變時只改 `ai_tag.json`（`why` 一句話，屬推估）。
 
+## 財務 → 消費分析（12/23）
+
+- 獨立頁 `spending/index.html`，首頁「財務」有摘要卡（`#secSpend`，讀不到資料就不顯示）。兩邊共用 `spending.js`、`spending.css`。
+- 資料在**私有庫** `family-dividend-data/spending.json`。金額、店名、訂閱內容、省錢建議、計算說明的文字**全部只放那份 JSON**，這個 repo 的程式、說明和 commit 訊息一律不寫。
+- 欄位：`backup`／`asof`（資料日期、算到哪天）、`ytd`（range、cur、prev，各有 year／daily／travel／big）、`points`（結論補充）、`months`（m／partial／daily／travel／big／cats／top）、`save`（name／year／how）、`cats`（name／cur／prev）、`subs`（name／cycle＝month 或 year／amt／next／note）、`big`（d／name／cat／amt）、`unnamed`（n／amt／pct／range／cats）、`method`。
+- 更新內容只改 `spending.json`；結構有改才改 `spending.js`，並更新 `?v=`（首頁和 `spending/index.html` 都要）、`APP_VERSION`、`version.json`。圖表三色在 `spending.css`，每個主題各一組。
+
 ## 自動排程說明頁
 
 網站「設定 → 自動排程」列出所有定期執行的工作（GitHub Actions 兩個庫＋Claude 排程任務）。新增、刪除或改時間時，同步更新 `index.html` 的 `data-v="sched"` 區塊（每列的 `data-k`）與入口上的項目數，以及私有庫 `scripts/sched_status.py` 的 `ITEMS`（紅綠燈依此判定，每小時由 sched-status 工作流程更新 `holdings/sched_status.json`）。
