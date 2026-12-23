@@ -16,7 +16,7 @@ html = [f for f in files if f.endswith('.html')]
 
 # 1. JSON 讀得開（data/ 大檔由排程產生，不在這裡驗）
 for f in files:
-    if f.endswith('.json') and (not f.startswith(('data/', 'research/', 'paper/', 'sim/')) or f in ('data/cards.json', 'data/ai_tag.json')):
+    if f.endswith('.json') and (not f.startswith(('data/', 'research/', 'paper/', 'sim/')) or f in ('data/cards.json', 'data/card-prices.json', 'data/card-price-map.json', 'data/ai_tag.json')):
         try: json.loads(rd(f))
         except Exception as e: err(f'{f}：JSON 壞掉（{e}）')
 

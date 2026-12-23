@@ -1,0 +1,25 @@
+# 收藏市價：每天 05:25（台灣時間）更新 data/card-prices.json
+name: card-prices
+on:
+  schedule: [{cron: "25 21 * * *"}]
+  workflow_dispatch: {}
+  push: {branches: [main], paths: ["scripts/card_prices.py", "data/card-price-map.json"]}
+permissions: {contents: write}
+concurrency: card-prices
+jobs:
+  p:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: |
+          if [ -f data/card-prices.json ]; then python3 scripts/card_prices.py
+          else python3 scripts/card_prices.py --backfill 2026-10-02; fi
+      - run: |
+          git config user.name bot; git config user.email b@b.c
+          git add data/card-prices.json; git diff --cached --quiet && exit 0
+          git commit -m "收藏市價 $(date -u +%F)"
+          for i in 1 2 3; do git pull --rebase && git push && exit 0; sleep 5; done
+          exit 1

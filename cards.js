@@ -10,6 +10,8 @@
    幣別（11/11）：收據原始金額是美元；預設換成台幣顯示（可切 NT$／US$，記在 localStorage cg_cur）。
    預算（11/11）：cards.json 的 funds（匯給弟弟的錢，amount／cur／date／note）加總當預算，總覽顯示「還剩多少」進度條；
    美元花費用目前匯率換成台幣比較（只是參考，實際看弟弟換匯的匯率）。
+   自動市價（12/24）：CARDS_PX 是本 repo 的 data/ 路徑，讀 card-prices.json（每天由 GitHub Actions 更新的 TCGplayer 市價）和
+   card-price-map.json（品名對商品編號）。對得到的品項用自動市價取代帳本手動填的 market；讀不到或對不到就照舊用手動的。
    匯率從 open.er-api.com 讀（免金鑰，快取 12 小時在 cg_fx），讀不到用 FX_DEF。判斷「貴／超過上限」一律用美元算。 */
 (function(){
 const $ = id => document.getElementById(id);
@@ -159,11 +161,75 @@ function art(it){
   return `<svg viewBox="0 0 120 100" class="cg-art" aria-hidden="true"><ellipse cx="60" cy="88" rx="44" ry="6" fill="#5D3713" opacity=".08"/>${f()}</svg>`;
 }
 
+/* ── 自動市價 ── */
+let PX = null, PXMAP = null, pxBusy = false;
+function loadPx(){
+  const base = window.CARDS_PX;
+  if (!base || PX || pxBusy) return;
+  pxBusy = true;
+  const j = f => fetch(base + f + "?t=" + Date.now(), { cache: "no-store" }).then(r => { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); });
+  Promise.all([j("card-prices.json"), j("card-price-map.json")]).then(([p, m]) => {
+    if (!p.history || !m.items) return;
+    PX = p; PXMAP = m.items;
+    if (C) { const all = flat(C); renderOver(C, all); renderShelf(C, all); renderLog(C); renderTodo(all); }
+  }).catch(() => {}).finally(() => { pxBusy = false; });
+}
+/* 某一天（含）以前最後一次的價格；早於第一筆就沒有 */
+function pxOn(id, day){
+  const h = PX.history[id] || [];
+  for (let i = h.length - 1; i >= 0; i--) if (h[i][0] <= day) return num(h[i][1]) || null;
+  return null;
+}
+/* 這個品項整筆的市價（分）；任何一個必要的價格缺了就回 null，不用部分加總 */
+function autoVal(it, day){
+  const m = PX && PXMAP && Object.prototype.hasOwnProperty.call(PXMAP, it.name) ? PXMAP[it.name] : null;
+  if (!m) return null;
+  let v = m.ids.map(x => pxOn(x[2], day));
+  if (m.mode === "min") { v = v.filter(x => x != null); if (!v.length) return null; v = Math.min(...v); }
+  else { if (v.some(x => x == null)) return null; v = v.reduce((a, b) => a + b, 0); }
+  return ct(v) * (m.per_line ? 1 : num(it.qty) || 1);
+}
+const dayBack = (d, n) => new Date(Date.parse(d + "T00:00:00Z") - n * 864e5).toISOString().slice(0, 10);
+const md = d => String(d).slice(5).replace("-", "/").replace(/^0/, "").replace("/0", "/");
+const chg = (now, old) => old ? (now - old) / old * 100 : null;
+const chgT = p => p == null ? "" : Math.abs(p) < .05 ? "持平" : (p > 0 ? "▲ " : "▼ ") + Math.abs(p).toFixed(1) + "%";
+
 /* ── 整理資料 ── */
 function flat(c){
   const out = [];
-  c.receipts.forEach(r => r.items.forEach((it, i) => out.push({ ...it, r, i, v: verdict(it, c.rule) })));
+  c.receipts.forEach(r => r.items.forEach((it, i) => {
+    const x = { ...it, r, i, v: verdict(it, c.rule) };
+    const now = PX ? autoVal(it, PX.source_day) : null;
+    if (now != null) {
+      const m = PXMAP[it.name];
+      x.market = now / 100; x.auto = true; x.wk = chg(now, autoVal(it, dayBack(PX.source_day, 7)));
+      x.market_src = `TCGplayer 市價 ${md(PX.source_day)}（每天自動更新）${m.note ? "；" + m.note : ""}${it.market != null ? `。帳本手動記的是 ${usd(ct(it.market))}` : ""}`;
+    }
+    out.push(x);
+  }));
   return out;
+}
+/* 走勢：用「現在手上的收藏」回推每一天值多少，不是當時實際持有的 */
+function trendHTML(goods, m0){
+  const a = goods.filter(x => x.auto);
+  if (!a.length) return "";
+  const days = [...new Set(Object.values(PX.history).flatMap(h => h.map(x => x[0])))].sort();
+  const pts = [];
+  days.forEach(d => { const v = a.map(x => autoVal(x, d)); if (v.every(x => x != null)) pts.push([Date.parse(d), v.reduce((s, x) => s + x, 0), d]); });
+  if (pts.length < 2) return "";
+  const paid = a.reduce((s, x) => s + ct(x.paid), 0), W = 320, H = 96;
+  const t0 = pts[0][0], t1 = pts[pts.length - 1][0], hi = Math.max(paid, ...pts.map(p => p[1])) * 1.04, lo = Math.min(paid, ...pts.map(p => p[1])) * .92;
+  const X = t => 2 + (t - t0) / (t1 - t0) * (W - 4), Y = v => H - 4 - (v - lo) / (hi - lo) * (H - 8);
+  const line = pts.map((p, i) => (i ? "L" : "M") + X(p[0]).toFixed(1) + " " + Y(p[1]).toFixed(1)).join("");
+  const last = pts[pts.length - 1], wk = a.reduce((s, x) => { const v = autoVal(x, dayBack(PX.source_day, 7)); return v == null || s == null ? null : s + v; }, 0);
+  const w = chg(last[1], wk), all = chg(last[1], pts[0][1]);
+  const cls = p => p == null || Math.abs(p) < .05 ? "" : p > 0 ? "up" : "dn";
+  return `<div class="cg-tr">
+    <div class="cg-trh"><b>市價走勢</b><span>近 7 天 <em class="${cls(w)}">${chgT(w) || "–"}</em></span><span>${md(pts[0][2])} 起 <em class="${cls(all)}">${chgT(all)}</em></span></div>
+    <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="市價合計從 ${md(pts[0][2])} 的 ${m0(pts[0][1])} 到 ${md(last[2])} 的 ${m0(last[1])}">
+      <path class="ar" d="${line}L${X(t1).toFixed(1)} ${H}L2 ${H}Z"/><line class="pd" x1="0" x2="${W}" y1="${Y(paid).toFixed(1)}" y2="${Y(paid).toFixed(1)}"/><path class="ln" d="${line}"/><circle cx="${X(t1).toFixed(1)}" cy="${Y(last[1]).toFixed(1)}" r="3.4"/></svg>
+    <div class="cg-trx"><span>${md(pts[0][2])}・${m0(pts[0][1])}</span><span>虛線＝實付 ${m0(paid)}</span><span>${md(last[2])}・${m0(last[1])}</span></div>
+    <small>用現在的收藏回推。市價沒扣賣場手續費和運費，實際賣出會拿到更少。</small></div>`;
 }
 
 /* ── 總覽 ── */
@@ -196,10 +262,10 @@ function renderOver(c, all){
       <span>1 USD ≈ ${FX.r.toFixed(2)} TWD<small>${FX.live ? "" : "備用・"}${esc(FX.d)}</small></span>
     </div>${budgetHTML}
     <div class="cg-hero">
-      <div class="cg-hv"><small>黃牛價合計（有查到的 ${withM.length} 項）</small><b>${m0(mkt)}</b>
+      <div class="cg-hv"><small>市價合計（有查到的 ${withM.length} 項）</small><b>${m0(mkt)}</b>
         <span>這些品項實付 ${m0(paidM)}（稅前）→ 帳面約 <em>${(mkt / paidM).toFixed(1)} 倍</em></span></div>
       ${art({ kind: "etb" })}
-    </div>
+    </div>${trendHTML(goods, m0)}
     <div class="h-stats cg-stats">
       <div><div class="k">全部花費（含稅）</div><div class="v">${money(total)}</div><div class="cg-alt">${alt(total)}</div></div>
       <div><div class="k">比原價多付（稅前）</div><div class="v cg-red">${money(paidK - msrpK)}</div><div class="cg-alt">${alt(paidK - msrpK)}</div></div>
@@ -224,14 +290,15 @@ function renderShelf(c, all){
         <div class="cg-pic" style="--cc:${CATC[x.cat]}">${pic(x)}${num(x.qty) > 1 ? `<i class="cg-q">×${num(x.qty)}</i>` : ""}</div>
         <div class="cg-tn">${esc(x.name)}</div>
         <div class="cg-tp"><span>實付</span><b>${money(ct(x.paid))}</b></div>
-        <div class="cg-tp"><span>黃牛價</span><b class="${up == null ? "q" : up >= 0 ? "g" : "cg-red"}">${x.market != null ? money(ct(x.market)) : "?"}</b></div>
+        <div class="cg-tp"><span>市價</span><b class="${up == null ? "q" : up >= 0 ? "g" : "cg-red"}">${x.market != null ? money(ct(x.market)) : "?"}</b></div>
+        ${x.wk != null ? `<div class="cg-tp cg-wk"><span>近 7 天</span><i class="${Math.abs(x.wk) < .05 ? "" : x.wk > 0 ? "up" : "dn"}">${chgT(x.wk)}</i></div>` : ""}
         <em class="cg-v ${x.v.c}">${esc(vt(x.v))}</em>
         <div class="cg-more">
           <div><span>原價</span>${x.msrp != null ? money(ct(x.msrp)) : "?"}${x.v.cap ? `<small>（上限 ${money(x.v.cap)}）</small>` : ""}</div>
           <div><span>稅</span>${money(ct(x.tax))}</div>
-          ${CUR === "TWD" ? `<div><span>美元</span>實付 ${usd(ct(x.paid))}${x.msrp != null ? `・原價 ${usd(ct(x.msrp))}` : ""}${x.market != null ? `・黃牛 ${usd(ct(x.market))}` : ""}</div>` : ""}
+          ${CUR === "TWD" ? `<div><span>美元</span>實付 ${usd(ct(x.paid))}${x.msrp != null ? `・原價 ${usd(ct(x.msrp))}` : ""}${x.market != null ? `・市價 ${usd(ct(x.market))}` : ""}</div>` : ""}
           <div><span>買的</span>${x.r.date ? esc(String(x.r.date).slice(5).replace("-", "/")) : "日期待補"}・${esc(String(x.r.store || "").replace(" Shady Ave", "").replace(" East Liberty", ""))}</div>
-          ${x.market_src ? `<p>黃牛價：${esc(x.market_src)}</p>` : ""}${x.note ? `<p>${esc(x.note)}</p>` : ""}
+          ${x.market_src ? `<p>市價：${esc(x.market_src)}</p>` : ""}${x.note ? `<p>${esc(x.note)}</p>` : ""}
         </div>
       </button>`; }).join("")}</div>
     <div class="note">點卡片看原價、上限和備註。有照片的是弟弟自己拍的實物；沒照片的是示意圖。</div>`;
@@ -253,7 +320,7 @@ function renderLog(c){
           <div class="cg-ra"><b>${money(ct(x.paid))}</b>${CUR === "TWD" ? `<small>US${usd(ct(x.paid))}</small>` : ""}<small>稅 ${money(ct(x.tax))}</small>${x.cat !== "misc" ? `<em class="cg-v ${verdict(x, c.rule).c}">${esc(vt(verdict(x, c.rule)))}</em>` : ""}</div>
         </div>`).join("")}</div>
     </details>`; }).join("")}</div>
-    <div class="note">收據原始金額是美元${CUR === "TWD" ? `，台幣是用 1 USD ≈ ${FX.r.toFixed(2)} TWD 換算的參考值（不是實際刷卡金額）` : ""}。「比原價貴」用稅前價計算，稅另列。黃牛價是 TCGplayer 等二手市場的成交參考價，會變動。資料更新 ${esc(c.updated)}。${SRC_USED ? `<br>資料來源：${esc(SRC_USED)}` : ""}</div>`;
+    <div class="note">收據原始金額是美元${CUR === "TWD" ? `，台幣是用 1 USD ≈ ${FX.r.toFixed(2)} TWD 換算的參考值（不是實際刷卡金額）` : ""}。「比原價貴」用稅前價計算，稅另列。市價是 TCGplayer 等二手市場的參考價${PX ? `，自動更新到 ${esc(PX.source_day)}` : ""}，會變動。資料更新 ${esc(c.updated)}。${SRC_USED ? `<br>資料來源：${esc(SRC_USED)}` : ""}</div>`;
 }
 
 /* ── 待查 ── */
@@ -273,7 +340,7 @@ async function render(){
   try {
     const c = await load(), all = flat(c);
     renderOver(c, all); renderShelf(c, all); renderLog(c); renderTodo(all);
-    loadFx();
+    loadFx(); loadPx();
   } catch (e) {
     empty(`收藏資料讀取失敗（${esc(e.message)}），稍後再試。`);
   }

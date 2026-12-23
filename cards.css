@@ -111,3 +111,15 @@ body.mode-tcg #traveler{display:none}
 .cg-bud.low .cg-bbar i{background:#E8A33A}.cg-bud.low .cg-bt b{color:#A86A00}
 .cg-bud.over .cg-bbar i{background:#D9534F}.cg-bud.over .cg-bt b,.cg-bud.over .cg-bt span{color:#B2382C}
 .cg-bl{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font:500 11.5px var(--mono);color:var(--mut)}
+/* 市價走勢（12/24） */
+.cg-tr{margin:12px 0 4px;padding:12px 14px;background:var(--card2);border-radius:18px}
+.cg-trh{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;font-size:12px;color:var(--mut)}
+.cg-trh b{font-size:13.5px;color:var(--brown);margin-right:auto}
+.cg-tr em,.cg-wk i{font-style:normal;font-weight:800;font-variant-numeric:tabular-nums}
+.cg-tr em.up,.cg-wk i.up{color:var(--green-ink,#5E8C14)}.cg-tr em.dn,.cg-wk i.dn{color:#C0392B}
+.cg-tr svg{display:block;width:100%;height:auto;margin:8px 0 4px;overflow:visible}
+.cg-tr .ar{fill:var(--chang);opacity:.14}.cg-tr .ln{fill:none;stroke:var(--chang);stroke-width:2.4;stroke-linejoin:round}
+.cg-tr .pd{stroke:var(--mut);stroke-width:1.2;stroke-dasharray:4 4}.cg-tr circle{fill:var(--chang)}
+.cg-trx{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
+.cg-tr small{display:block;margin-top:6px;font-size:11px;line-height:1.6;color:var(--mut)}
+.cg-wk{margin-top:-1px}
