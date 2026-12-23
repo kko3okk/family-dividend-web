@@ -122,6 +122,20 @@ def main():
                 log.append(f'- {lst} {x["id"]}（試算表已刪）')
         data[lst] = keep
 
+    # 旅程預算（行程頁 budget.js 用）：匯率、預算、最近一趟已結束的總花費
+    def money(r, i):
+        return num(r[i].replace(',', '')) if len(r) > i and isinstance(r[i], str) and r[i].strip() else None
+    ended = sorted((r for r in trips[1:] if len(r) > 8 and r[8].strip() == '已結束' and r[1] < start and money(r, 5)), key=lambda r: r[1])
+    meta = {'fx': money(trip, 3), 'budget': money(trip, 4),
+            'budget_ref': {'name': ended[-1][0], 'total': money(ended[-1], 5)} if ended else None}
+    for k, v in meta.items():
+        if data.get(k) != v:
+            log.append(f'~ 旅程 {k}: {data.get(k)!r} → {v!r}')
+            if v is None:
+                data.pop(k, None)
+            else:
+                data[k] = v
+
     print('\n'.join(log) or '沒有差異')
     if log and not a.dry_run:
         data['updated'] = date.today().isoformat()

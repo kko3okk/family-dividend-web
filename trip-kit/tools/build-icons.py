@@ -22,6 +22,7 @@ EMOJI = {
  '🍽':'tools-kitchen-2','🔪':'tools-kitchen','☕':'coffee','🍵':'mug','🍰':'cake','🍮':'cake','🥞':'cake','🍡':'candy','🍦':'ice-cream-2',
  '🍔':'burger','👶':'baby-carriage','🍫':'candy','💄':'sparkles','🐙':'fish','🥧':'cake',
  '🍑':'apple','🍈':'lemon-2','🍄':'mushroom','🧀':'cheese','🥚':'egg','🎃':'pumpkin-scary',
+ '🦀':'fish','🦐':'fish','🍥':'spiral',
  # 購物・錢
  '💳':'credit-card','🛒':'shopping-cart','🛍':'shopping-bag','🧾':'receipt','💴':'currency-yen','💰':'coin','🪙':'coin',
  '🏷':'tag','🎁':'gift','👕':'shirt','💊':'pill','🃏':'cards','🎮':'device-gamepad-2','🕹':'device-gamepad','🧸':'horse-toy',
@@ -35,6 +36,7 @@ EMOJI = {
  '🏘':'building-community','👗':'hanger','🥞':'cake','🍰':'cake','📶':'antenna-bars-5','🛡':'shield-check','🔒':'lock',
  '♨':'bath','🐻':'paw','🦢':'feather','🟠':'point',
  '🛂':'id','🧴':'bottle','🐱':'cat','⏳':'hourglass','🔌':'plug','🔋':'battery-charging','👟':'shoe','🩹':'first-aid-kit','🎎':'users-group',
+ '🧺':'wash-machine','👉':'hand-finger-right',
  # 天氣
  '☀':'sun','🌤':'sun','⛅':'cloud','🌥':'cloud','🌦':'cloud-rain','🌧':'cloud-rain','☔':'umbrella','🌂':'umbrella','🌡':'temperature','💧':'droplet',
 }

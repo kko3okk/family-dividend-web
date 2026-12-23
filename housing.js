@@ -155,9 +155,6 @@ document.addEventListener("click", e => {
 });
 
 window.Housing = { render, reload(){ D = null; loading = null; return render(); } };
-const H0 = window.Home;
-if (H0) { const r0 = H0.render, l0 = H0.reload;
-  H0.render = function(){ render(); return r0.apply(this, arguments); };
-  H0.reload = function(){ window.Housing.reload(); return l0.apply(this, arguments); }; }
+window.Home = window.Housing;   // 家分頁＝購屋追蹤（舊買房計畫 home.js 12/23 拆掉）
 if (document.body.classList.contains("mode-home")) render();
 })();

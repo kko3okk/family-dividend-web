@@ -43,7 +43,7 @@ const CONF = {
   fin:    { tiles: [["secTodo","y"],["secAdv"],["secHold"],["secEx"],["secPay","g"],["yrCard"],["secMap","v",{ en:"JOURNEY", t:"存股旅程地圖" }],["secTx"]] },
   health: { hero: "secHToday", tiles: [["secHBody"],["secHCal"],["secHMoves","g"]] },
   mj:     { hero: "secMJNext", tiles: [["secMJPen"],["secMJLog","p"],["secMJGuide"]] },
-  home:   { hero: "secHsOver", tiles: [["secHsTrade"],["secHsList"],["secHsArea"],["secHsLog"],["secKPlan","y"],["secKMoney"],["secKUnit"],["secKMarket"],["secKTime"],["secKTodo","g"]] },
+  home:   { hero: "secHsOver", tiles: [["secHsTrade"],["secHsList"],["secHsArea"],["secHsLog"]] },
   tcg:    { hero: "secCgOver", tiles: [["secCgShelf","v"],["secCgLog"],["secCgTodo","y"]] },
   travel: { hero: "secTNext",  tiles: [["secTCal"],["secTLog","v"]] },
 };
@@ -258,6 +258,12 @@ async function renderToday(){
       if (on) add(d0, { k: "travel", t: `旅行中：${on.title}`, s: `${md(on.start)}–${md(on.end)}`, href: on.path ? on.path + "index.html" : "", act: "打開行程" });
       const nx = list.filter(x => x.start > d0).sort((a, b) => a.start < b.start ? -1 : 1)[0];
       if (nx) add(nx.start, { k: "travel", t: `${nx.title} 出發`, s: `倒數 ${diff(d0, nx.start)} 天 · ${md(nx.start)}–${md(nx.end)}`, href: nx.path ? nx.path + "index.html" : "", go: nx.path ? "" : "travel" });
+    } catch(e){}
+
+    // 期限（deadlines.json）
+    try {
+      const dl = window.Travel && window.Travel.deadlines ? await window.Travel.deadlines() : [];
+      dl.forEach(x => add(x.date, { k: "travel", t: x.title, s: (x.date < d0 ? `${md(x.date)} 已過期・` : "") + (x.s || ""), go: "travel", open: "secTNext" }));
     } catch(e){}
 
     evs.sort((a, b) => a.days - b.days || (a.now ? -1 : 0) - (b.now ? -1 : 0));

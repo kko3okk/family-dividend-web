@@ -4,7 +4,7 @@
 
 <meta charset="UTF-8">
 <script src="gate.js?v=10"></script>
-<script src="trip-kit/icons.js?v=11"></script>
+<script src="trip-kit/icons.js?v=12"></script>
 <script>/* 外觀主題（設定 → 外觀主題）：繪製前套上，避免閃一下 */
 (function(){try{var t=localStorage.getItem("uiTheme")||"";if(!/^[abcd]$/.test(t))return;var d=document.documentElement;d.setAttribute("data-theme",t);
 var bg={a:"#FBF6E6",b:"#F5F0E4",c:"#F2F2F7",d:"#2B2F6E"}[t];document.addEventListener("DOMContentLoaded",function(){var m=document.querySelector('meta[name="theme-color"]');if(m)m.content=bg;});
@@ -1157,7 +1157,15 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
   }
 
 
-  /* ═══ 2026-10-12 家（買房計畫）分頁：資料在私有庫 home.json ═══ */
+  /* 旅遊：接下來的期限（deadlines.json） */
+  .t-dlh{margin:14px 0 6px;font-size:12px;font-weight:700;color:var(--mut);letter-spacing:.08em}
+  .t-dl{display:flex;gap:10px;align-items:flex-start;background:var(--card2);border-radius:12px;padding:8px 12px;margin-bottom:6px;font-size:13px;color:var(--ink)}
+  .t-dl b{flex:none;min-width:36px;font-family:var(--mono);color:var(--brown)}
+  .t-dl span{flex:1;min-width:0}.t-dl small{display:block;font-size:11.5px;color:var(--mut)}
+  .t-dl em{flex:none;font-style:normal;font-size:12px;color:var(--mut)}
+  .t-dl.hot em{color:#C0623B;font-weight:700}
+
+  /* ═══ 2026-10-12 家分頁（12/23 起只留購屋追蹤，舊買房計畫卡片已拆） ═══ */
   body:not(.mode-home) .hm{display:none!important}
   body.mode-home .fin,body.mode-home .hl,body.mode-home .tv{display:none!important}
   body.mode-home #traveler{display:none}
@@ -1166,20 +1174,10 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
     #homeApp{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
     #homeApp>.card{margin:0}
   }
-  .k-cd b{font-size:26px!important}
   .k-why{margin-top:14px;background:var(--chang-soft);border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.7;color:var(--ink)}
-  .k-slider label{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;color:var(--mut);letter-spacing:.06em}
-  .k-slider label b{font-family:var(--mono);font-size:20px;color:var(--brown);font-variant-numeric:tabular-nums}
-  .k-slider input{width:100%;margin:8px 0 2px;accent-color:var(--pcol,var(--chang))}
-  .k-sl-ax{display:flex;justify-content:space-between;font-size:10.5px;color:var(--mut2);font-family:var(--mono)}
   .k-tbl{margin-top:12px}
   .k-tbl td:first-child{font-weight:700;color:var(--brown)}
   td.k-up{color:#C0623B;font-weight:700}
-  .k-extra{margin-top:12px;display:grid;gap:6px}
-  .k-extra div{display:flex;gap:8px;align-items:baseline;background:var(--card2);border-radius:12px;padding:8px 12px;font-size:12.5px}
-  .k-extra span{flex:1;color:var(--ink)}
-  .k-extra b{font-family:var(--mono);color:var(--brown)}
-  .k-extra em{font-style:normal;font-size:10.5px;font-weight:700;background:var(--card);border-radius:999px;padding:2px 8px;color:#C0623B}
   /* ═══ 2026-12-16 家：購屋追蹤（資料：私有庫 housing.json；畫面在 housing.js）═══ */
   .hs-top{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
   .hs-top div{background:var(--card2);border-radius:16px;padding:10px 12px}
@@ -1228,36 +1226,8 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
   .hs-new{margin:6px 0 0;padding-left:18px;font-size:12.5px;color:var(--ink);line-height:1.7}
   @media(max-width:420px){ .hs-kv{grid-template-columns:repeat(2,1fr)} }
   @media(min-width:960px){ #secHsOver,#secHsTrade{grid-column:1 / -1} }
-  .k-site{width:100%;height:auto;display:block}
-  .k-site .k-u rect{stroke:var(--card);stroke-width:3}
-  .k-site .k-u.top rect{fill:var(--green)}
-  .k-site .k-u.ok rect{fill:color-mix(in srgb,var(--chang) 45%,#FFFFFF)}
-  .k-site .k-u.no rect{fill:var(--card2)}
-  .k-site text{text-anchor:middle;font-family:inherit}
-  .k-site .u{font-size:17px;font-weight:800;fill:var(--brown)}
-  .k-site .top .u,.k-site .top .r{fill:#fff}
-  .k-site .r{font-size:11px;fill:var(--mut)}
-  .k-site .road{fill:color-mix(in srgb,var(--mut) 22%,var(--card))}
-  .k-site .road.main{fill:color-mix(in srgb,var(--mut) 32%,var(--card))}
-  .k-site .lane{stroke:var(--card);stroke-width:2;stroke-dasharray:10 8}
-  .k-site .rdn{font-size:13px;font-weight:800;fill:var(--ink);letter-spacing:.08em}
-  .k-site .bld{font-size:12px;font-weight:800;fill:var(--mut);letter-spacing:.2em}
-  .k-site .cmp circle{fill:var(--card);stroke:var(--line);stroke-width:1.5}
-  .k-site .nn{fill:#C0623B}.k-site .ss{fill:var(--mut2)}
-  .k-site .cd{font-size:11px;font-weight:800;fill:var(--mut)}.k-site .cd.n{fill:#C0623B;font-size:13px}
-  .k-site .wind{stroke:#4A80B8;stroke-width:3;stroke-dasharray:7 5}
-  .k-site .wt{font-size:12px;font-weight:800;fill:#4A80B8;text-anchor:end}
-  .k-site .sun circle{fill:#E8A33A}.k-site .sun line{stroke:#E8A33A;stroke-width:2.2;stroke-linecap:round}
-  .k-site .sunar{stroke:#E8A33A;stroke-width:3}
-  .k-site .st{font-size:12px;font-weight:800;fill:#C98418}
   .lg{border-radius:4px!important}.lg.top{background:var(--green)}.lg.ok{background:color-mix(in srgb,var(--chang) 45%,#FFFFFF)}.lg.no{background:var(--card2);box-shadow:inset 0 0 0 1px var(--line)}
-  .k-units{display:grid;gap:8px;margin-top:12px}
-  .k-unit{display:flex;gap:12px;align-items:flex-start}
-  .k-unit>b{flex:none;width:34px;height:34px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:16px}
-  .k-ut{font-size:13.5px;font-weight:700;color:var(--brown)}
-  .k-un{font-size:12px;color:var(--mut);line-height:1.55}
   .k-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-  .k-ptbl{min-width:420px;font-size:12px}
   td.k-best{background:var(--green-soft);font-weight:800;border-radius:6px}
   td.k-over{color:var(--mut2);text-decoration:line-through}
   .k-mon{display:flex;gap:10px;align-items:center;background:var(--green-soft);border-radius:16px;padding:10px 14px}
@@ -1496,7 +1466,7 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
       <a class="fin" href="#secMap">旅程</a><a class="fin" href="#secTodo">待辦<i class="gdot" id="dotTodo"></i></a><a class="fin" href="#secAdv">指引</a><a class="fin" href="#secHold">持股</a><a class="fin" href="#yrCard" id="lnkYr">年度</a>
       <a class="fin" href="#secEx">除權息</a><a class="fin" href="#secPay">入帳<i class="gdot" id="dotPay"></i></a><a class="fin" href="#secTx">交易</a>
       <a class="hl" href="#secHBody">身體地圖</a><a class="hl" href="#secHToday">今日清單</a><a class="hl" href="#secHCal">日曆回顧</a><a class="hl" href="#secHMoves">動作說明</a>
-      <a class="hm" href="#secKPlan">目標</a><a class="hm" href="#secKMoney">預算</a><a class="hm" href="#secKUnit">戶別</a><a class="hm" href="#secKMarket">市場</a><a class="hm" href="#secKTime">時程</a><a class="hm" href="#secKTodo">待辦</a>
+      <a class="hm" href="#secHsOver">社區</a><a class="hm" href="#secHsTrade">成交</a><a class="hm" href="#secHsList">在售</a><a class="hm" href="#secHsArea">行情</a><a class="hm" href="#secHsLog">紀錄</a>
       <a class="cg" href="#secCgOver">總覽</a><a class="cg" href="#secCgShelf">藏品</a><a class="cg" href="#secCgLog">收據</a><a class="cg" href="#secCgTodo">待查</a>
       <a class="tv" href="#secTCal">日曆</a><a class="tv" href="#secTNext">下一趟</a><a class="tv" href="#secTLog">旅遊紀錄</a>
     </div>
@@ -1566,19 +1536,13 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
   <div class="card" id="secMJGuide"><h3 data-en="HOW TO">新版筆開封與施打教學</h3><div id="mjGuideBox"></div></div>
 </section>
 
-<!-- ═══ 家：買房計畫（資料：私有庫 home.json；畫面在 home.js）═══ -->
+<!-- ═══ 家：購屋追蹤（資料：私有庫 housing.json；畫面在 housing.js）═══ -->
 <section class="hm" id="homeApp">
   <div class="card" id="secHsOver"><h3 data-en="TRACKING">購屋追蹤：候選社區</h3><div id="hsOverBox"><div class="t-empty">載入中…</div></div></div>
   <div class="card" id="secHsTrade"><h3 data-en="DEALS">3 房成交走勢（實價登錄）</h3><div id="hsTradeBox"></div></div>
   <div class="card" id="secHsList"><h3 data-en="FOR SALE">在售物件</h3><div id="hsListBox"></div></div>
   <div class="card" id="secHsArea"><h3 data-en="AREA">周邊行情</h3><div id="hsAreaBox"></div></div>
   <div class="card" id="secHsLog"><h3 data-en="CHECKS">檢查紀錄</h3><div id="hsLogBox"></div></div>
-  <div class="card" id="secKPlan"><h3 data-en="OUR HOME">買房目標</h3><div id="kPlanBox"><div class="t-empty">載入中…</div></div></div>
-  <div class="card" id="secKMoney"><h3 data-en="BUDGET">預算與分工</h3><div id="kMoneyBox"></div></div>
-  <div class="card" id="secKUnit"><h3 data-en="UNITS">首選戶別</h3><div id="kUnitBox"></div></div>
-  <div class="card" id="secKMarket"><h3 data-en="MARKET">目前市場</h3><div id="kMarketBox"></div></div>
-  <div class="card" id="secKTime"><h3 data-en="TIMELINE">時程</h3><div id="kTimeBox"></div></div>
-  <div class="card" id="secKTodo"><h3 data-en="TO DO">待辦與要一起決定的事</h3><div id="kTodoBox"></div></div>
 </section>
 
 <!-- ═══ 收藏：卡牌收藏帳本（資料：私有庫 cards.json；畫面在 cards.js）═══ -->
@@ -2018,8 +1982,8 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
   };
   window.dispatchEvent(new Event("jm-ready"));
 </script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
-<script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/MotionPathPlugin.min.js"></script>
+<script defer src="vendor/gsap.min.js"></script>
+<script defer src="vendor/MotionPathPlugin.min.js"></script>
 <script>
 const SND_ICON={
   on:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10v4h3.5L12 18V6L7.5 10Z"/><path d="M15.5 9.5a3.5 3.5 0 0 1 0 5M18 7a7 7 0 0 1 0 10"/></svg>',
@@ -2028,7 +1992,7 @@ function setSndIcon(state){const b=document.getElementById("sndBtn");if(!b)retur
   b.innerHTML=SND_ICON[state==="off"?"off":"on"];b.classList.toggle("dim",state==="pending");b.classList.toggle("on",state==="on");}
 setSndIcon("off");
 const TODO_ICON={"💰": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"7\" rx=\"6.5\" ry=\"2.8\"/><path d=\"M5.5 7v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V7\"/><path d=\"M5.5 12v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5\"/></svg>", "📅": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"4\"/><path d=\"M8 3.5v4M16 3.5v4M4 10.5h16\"/></svg>", "📝": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4h7l4 4v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/><path d=\"M14 4v4h4M8.5 12.5h7M8.5 16h4.5\"/></svg>", "🛒": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 8.5h13l-1.2 10a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8Z\"/><path d=\"M9 8.5V7a3 3 0 0 1 6 0v1.5\"/></svg>"};
-const APP_VERSION="2026.12.21-2110";
+const APP_VERSION="2026.12.24-0010";
 const OWNER="kko3okk", REPO="family-dividend-data", FILE="data.json";
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
 const MILES=[{name:"旅遊站",amt:150000,icon:"🎈"},{name:"房貸站",amt:610000,icon:"🏡"},{name:"退休站",amt:1000000,icon:"🏯"}];
@@ -3423,15 +3387,14 @@ addEventListener("resize",()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(DATA)
   catch(e){document.getElementById("meta").textContent=e.message;}
 })();
 </script>
-<script src="travel.js?v=2026.10.14-2135"></script>
-<script src="home.js?v=2026.10.12-2110"></script>
-<script src="housing.js?v=2026.12.16-2330"></script>
-<script src="health.js?v=2026.12.21-2110"></script>
+<script src="travel.js?v=2026.12.24-0010"></script>
+<script src="housing.js?v=2026.12.24-0010"></script>
+<script src="health.js?v=2026.12.24-0010"></script>
 <script src="mj.js?v=2026.12.21-2100"></script>
 <!-- 收藏帳本：資料讀 hic003cih/card-ledger 的 cards.json（只讀資料，不載入那邊的程式）；讀不到退回 data/cards.json -->
 <script>window.CARDS_SRC=[{gh:"hic003cih/card-ledger/cards.json",label:"弟弟的 card-ledger（即時）"},{gh:"kko3okk/family-dividend-data/cards.json",label:"自己私有庫的副本（記帳時同步）"},{url:"https://raw.githubusercontent.com/hic003cih/card-ledger/main/cards.json",label:"弟弟的 card-ledger（公開網址）"},{url:"data/cards.json",label:"網站的公開副本（分享頁用，記帳時同步）"}];window.CARDS_SHARE=new URL("collection/?guest=1",location.href).href;</script>
 <script src="cards.js?v=2026.12.17-0010"></script>
 <script src="settings.js?v=2026.12.21-2110"></script>
-<script src="layout.js?v=2026.12.21-2110"></script>
+<script src="layout.js?v=2026.12.24-0010"></script>
 </body>
 </html>

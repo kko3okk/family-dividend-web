@@ -63,6 +63,26 @@ async function shareTrip(id){
   catch (e) { prompt("複製這個連結", url); }
 }
 
+/* ── 期限（deadlines.json）：行程頁打勾過的不再列；過期 7 天內標紅，之後不顯示 ── */
+let DL = null;
+async function deadlines(){
+  if (!DL) DL = fetch("deadlines.json?t=" + Date.now(), { cache: "no-store" })
+    .then(r => r.ok ? r.json() : { items: [] }).then(j => j.items || []).catch(() => { DL = null; return []; });
+  const t0 = dnum(todayStr());
+  return (await DL).filter(x => {
+    let done = false; try { done = !!x.tick && localStorage.getItem(x.tick) === "1"; } catch(e){}
+    return !done && dnum(x.date) - t0 >= -7;
+  }).sort((a, b) => a.date.localeCompare(b.date));
+}
+async function renderDL(){
+  const el = $("tDL"); if (!el) return;
+  const list = (await deadlines()).slice(0, 4), t0 = dnum(todayStr());
+  el.innerHTML = !list.length ? "" : `<div class="t-dlh">接下來的期限</div>` + list.map(x => {
+    const d = dnum(x.date) - t0;
+    return `<div class="t-dl${d <= 7 ? " hot" : ""}"><b>${md(x.date)}</b><span>${esc(x.title)}${x.s ? `<small>${esc(x.s)}</small>` : ""}</span><em>${d < 0 ? `過期 ${-d} 天` : d === 0 ? "今天" : `${d} 天`}</em></div>`;
+  }).join("");
+}
+
 function renderNext(list, today){
   const box = $("tNextBox"); if (!box) return;
   const cur = list.find(t => status(t, today) === "now");
@@ -96,7 +116,9 @@ function renderNext(list, today){
     <div class="t-facts">
       ${(t.flights || []).map(f => `<div>${IC.plane}<span>${esc(f)}</span></div>`).join("")}
       ${(t.hotels || []).map(h => `<div>${IC.bed}<span>${esc(h)}</span></div>`).join("")}
-    </div>`;
+    </div>
+    <div id="tDL"></div>`;
+  renderDL();
 }
 
 function renderLog(list, today){
@@ -258,6 +280,6 @@ async function render(){
   }
 }
 
-window.Travel = { render, list: load, reload(){ TRIPS = null; loading = null; return render(); } };
+window.Travel = { render, list: load, deadlines, reload(){ TRIPS = null; DL = null; loading = null; return render(); } };
 if (document.body.classList.contains("mode-travel")) render();
 })();

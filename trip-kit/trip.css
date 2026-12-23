@@ -188,6 +188,14 @@ details summary{cursor:pointer}
   nav.pages a, body>nav a{font-size:12px!important;letter-spacing:.02em}
 }
 
+/* 旅程預算（budget.js，12/23） */
+.tbud{margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--card,#fff);border:1px solid var(--line,#EADFC8);font-size:13px}
+.tbud-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline}
+.tbud-bar{display:flex;height:10px;border-radius:99px;overflow:hidden;background:rgba(120,90,40,.14);margin:8px 0}
+.tbud-bar i{display:block;height:100%}
+.tbud-r{display:flex;flex-wrap:wrap;gap:4px 14px}
+.tbud-n{margin-top:4px;font-size:11.5px;opacity:.75}
+
 /* ═══ 桌面版（2026-11-03）：≥1024px 才啟用，手機版完全不動 ═══ */
 @media (min-width:1024px){
   body{max-width:920px!important}

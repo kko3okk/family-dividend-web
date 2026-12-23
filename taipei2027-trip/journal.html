@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <script src="../gate.js?v=10"></script>
-<script src="../trip-kit/icons.js?v=11"></script>
+<script src="../trip-kit/icons.js?v=12"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="theme-color" content="#FDF7E1">
@@ -106,7 +106,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--ink2,#8A7150)}
 .jx-mode{font-size:12px;border-radius:999px;padding:2px 10px;background:var(--waka-l,#EEF6D6)}
 .jx-mode.off{background:var(--yama-l,#FBEFC4)}
 </style>
-<link rel="stylesheet" href="../trip-kit/trip.css?v=4">
+<link rel="stylesheet" href="../trip-kit/trip.css?v=5">
 </head>
 <body>
 <nav>
@@ -257,7 +257,7 @@ $('cloudRe').onclick=()=>{$('aiMsg').textContent='讀取中…';loadCloud();};
 
 /* ===== 基本模式：內建文字辨識（Tesseract，日文） ===== */
 let tessP=null;
-function loadTess(){if(tessP)return tessP;tessP=new Promise((res,rej)=>{if(window.Tesseract)return res(window.Tesseract);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=()=>{tessP=null;rej(new Error('辨識程式載入失敗，請確認網路'));};document.head.appendChild(s);});return tessP;}
+function loadTess(){if(tessP)return tessP;tessP=new Promise((res,rej)=>{if(window.Tesseract)return res(window.Tesseract);const s=document.createElement('script');s.src='../vendor/tesseract.min.js';s.onload=()=>res(window.Tesseract);s.onerror=()=>{tessP=null;rej(new Error('辨識程式載入失敗，請確認網路'));};document.head.appendChild(s);});return tessP;}
 async function ocr(blob,onp){const T=await loadTess();const r=await T.recognize(blob,TRIP.lang,{logger:m=>{if(m.status==='recognizing text'&&onp)onp(Math.round(m.progress*100));}});return (r.data.text||'').replace(/[ \t]+/g,' ').replace(/(\S) (?=\S)/g,(m,a)=>/[　-鿿＀-￯]/.test(a)?a:m).trim();}
 const GLOSS=[['合計','合計'],['小計','小計'],['お買上','購買金額'],['総額','總額'],['消費税','消費稅'],['内税','內含稅'],['外税','外加稅'],['税込','含稅'],['税抜','未稅'],['免税','免稅'],['お預り','收款'],['お預かり','收款'],['お釣り','找零'],['おつり','找零'],['釣銭','找零'],['クレジット','信用卡'],['カード','卡'],['現金','現金'],['値引','折扣'],['割引','折扣'],['ポイント','點數'],['領収書','收據'],['領収証','收據'],['レシート','收據'],['点数','件數'],['点','件'],['個','個'],['袋','袋'],['電子マネー','電子錢包'],['交通系','交通IC卡'],['軽減税率','輕減稅率(食品8%)'],['対象','適用'],['返品','退貨'],['担当','經手人'],['店','店'],['菓子','點心'],['飲料','飲料'],['医薬品','藥品'],['化粧品','化妝品'],['目薬','眼藥水'],['チョコ','巧克力'],['抹茶','抹茶'],['ガチャ','扭蛋'],['カプセル','扭蛋'],['トレカ','集換式卡牌'],['ポケモン','寶可夢']];
 function gloss(text){const hit=[];GLOSS.forEach(([j,z])=>{if(j.length>1&&text.includes(j)&&!hit.find(h=>h[0]===j))hit.push([j,z]);});return hit;}

@@ -505,7 +505,7 @@ function setMode(m, scroll){
   document.body.classList.toggle("mode-tcg", g);
   $("domain").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.d === m));
   try { localStorage.setItem(LS_MODE, m); } catch(e){}
-  const br = document.querySelector(".gbrand"); if (br) br.setAttribute("href", h ? "#secHBody" : t ? "#secTNext" : k ? "#secKPlan" : g ? "#secCgOver" : "#secMap");
+  const br = document.querySelector(".gbrand"); if (br) br.setAttribute("href", h ? "#secHBody" : t ? "#secTNext" : k ? "#secHsOver" : g ? "#secCgOver" : "#secMap");
   if (td) { try { window.Today?.render(); } catch(e){} }
   else if (h) { render(); if (!TRIP.size) loadTrips(); if (!loaded && token()) pull(); }
   else if (t) { try { window.Travel?.render(); } catch(e){} }
@@ -576,7 +576,7 @@ try { if (typeof person !== "undefined") person = localStorage.getItem("person")
 loadLocal();
 const hashH = /^#(secH|health)/.test(location.hash);
 const hashT = /^#(secT|travel)/.test(location.hash);
-const hashK = /^#(secK|home)/.test(location.hash);
+const hashK = /^#(secHs|home)/.test(location.hash);
 const hashG = /^#(secCg|tcg)/.test(location.hash);
 let mode = "fin"; try {
   const st = localStorage.getItem("startTab");            // 設定頁「打開時先看」

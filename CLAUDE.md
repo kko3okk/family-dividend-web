@@ -22,6 +22,15 @@
 
 **規劃草稿放 Notion（11/2 起試行）**：還沒定案的行程（日期比較、候補方案、訂票待辦）改寫在 Notion 頁面《旅遊規劃草稿》（《資金與時程總覽》→《旅遊》底下），不要為此改 HTML；定案後才寫進旅程頁。現場要用的東西（行程、地圖、美食、購物清單、手帳、攜帶物品）維持在網站。
 
+## 上傳前檢查、期限、旅程預算（12/23）
+
+- **推送前先跑 `python3 scripts/check_site.py --base origin/main`**，有「錯誤」就修好再推；推上去後 GitHub Actions `check` 會再跑一次。它會抓：JSON／JS 語法、重複 `data-k`、`?v=` 忘了改、`APP_VERSION` 和 `version.json` 不一致、emoji 沒圖示、外部程式、疑似金鑰、下一趟吃的項目沒有 Tabelog 分數。
+- **不從別的網站載入 JS**（同一頁讀得到 GitHub Token）：GSAP、Leaflet、Tesseract 都放在 `vendor/`，新的套件也一樣放進去。
+- **餐廳一定要有 Tabelog 分數**（12/22 Chang 定案）：先找好吃的店（分數、百名店），再決定行程；分數寫在該項目的說明裡，沒有分數的店不排。
+- **期限**：根目錄 `deadlines.json`（公開，不寫代號、姓名）。旅遊分頁「下一趟旅程」列最近 4 件，「今天」時間線全列；`tick` 填行程頁打勾的鍵（`<TRIP.id>_k_<data-k>`），打勾後就不再提醒。訂票、訂房、改行程時，期限要一起改。
+- **旅程預算**：行程頁「出發前」最上面（`trip-kit/budget.js`，訪客看不到）。預算在 Google 試算表「旅程」分頁的「預算（NT$）」填，跑 `sync_sheet.py` 會帶進 `journal-data.json` 的 `budget`／`fx`／`budget_ref`。
+- 用完的選股實驗程式和工作流程在 `research/archive/`（說明見裡面的 README）。
+
 ## 旅遊網站的固定規則（Chang 10/12 定案，之後調整都照這個）
 
 - **AI 只走訂閱制**：不要用 Claude API、不要放 API 金鑰或架需要金鑰的後端。照片翻譯、收據、日記、購物清單，一律由使用者在 Claude App 傳給 Claude Code 處理，結果寫回 repo 的 JSON 檔再推上 GitHub。
@@ -49,18 +58,16 @@
 - 首頁的主題樣式在 `themes.css`（含設定頁）；旅程手帖六頁的在 `trip-kit/trip.css` 最後的「外觀主題」區塊。新增畫面時盡量用 CSS 變數（`--paper`、`--card`、`--ink`、`--brown`、`--chang`／`--mustard`…），不要寫死みのわ的顏色，主題才換得到。
 - **排版（12/21）**：預設維持原本的排版（Chang 試用後覺得原本的比較好）；「設定 → 外觀主題 → 分頁排版」可切成「新排版」（localStorage `uiLayout=new`，`<html class="ly-new">`）：底部分頁列＝今天｜家｜財務｜健康｜收藏｜旅遊，設定在右上角。「今天」（`#todayApp`）把各分頁接下來的事排成時間線；其他分頁是「重點卡＋兩欄磚塊」，點磚塊從底部滑出原本那張卡片。畫面在 `layout.js`、樣式在 `layout.css`。**新增卡片時要加進 `layout.js` 的 `CONF`**（不加就會照舊直接顯示在頁面上）；磚塊上的一句摘要寫在 `SUM`，沒寫就自動取卡片第一行文字。「今天」要多一種事件，就在 `renderToday()` 加一段。
 
-## 家（買房計畫）分頁
+## 家（買房計畫）
 
-- **11/2 起試行改放 Notion**：買房計畫以 Notion 頁面《買房計畫（新業微丘森鄰）》（在《資金與時程總覽》底下）和它的「看屋物件」資料庫為主；使用者說「更新買房計畫」或監控有新物件時改 Notion，**不要再改 `home.json`**（內容停在 10/14，網站這頁暫時不動，試用一兩週後再決定拆不拆）。
-- 畫面在 `home.js`，資料在**私有庫** `family-dividend-data/home.json`（金額、分工、仲介電話都只放私有庫，這裡不要寫任何數字）。
-- 結構有改（新增卡片、欄位）才改 `home.js`，並更新 `index.html` 的 `?v=`、`APP_VERSION` 和 `version.json`。
+- 買房計畫以 Notion 頁面《買房計畫（新業微丘森鄰）》（在《資金與時程總覽》底下）和它的「看屋物件」資料庫為主；使用者說「更新買房計畫」或監控有新物件時改 Notion 既有頁面文字。
+- 網站的舊買房計畫卡片（`home.js`）**12/23 拆掉**，「家」分頁只留購屋追蹤。私有庫 `home.json` 保留不動，要找回卡片看 git 歷史。
 
 ## 家 → 購屋追蹤（12/16）
 
-- 「家」分頁最上面五張卡（候選社區、3 房成交走勢、在售物件、周邊行情、檢查紀錄），畫面在 `housing.js`，資料在**私有庫** `family-dividend-data/housing.json`（成交價、目標價只放私有庫，這裡不要寫數字）。`housing.js` 包住 `window.Home.render`，切到家分頁時一起畫。
+- 「家」分頁的五張卡（候選社區、3 房成交走勢、在售物件、周邊行情、檢查紀錄），畫面在 `housing.js`，資料在**私有庫** `family-dividend-data/housing.json`（成交價、目標價只放私有庫，這裡不要寫數字）。`window.Home` 就是 `housing.js`。
 - 資料由 Claude 排程任務「房市實價登錄追蹤（內政部原始檔）」每月 2、12、22 日 18:51 更新：用 Mac mini 的 Chrome 在內政部網站同源讀實價登錄原始檔，加上 591／樂居在售物件，改 `housing.json`（每次要更新 `updated_at`，排程紅綠燈靠它）並同步寫 Google 試算表「台中中科周邊購屋時機研究」的「實價追蹤紀錄」分頁。
 - 候選社區有增減時改 `housing.json` 的 `communities`（id／name／target／rank…）和排程任務的追蹤清單。結構有改才改 `housing.js`，並更新 `index.html` 的 `?v=`、`APP_VERSION` 和 `version.json`。
-- 上面「家（買房計畫）」那段的舊卡片（home.json）仍在購屋追蹤下方，維持不動。
 
 ## 主動池出場判定
 
