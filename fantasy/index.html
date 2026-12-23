@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<script src="../gate.js?v=10"></script>
+<script src="../trip-kit/icons.js?v=12"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#FDF7E1">
+<link rel="icon" href="../icon-192.png?v=2">
+<link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
+<title>Fantasy 陣容助手｜家的旅程</title>
+<!-- 資料在私有庫 family-dividend-data/fantasy/today.json，由 Claude 排程任務每天早上更新；這頁只顯示，不會動到 Yahoo。 -->
+<style>
+  :root{--paper:#FDF7E1;--card:#FFFFFF;--card2:#FBF3DA;--line:#EFE2BD;--ink:#4E3418;--brown:#5D3713;--mut:#7A6242;--ball:#C75A14;--good:#4C7410;--bad:#B2382C;
+    --font:"Chiron GoRound TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--paper);color:var(--ink);font:16px/1.6 var(--font);-webkit-text-size-adjust:100%}
+  a{color:inherit}
+  .in{max-width:720px;margin:auto;padding:0 18px}
+  header{background:var(--ball);color:#fff;padding:max(18px,env(safe-area-inset-top)) 0 22px}
+  .bar{display:flex;justify-content:space-between;align-items:center;font-size:14px}
+  .bar a{min-height:44px;display:flex;align-items:center;text-decoration:none}
+  h1{font-size:18px}
+  .vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;text-align:center;margin:8px 0 10px}
+  .vs b{display:block;font-size:56px;line-height:1.1;font-variant-numeric:tabular-nums}.vs span{font-size:14px;overflow-wrap:anywhere}.vs svg{width:64px;height:64px}
+  .exp{font-size:15px}
+  main{padding:18px 0 40px}
+  section{background:var(--card);border-radius:22px;padding:18px;margin-bottom:14px}
+  h2{font-size:18px;color:var(--brown);margin-bottom:8px}
+  .brief{font-size:17px}
+  .it{padding:12px 0;border-top:1px solid var(--line)}.it:first-of-type{border:0}
+  .it b{color:var(--brown)}.it p{font-size:14px;color:var(--mut)}
+  .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
+  .up{color:var(--good);font-weight:700}.dn{color:var(--bad);font-weight:700}
+  .cat{display:grid;grid-template-columns:4.6em 3.4em 1fr 3.4em;gap:8px;align-items:center;font-size:14px;padding:5px 0;font-variant-numeric:tabular-nums}
+  .cat i{display:block;height:10px;border-radius:5px;background:var(--card2);overflow:hidden}.cat i u{display:block;height:100%;background:var(--ball)}
+  .cat span:nth-child(2){text-align:right}
+  .pl{display:grid;grid-template-columns:3em 1fr auto;gap:10px;font-size:15px;padding:7px 0;border-top:1px solid var(--line)}.pl:first-of-type{border:0}
+  .pl small{color:var(--mut)}
+  .note{font-size:13px;color:var(--mut);margin-top:8px}
+  .go{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--brown);color:var(--card);font-weight:700;text-decoration:none}
+</style>
+</head>
+<body>
+<header><div class="in">
+  <div class="bar"><a href="../index.html">‹ 家的旅程</a><span id="when"></span></div>
+  <h1 id="title">Fantasy 陣容助手</h1>
+  <div id="vs"></div>
+</div></header>
+<main><div class="in" id="box"><section>讀取中…</section></div></main>
+<script>
+(function(){
+const $=id=>document.getElementById(id),esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const NAME={fgp:"命中率",ftp:"罰球率",tpm:"三分",tpp:"三分率",pts:"得分",oreb:"進攻板",dreb:"防守板",ast:"助攻",st:"抄截",blk:"阻攻",to:"失誤",at:"助失比",dd:"雙十"};
+const PCT=["fgp","ftp","tpp"],fmt=(c,v)=>PCT.includes(c)?(v*100).toFixed(1):c==="at"?v.toFixed(2):Math.round(v);
+// Yahoo 用美國日期；台灣看球是隔天早上
+const tw=d=>{const x=new Date(d+"T12:00:00Z");x.setUTCDate(x.getUTCDate()+1);return `${x.getUTCMonth()+1}/${x.getUTCDate()}（${"日一二三四五六"[x.getUTCDay()]}）`;};
+const sg=(v,u)=>`<span class="${v>0?"up":v<0?"dn":""}">${v>0?"+":""}${v}${u}</span>`;
+function draw(d){
+  const t=new Date(d.at),old=Date.now()-t>30*36e5;
+  $("when").textContent=t.toLocaleString("zh-TW",{timeZone:"Asia/Taipei",month:"numeric",day:"numeric",hour:"2-digit",minute:"2-digit",hour12:false})+" 更新";
+  $("title").textContent=`第 ${d.week} 週對戰`;
+  $("vs").innerHTML=`<div class="vs"><div><b>${esc(d.score[0])}</b><span>${esc(d.team)}</span></div>
+    <svg viewBox="0 0 84 84" aria-hidden="true"><circle cx="42" cy="42" r="40" fill="#F08A3C"/><path d="M42 2v80M2 42h80M14 14q22 28 0 56M70 14q-22 28 0 56" fill="none" stroke="#5D2A08" stroke-width="3"/></svg>
+    <div><b>${esc(d.score[1])}</b><span>${esc(d.opp)}</span></div></div>
+    <div class="exp">預估週末拿下 <b>${esc(d.exp)}</b> 項（共 13 項）。剩餘出賽：我 ${esc(d.myGames)}、對手 ${esc(d.oppGames)}</div>`;
+  const cats=d.cats.slice().sort((a,b)=>Math.abs(a.p-.5)-Math.abs(b.p-.5));
+  $("box").innerHTML=(old?`<section><b class="dn">這份資料超過一天了。</b>Mac mini 或 Chrome 可能沒開，請先以 Yahoo 為準。</section>`:"")+
+  (d.brief?`<section class="brief">${esc(d.brief)}</section>`:"")+
+  `<section><h2>排陣容</h2>${d.moves.length?d.moves.map(m=>`<div class="it"><b>${tw(m.day)}：${esc(m.start.join("、"))} 換上先發</b>${m.sit.length?`<p>${esc(m.sit.join("、"))} 當天沒比賽，可以換下來</p>`:""}</div>`).join(""):`<p>這週剩下的比賽日，有出賽的人都已經排上場。</p>`}${d.notes.map(n=>`<div class="it">${esc(n)}</div>`).join("")}</section>
+  <section><h2>可以考慮撿的人</h2>${d.swaps.length?d.swaps.map(s=>`<div class="it"><div class="row"><b>${esc(s.add)}</b><small>${esc(s.tm)}・${esc(s.pos)}</small></div>
+    <p>場均 ${s.min} 分鐘：${s.line[0]} 分、${s.line[1]} 防守板、${s.line[2]} 助攻、${s.line[3]} 抄截、${s.line[4]} 阻攻、${s.line[5]} 三分</p>
+    <p>強項 ${s.best.map(c=>NAME[c]||esc(c)).join("、")}；本週還有 ${s.g} 場</p>
+    <p>換掉 ${esc(s.drop)}${s.dinj?`（${esc(s.dinj)}）`:""}（剩 ${s.dg} 場）：本週 ${sg(s.wk," 項")}，長期 ${sg(s.lt," 分")}</p>${s.why?`<p>${esc(s.why)}</p>`:""}</div>`).join(""):"<p>目前沒有比現有陣容明顯更好的自由球員。</p>"}
+    <p class="note">「長期」是 13 項標準化分數的差，越大越好。名單只看數據，撿之前先在 Yahoo 確認傷勢。</p></section>
+  ${d.news&&d.news.length?`<section><h2>傷兵與消息</h2>${d.news.map(n=>`<div class="it"><b>${esc(n.n)}</b><p>${esc(n.t)}${/^https:\/\//.test(n.src||"")?` <a href="${esc(n.src)}" target="_blank" rel="noopener">來源</a>`:""}</p></div>`).join("")}</section>`:""}
+  <section><h2>各項預估</h2><p class="note" style="margin:0 0 6px">左邊是我、右邊是對手的週末預估；長條是贏的機率，越接近一半排越前面。</p>${cats.map(c=>`<div class="cat"><b>${NAME[c.c]}</b><span>${fmt(c.c,c.me)}</span><i role="img" aria-label="贏的機率 ${Math.round(c.p*100)}%"><u style="width:${Math.round(c.p*100)}%"></u></i><span>${fmt(c.c,c.op)}</span></div>`).join("")}</section>
+  <section><h2>我的球員</h2>${d.roster.map(p=>`<div class="pl"><b>${esc(p.slot)}</b><span>${esc(p.n)} <small>${esc(p.tm)}・${esc(p.pos)}</small></span><span>${p.inj?`<b class="dn">${esc(p.inj)}</b>`:`剩 ${p.g} 場`}</span></div>`).join("")}</section>
+  <a class="go" href="https://basketball.fantasysports.yahoo.com/nba/528/16/team" target="_blank" rel="noopener">到 Yahoo 調整陣容</a>
+  <p class="note">這頁只給建議，不會動到你的 Yahoo 陣容。預估用本季 60%＋近 14 天 40% 的表現計算。</p>`;
+}
+let tk="";try{tk=localStorage.getItem("gh_token")||"";}catch(e){}
+fetch("https://api.github.com/repos/kko3okk/family-dividend-data/contents/fantasy/today.json?t="+Date.now(),{headers:{"Accept":"application/vnd.github.raw+json",...(tk?{"Authorization":"Bearer "+tk}:{})},cache:"no-store"})
+  .then(r=>{if(!r.ok)throw new Error("HTTP "+r.status);return r.json();}).then(draw)
+  .catch(e=>{$("box").innerHTML=`<section>讀不到資料（${esc(e.message)}）。請到「設定 → 雲端同步」確認 Token。</section>`;});
+})();
+</script>
+</body>
+</html>

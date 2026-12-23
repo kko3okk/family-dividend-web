@@ -99,3 +99,9 @@
 - **實物照片（12/5）**：品項可有 `photo`（例 `photos/bn-1204-hh.jpg`，弟弟自己拍的，不放網路照片）。照片跟 `cards.json` 放在同一個來源的 `photos/`：私人 repo 用 Token 走 API 讀成 blob，捲到附近才讀、不存快取，讀不到留示意圖。記帳加照片時，`photos/` 也要複製到 `family-dividend-data/photos/` 和本 repo 的 `data/photos/`（分享頁用，12/17 Chang 同意公開；推之前確認照片沒有 EXIF／定位、沒拍到人臉或地址）一起推。
 - 金額預設換成台幣顯示（可切 NT$／US$），匯率讀 open.er-api.com、讀不到用備用值；「原價／貴／超過上限」一律用美元依 `rule` 算。預算進度條讀 `funds`。
 - **自動市價（12/24）**：`card_prices.yml` 每天 05:25 跑 `scripts/card_prices.py`，從 TCGCSV（TCGplayer 市價的每日整理）把市價加進 `data/card-prices.json`（一天一筆的歷史）。品名對應的商品編號在 `data/card-price-map.json`，**key 要跟 `cards.json` 的 `name` 完全一樣**；記帳新增或改品名時，順便在這裡補對應（新商品的編號從 TCGCSV 的 `/tcgplayer/<分類>/<系列>/products` 找，寶可夢＝3、Lorcana＝71），推上去會立刻抓一次。不確定是哪個商品就不要對，會繼續用帳本手動填的 `market`。目前沒有自動市價的：Topps NBA Blaster（來源沒有運動卡）、First Partner Illustration Collection（不知道第幾系列）、30th Anniversary Display Box（品名截斷）、Mewtwo 贈品卡。帳本 `cards.json` 不會被改。
+
+## Fantasy 陣容助手（12/24）
+
+- 頁面 `fantasy/index.html`（要 Token；入口在「設定 → 資料」），只顯示私有庫 `family-dividend-data/fantasy/today.json`。
+- 程式和偏好都在私有庫 `fantasy/`：`assistant.js`（在已登入 Yahoo 的 Chrome 裡執行，**只用 GET 讀，不送出陣容或交易**）、`strategy.json`（不能放掉的人、要穩拿的項目、撿人門檻）、`README.md`。球員名單、對手名稱只放私有庫。
+- 每天 07:16 由 Claude 排程任務「Fantasy 陣容助手」更新。Yahoo 的 Fantasy API 要另外申請核准，所以走 Chrome。換聯盟或新賽季時改 `strategy.json` 的 `league`／`team`，以及頁面最下面的 Yahoo 連結。
