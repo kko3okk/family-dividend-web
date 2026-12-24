@@ -4,5 +4,6 @@ gm 80
 gm 120
 gm 160
 <stdin>:57: DeprecationWarning: datetime.datetime.utcnow() is deprecated and scheduled for removal in a future version. Use timezone-aware objects to represent datetimes in UTC: datetime.datetime.now(datetime.UTC).
-PE 1555 PB 1991
+pe tpex fail HTTP Error 520: <none>
+PE 881 PB 1091
 wrote research/DATA.md 1 names pass Rule12
