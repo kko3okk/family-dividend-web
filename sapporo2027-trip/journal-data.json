@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-23",
+ "updated": "2026-12-26",
  "moments": [],
  "receipts": [],
  "diaries": {},
@@ -55,5 +55,6 @@
  "budget_ref": {
   "name": "大阪 2026/10",
   "total": 148793
- }
+ },
+ "budget": 160000
 }

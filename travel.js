@@ -65,17 +65,27 @@ async function shareTrip(id){
 
 /* ── 期限（deadlines.json）：行程頁打勾過的不再列；過期 7 天內標紅，之後不顯示 ── */
 let DL = null;
+/* 不能公開的期限（例如登記、婚假）放私有庫 deadlines.json，格式一樣；頁面載完、閒下來才讀一次 */
+let PRIV = [], privP = null;
+function first(){
+  let tk = ""; try { tk = localStorage.getItem("gh_token") || ""; } catch(e){}
+  if (!tk) return Promise.resolve();
+  if (!privP) privP = fetch("https://api.github.com/repos/kko3okk/family-dividend-data/contents/deadlines.json?t=" + Date.now(), { headers: { Accept: "application/vnd.github.raw+json", Authorization: "Bearer " + tk } })
+    .then(r => { if (!r.ok) throw 0; return r.json(); }).then(j => { PRIV = (j.items || []).filter(x => x && x.date && x.title && !x.done); renderDL(); }).catch(() => { privP = null; });
+  return privP;
+}
 async function deadlines(){
   if (!DL) DL = fetch("deadlines.json?t=" + Date.now(), { cache: "no-store" })
     .then(r => r.ok ? r.json() : { items: [] }).then(j => j.items || []).catch(() => { DL = null; return []; });
   const t0 = dnum(todayStr());
-  return (await DL).filter(x => {
+  return (await DL).concat(PRIV).filter(x => {
     let done = false; try { done = !!x.tick && localStorage.getItem(x.tick) === "1"; } catch(e){}
     return !done && dnum(x.date) - t0 >= -7;
   }).sort((a, b) => a.date.localeCompare(b.date));
 }
 async function renderDL(){
   const el = $("tDL"); if (!el) return;
+  if (!privP) first();
   const list = (await deadlines()).slice(0, 4), t0 = dnum(todayStr());
   el.innerHTML = !list.length ? "" : `<div class="t-dlh">接下來的期限</div>` + list.map(x => {
     const d = dnum(x.date) - t0;
@@ -280,6 +290,6 @@ async function render(){
   }
 }
 
-window.Travel = { render, list: load, deadlines, reload(){ TRIPS = null; DL = null; loading = null; return render(); } };
+window.Travel = { render, list: load, deadlines, first, reload(){ TRIPS = null; DL = null; loading = null; return render(); } };
 if (document.body.classList.contains("mode-travel")) render();
 })();

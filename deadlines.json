@@ -1,6 +1,7 @@
 {
  "note": "期限清單：旅遊分頁「下一趟旅程」和「今天」時間線都讀這份。date 必填；trip＝trips.json 的 id；tick＝行程頁打勾的鍵（打勾後就不再提醒）。公開檔，不寫訂位代號、票號、姓名。",
  "items": [
+  { "id": "award-old", "date": "2027-01-05", "title": "取消 3/27 東京的長榮哩程候補", "s": "東京已改札幌，候補掛著可能真的開票", "tick": "sapporo2027_k_award-old" },
   { "id": "jcb-usj", "date": "2027-01-25", "title": "查 JCB 環球影城回饋入帳了沒", "s": "兩張熊本熊卡各約 NT$420，沒看到就打玉山客服" },
   { "id": "sakura", "date": "2027-03-01", "title": "看札幌開花預測", "s": "偏早就把 D4、D6 對調", "trip": "sapporo2027-04", "tick": "sapporo2027_k_sakura" },
   { "id": "booking", "date": "2027-03-16", "title": "札幌餐廳訂位＋重查營業時間", "s": "螃蟹、政寿司、トトリ、しろくま", "trip": "sapporo2027-04", "tick": "sapporo2027_k_booking" },

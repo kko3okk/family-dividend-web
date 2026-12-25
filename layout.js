@@ -262,6 +262,7 @@ async function renderToday(){
 
     // 期限（deadlines.json）
     try {
+      if (window.Travel && window.Travel.first) await window.Travel.first();
       const dl = window.Travel && window.Travel.deadlines ? await window.Travel.deadlines() : [];
       dl.forEach(x => add(x.date, { k: "travel", t: x.title, s: (x.date < d0 ? `${md(x.date)} 已過期・` : "") + (x.s || ""), go: "travel", open: "secTNext" }));
     } catch(e){}

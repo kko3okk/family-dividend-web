@@ -27,7 +27,7 @@
 - **推送前先跑 `python3 scripts/check_site.py --base origin/main`**，有「錯誤」就修好再推；推上去後 GitHub Actions `check` 會再跑一次。它會抓：JSON／JS 語法、重複 `data-k`、`?v=` 忘了改、`APP_VERSION` 和 `version.json` 不一致、emoji 沒圖示、外部程式、疑似金鑰、下一趟吃的項目沒有 Tabelog 分數。
 - **不從別的網站載入 JS**（同一頁讀得到 GitHub Token）：GSAP、Leaflet、Tesseract 都放在 `vendor/`，新的套件也一樣放進去。
 - **餐廳一定要有 Tabelog 分數**（12/22 Chang 定案）：先找好吃的店（分數、百名店），再決定行程；分數寫在該項目的說明裡，沒有分數的店不排。
-- **期限**：根目錄 `deadlines.json`（公開，不寫代號、姓名）。旅遊分頁「下一趟旅程」列最近 4 件，「今天」時間線全列；`tick` 填行程頁打勾的鍵（`<TRIP.id>_k_<data-k>`），打勾後就不再提醒。訂票、訂房、改行程時，期限要一起改。
+- **期限**：根目錄 `deadlines.json`（公開，不寫代號、姓名）。旅遊分頁「下一趟旅程」列最近 4 件，「今天」時間線全列；`tick` 填行程頁打勾的鍵（`<TRIP.id>_k_<data-k>`），打勾後就不再提醒。**私事的期限（登記、婚假、婚紗等）放私有庫 `family-dividend-data/deadlines.json`**，格式一樣，做完加 `"done": true`，不要寫進公開檔。訂票、訂房、改行程時，期限要一起改。
 - **旅程預算**：行程頁「出發前」最上面（`trip-kit/budget.js`，訪客看不到）。預算在 Google 試算表「旅程」分頁的「預算（NT$）」填，跑 `sync_sheet.py` 會帶進 `journal-data.json` 的 `budget`／`fx`／`budget_ref`。
 - 用完的選股實驗程式和工作流程在 `research/archive/`（說明見裡面的 README）。
 

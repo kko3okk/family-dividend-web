@@ -51,7 +51,7 @@ document.addEventListener("visibilitychange", () => { if (document.visibilitySta
 draw();
 window.addEventListener("load", () => (window.requestIdleCallback || (f => setTimeout(f, 400)))(async () => {
   let tk = ""; try { tk = localStorage.getItem("gh_token") || ""; } catch(e){}
-  if (tk) await Promise.allSettled([window.Health.first(), window.MJ.first()]);
+  if (tk) await Promise.allSettled([window.Health.first(), window.MJ.first(), window.Travel.first()]);
   draw();
 }), { once:true });
 })();
