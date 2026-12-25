@@ -42,7 +42,7 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .num.bed{border-radius:6px;width:26px;height:26px;font-size:14px}
 .arrow{font-size:14px;line-height:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 </style>
-<link rel="stylesheet" href="../trip-kit/trip.css?v=5">
+<link rel="stylesheet" href="../trip-kit/trip.css?v=6">
 </head>
 <body>
 
@@ -67,10 +67,12 @@ const DAYS=[
  {n:'晚餐：麺屋 彩未（味噌拉麵）',lat:43.0353,lng:141.3819,m:'美園站走 4 分',note:'週五晚上 17:00–19:30'},HOTEL]},
 {id:'D2',t:'D2 4/17 車站購物・帝王蟹',c:'#E07A9B',stops:[HOTEL,
  {n:'午餐：Suage+（湯咖哩）',lat:43.0557,lng:141.3513,m:'南4條西5丁目 2 樓',note:'週六 11:00 開'},
- {n:'大丸札幌（寶可夢中心札幌）',lat:43.0680,lng:141.3483,m:'札幌車站旁',note:''},HOTEL]},
+ {n:'大丸札幌（寶可夢中心札幌）',lat:43.0680,lng:141.3483,m:'札幌車站旁',note:''},HOTEL,
+ {n:'晚餐：えびかに合戦 札幌本店（螃蟹吃到飽）',lat:43.05565,lng:141.35071,m:'南4條西5丁目 F-45 大樓 12 樓',note:'16:00 開，先訂位'},HOTEL]},
 {id:'D3',t:'D3 4/18 小樽',c:'#5AA9C8',stops:[HOTEL,
  {n:'小樽站',lat:43.1977,lng:140.9937,rail:1,m:'JR 約40分',note:''},
  {n:'小樽運河',lat:43.1993,lng:141.0024,m:'散步',note:''},
+ {n:'かま栄 工場直賣店（魚板）',lat:43.1958,lng:141.00487,m:'堺町 3-7',note:'9:00–18:00；看工廠要 12:30 前到'},
  {n:'午餐：おたる政寿司 本店',lat:43.1943,lng:141.0001,m:'壽司屋通',note:'週日 11:00–15:00，先訂位'},
  {n:'堺町通（北一硝子・音樂盒堂・LeTAO・吉伊卡哇）',lat:43.1937,lng:141.0058,m:'採買',note:'吉伊卡哇在堺町 6-1，要先預約'},HOTEL,
  {n:'晚餐：麺屋 雪風（味噌拉麵）',lat:43.0523,lng:141.3527,m:'南7條西4丁目',note:'週日 18:00 開'},HOTEL]},
@@ -90,7 +92,8 @@ const DAYS=[
 {id:'D6',t:'D6 4/21 圓山賞櫻',c:'#E58FA8',stops:[HOTEL,
  {n:'午餐：円山教授。（咖哩）',lat:43.0535,lng:141.3261,m:'西18丁目站走約 7 分',note:'11:00–22:00'},
  {n:'圓山公園',lat:43.0545,lng:141.3125,m:'賞櫻',note:''},
- {n:'北海道神宮',lat:43.0545,lng:141.3075,m:'御朱印',note:''},HOTEL]},
+ {n:'北海道神宮',lat:43.0545,lng:141.3075,m:'御朱印',note:''},HOTEL,
+ {n:'晚餐：とんかつ檍 札幌店（豬排）',lat:43.05848,lng:141.35017,m:'南1條西5丁目',note:'晚上 17:00–21:00'},HOTEL]},
 {id:'D7',t:'D7 4/22 購物・成吉思汗',c:'#D9822B',stops:[HOTEL,
  {n:'午餐：十勝豚丼 いっぴん',lat:43.0681,lng:141.3515,m:'Stellar Place 6 樓',note:'11:00–22:00'},
  {n:'三井 Outlet Park 北廣島',lat:42.9965,lng:141.5400,m:'JR＋接駁巴士',note:'或回市區補買'},
@@ -98,10 +101,11 @@ const DAYS=[
  {n:'晚餐：しろくま 札幌本店（成吉思汗）',lat:43.0538,lng:141.3551,m:'南6條西3丁目',note:'週四 18:00 開，先訂位'},
  {n:'夜聖代 佐藤',lat:43.0592,lng:141.3554,m:'南1條西2丁目',note:'13:00–24:00'},HOTEL]},
 {id:'D8',t:'D8 4/23 回台',c:'#7FB8C4',stops:[HOTEL,
+ {n:'早餐：Vessel Inn 中島公園',lat:43.04964,lng:141.35455,m:'中島公園站 2 號出口走 1 分',note:'海鮮早餐 6:00–9:30'},
  {n:'中島公園',lat:43.0457,lng:141.3540,m:'看花況',note:''},HOTEL,AIRPORT]}
 ];
 
-if(!window.L){ document.getElementById('map').innerHTML='<div style="padding:40px 20px;text-align:center;color:#8A6A45;font-size:14px;line-height:1.7">沒有網路，地圖元件還沒存在這支手機。<br>有網路時打開一次地圖頁就會存好；<br>看過的範圍之後離線也能看。</div>'; throw new Error('Leaflet 未載入（離線）'); }
+if(!window.L){ document.getElementById('map').innerHTML='<div style="padding:40px 20px;text-align:center;color:#8A6A45;font-size:14px;line-height:1.7">地圖載不出來，請確認網路後重新整理。</div>'; throw new Error('Leaflet 未載入（離線）'); }
 const map=L.map('map',{zoomControl:false}).setView([DAYS[0].stops[1].lat,DAYS[0].stops[1].lng],12);
 L.control.zoom({position:'bottomright'}).addTo(map);
 // 底圖：OpenStreetMap（免 API key）；載入失敗自動切換備援來源
@@ -168,6 +172,7 @@ function draw(day){
   map.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:16});
 }
 
+const START=new Date('2027-04-15T15:00:00Z').getTime();   // 出發日當地 0:00，之前一律先開 D1
 const bar=document.getElementById('bar');
 DAYS.forEach((d,idx)=>{
   const b=document.createElement('button');
@@ -178,8 +183,14 @@ DAYS.forEach((d,idx)=>{
     draw(d);
   };
   bar.appendChild(b);
-  if(idx===0) setTimeout(()=>b.click(),0);
+  b.dataset.id=d.id;
 });
+/* 先開哪一天：網址 #D4 → 旅途中的今天 → D1 */
+setTimeout(()=>{
+  const t=new Date(Date.now()+9*3600000), md=(t.getUTCMonth()+1)+'/'+t.getUTCDate(), h=location.hash.slice(1);
+  const i=Math.max(0, DAYS.findIndex(d=>d.id===h)>=0 ? DAYS.findIndex(d=>d.id===h) : DAYS.findIndex(d=>d.t.split(' ')[1]===md && Date.now()>=START));
+  const b=bar.children[i]; b.click(); b.scrollIntoView({inline:'center',block:'nearest'});
+},0);
 </script>
 <script src="../trip-kit/trip.js?v=18"></script>
 <script src="../trip-home.js?v=11"></script>

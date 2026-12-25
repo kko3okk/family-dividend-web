@@ -5,6 +5,7 @@
   { "id": "sakura", "date": "2027-03-01", "title": "看札幌開花預測", "s": "偏早就把 D4、D6 對調", "trip": "sapporo2027-04", "tick": "sapporo2027_k_sakura" },
   { "id": "booking", "date": "2027-03-16", "title": "札幌餐廳訂位＋重查營業時間", "s": "螃蟹、政寿司、トトリ、しろくま", "trip": "sapporo2027-04", "tick": "sapporo2027_k_booking" },
   { "id": "esim", "date": "2027-04-05", "title": "買網卡（eSIM，每人一張）", "s": "選當地原生線路", "trip": "sapporo2027-04", "tick": "sapporo2027_k_esim" },
+  { "id": "cardplan", "date": "2027-04-02", "title": "整理札幌刷卡建議", "s": "跟 Claude 說一聲，查各卡最新的海外回饋", "trip": "sapporo2027-04", "tick": "sapporo2027_k_cardplan" },
   { "id": "insurance", "date": "2027-04-09", "title": "保旅平險／不便險", "s": "兩人都要保", "trip": "sapporo2027-04", "tick": "sapporo2027_k_insurance" },
   { "id": "chiikawa", "date": "2027-04-09", "title": "加吉伊卡哇官方 LINE、確認預約規則", "s": "兩人都要加", "trip": "sapporo2027-04", "tick": "sapporo2027_k_chiikawa" },
   { "id": "hotel-cancel", "date": "2027-04-13", "title": "札幌飯店免費取消期限", "s": "要換更便宜的，最晚這天前決定", "trip": "sapporo2027-04" }

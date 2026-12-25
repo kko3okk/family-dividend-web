@@ -588,6 +588,8 @@ setMode(hashH ? "health" : hashT ? "travel" : hashK ? "home" : hashG ? "tcg" : m
 if (!document.body.classList.contains("mode-health")) pull();   // 背景先載入，切過去就有資料
 loadTrips();
 window.Health = { render, pull, setMode,
+  first(){ return loaded ? null : pull(); },              // 首頁「今天」小卡：雲端還沒讀過才讀
+  ready(){ if (loaded) return true; try { return !!localStorage.getItem(LS_DATA); } catch(e){ return false; } },
   todayStat(){ if (!HD) return null; const p = who(); return { ...dayStat(p, today()), trip: isTrip(today()), moves: MV(p).map(m => { const e = entry(p, today()), c = e && e.c ? (e.c[m.id] || 0) : 0, t = (targetsFor(p, today())[m.id]) || plan(p).targets[m.id] || defOf(m); return { name: m.name, c, t }; }) }; },   // 給「今天」頁
   info(){                                                  // 給設定頁看的摘要
     const txt = { ok:"已同步", pending:"等待同步", syncing:"同步中", local:"只存在這支手機", err:"同步失敗", idle:token() ? (loaded ? "已同步" : "載入中") : "只存在這支手機" };

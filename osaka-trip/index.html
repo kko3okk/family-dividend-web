@@ -110,7 +110,7 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .wxbar .wxtip{flex-basis:100%;font-size:12px;color:#8A7150;line-height:1.6}
 .wxnote{font-size:11.5px;color:#8A7150;margin:-4px 2px 12px}
 </style>
-<link rel="stylesheet" href="../trip-kit/trip.css?v=5">
+<link rel="stylesheet" href="../trip-kit/trip.css?v=6">
 </head>
 <body>
 
@@ -428,7 +428,7 @@ function updateProgress() {
 
 /* ── 💳 刷卡紀錄與動態建議 ── */
 const PAYKEY='osaka2026_pay', FXKEY='osaka2026_fx';
-const CARDS={U:['#EA580C','uniopen'],K:['#1F2937','熊本熊卡'],KP:['#E11D48','PayPay'],J:['#0F766E','吉鶴 Apple Pay'],W:['#0369A1','老婆 JCB'],CUBE:['#7C3AED','CUBE'],S:['#16A34A','西瓜卡'],C:['#6B7280','現金']};
+const CARDS={ANA:['#1E3A8A','ANA Pay'],U:['#EA580C','uniopen'],K:['#1F2937','熊本熊卡'],KP:['#E11D48','PayPay'],J:['#0F766E','吉鶴 Apple Pay'],W:['#0369A1','老婆 JCB'],CUBE:['#7C3AED','CUBE'],S:['#16A34A','西瓜卡'],C:['#6B7280','現金']};
 const CPN={conv:'便利商店券',dept:'百貨店券',gu:'UNIQLO・GU券',drug:'藥妝店券',air:'機場券'};
 const CAP_NT={U:6250,K:8333,KP:2857};
 const NO_UNIOPEN=false;  // 10/17 uniopen 實體卡沒帶，但 Apple Pay 裡有：照常建議 uniopen（用手機感應）
@@ -436,7 +436,7 @@ const DAYDATE=['2026-10-17','2026-10-18','2026-10-19','2026-10-20','2026-10-21',
 let recs=[], jrecs=[];
 /* 手帳（journal-data.json，Claude 記的帳）也算進額度：跟手機裡手動記的同卡、同人、同金額、同一天的視為同一筆，不重複算 */
 function allRecs(){ const pool={}, key=function(r){return r.c+'|'+r.w+'|'+r.y+'|'+r.d;}; recs.forEach(function(r){ const k=key(r); pool[k]=(pool[k]||0)+1; }); const out=recs.slice(); jrecs.forEach(function(j){ const k=key(j); if(pool[k]>0) pool[k]--; else out.push(j); }); return out; }
-function loadJournalRecs(){ fetch('journal-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){ if(!d||!d.receipts) return; jrecs=d.receipts.filter(function(r){ return r.card && CARDS[r.card] && r.total>0; }).map(function(r){ return {i:'j-'+r.id,c:r.card,w:r.who==='wife'?'wife':'me',y:r.total,d:r.day,t:r.time||'',p:'',n:(r.store_zh||r.store||'').replace(/^[^\w\u3040-\u9fff]+/,'').slice(0,30),j:1}; }); renderAll(); }).catch(function(){}); }
+function loadJournalRecs(){ fetch('journal-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){ if(!d||!d.receipts) return; jrecs=d.receipts.filter(function(r){ return r.card && CARDS[r.card] && !!r.total; }).map(function(r){ return {i:'j-'+r.id,c:r.card,w:r.who==='wife'?'wife':'me',y:r.total,d:r.day,t:r.time||'',p:'',n:(r.store_zh||r.store||'').replace(/^[^\w\u3040-\u9fff]+/,'').slice(0,30),j:1}; }); renderAll(); }).catch(function(){}); }
 function fx(){ try{ const v=parseFloat(localStorage.getItem(FXKEY)); if(v>1&&v<10) return v; }catch(e){} return 4.65; }
 function setFx(v){ v=parseFloat(v); if(v>1&&v<10){ try{localStorage.setItem(FXKEY,v);}catch(e){} renderAll(); } }
 function capY(c){ return Math.round(CAP_NT[c]*fx()/100)*100; }

@@ -42,7 +42,7 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .num.bed{border-radius:6px;width:26px;height:26px;font-size:14px}
 .arrow{font-size:14px;line-height:1;text-shadow:0 0 3px #fff,0 0 3px #fff,0 0 3px #fff}
 </style>
-<link rel="stylesheet" href="../trip-kit/trip.css?v=5">
+<link rel="stylesheet" href="../trip-kit/trip.css?v=6">
 </head>
 <body>
 
@@ -73,7 +73,7 @@ const DAYS=[
 {id:'D3',t:'D3 5/5 回台',c:'#7FB8C4',stops:[HOTEL,AIRPORT]}
 ];
 
-if(!window.L){ document.getElementById('map').innerHTML='<div style="padding:40px 20px;text-align:center;color:#8A6A45;font-size:14px;line-height:1.7">沒有網路，地圖元件還沒存在這支手機。<br>有網路時打開一次地圖頁就會存好；<br>看過的範圍之後離線也能看。</div>'; throw new Error('Leaflet 未載入（離線）'); }
+if(!window.L){ document.getElementById('map').innerHTML='<div style="padding:40px 20px;text-align:center;color:#8A6A45;font-size:14px;line-height:1.7">地圖載不出來，請確認網路後重新整理。</div>'; throw new Error('Leaflet 未載入（離線）'); }
 const map=L.map('map',{zoomControl:false}).setView([DAYS[0].stops[1].lat,DAYS[0].stops[1].lng],12);
 L.control.zoom({position:'bottomright'}).addTo(map);
 // 底圖：OpenStreetMap（免 API key）；載入失敗自動切換備援來源
@@ -140,6 +140,7 @@ function draw(day){
   map.fitBounds(L.latLngBounds(pts),{padding:[50,50],maxZoom:16});
 }
 
+const START=0;   // 出發日當地 0:00，之前一律先開 D1
 const bar=document.getElementById('bar');
 DAYS.forEach((d,idx)=>{
   const b=document.createElement('button');
@@ -150,8 +151,14 @@ DAYS.forEach((d,idx)=>{
     draw(d);
   };
   bar.appendChild(b);
-  if(idx===0) setTimeout(()=>b.click(),0);
+  b.dataset.id=d.id;
 });
+/* 先開哪一天：網址 #D4 → 旅途中的今天 → D1 */
+setTimeout(()=>{
+  const t=new Date(Date.now()+9*3600000), md=(t.getUTCMonth()+1)+'/'+t.getUTCDate(), h=location.hash.slice(1);
+  const i=Math.max(0, DAYS.findIndex(d=>d.id===h)>=0 ? DAYS.findIndex(d=>d.id===h) : DAYS.findIndex(d=>d.t.split(' ')[1]===md && Date.now()>=START));
+  const b=bar.children[i]; b.click(); b.scrollIntoView({inline:'center',block:'nearest'});
+},0);
 </script>
 <script src="../trip-kit/trip.js?v=18"></script>
 <script src="../trip-home.js?v=11"></script>

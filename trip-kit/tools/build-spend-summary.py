@@ -9,7 +9,7 @@ d = json.load(open(os.path.join(trip, 'journal-data.json')))
 g = collections.Counter(); n = 0
 for r in d.get('receipts', []):
     t = r.get('total') or 0
-    if t <= 0: continue
+    if not t: continue   # 退稅、退款是負數，也要算進去
     n += 1
     g[(('wife' if r.get('who') == 'wife' else 'me'), r.get('card') or 'U', r.get('cat') or 'other', r.get('day'), bool(r.get('tax_free')))] += t
 out = {'note': '由 build-spend-summary.py 從 journal-data.json 產生，改帳後要重跑', 'updated': d.get('updated'), 'count': n,

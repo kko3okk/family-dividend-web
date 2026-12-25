@@ -110,7 +110,7 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 .wxbar .wxtip{flex-basis:100%;font-size:12px;color:#8A7150;line-height:1.6}
 .wxnote{font-size:11.5px;color:#8A7150;margin:-4px 2px 12px}
 </style>
-<link rel="stylesheet" href="../trip-kit/trip.css?v=5">
+<link rel="stylesheet" href="../trip-kit/trip.css?v=6">
 </head>
 <body>
 
@@ -181,7 +181,7 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
   <button class="sbtn ghost" onclick="resetAll()">清除打勾</button>
 </div>
 <div id="payPanel" class="paypanel">
-  <div class="sp-t">💳 額度進度（依紀錄自動計算）</div>
+  <div class="sp-t">💳 刷卡合計（依紀錄自動計算）</div>
   <div id="capBox"></div>
   <div class="sp-t" style="margin-top:10px">＋ 記一筆</div>
   <div class="pf">
@@ -189,13 +189,13 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
     <select id="pfWho"><option value="me">我刷的</option><option value="wife">老婆刷的</option></select>
     <input id="pfYen" type="number" inputmode="numeric" placeholder="金額 ¥">
     <select id="pfDay"></select>
-    <select id="pfCpn"><option value="">沒用樂享券</option><option value="conv">便利商店券</option><option value="dept">百貨店券</option><option value="gu">UNIQLO・GU券</option><option value="drug">藥妝店券</option><option value="air">機場券</option></select>
+    <select id="pfCpn" class="cp-only"><option value="">沒用樂享券</option><option value="conv">便利商店券</option><option value="dept">百貨店券</option><option value="gu">UNIQLO・GU券</option><option value="drug">藥妝店券</option><option value="air">機場券</option></select>
     <input id="pfNote" type="text" placeholder="備註（店名）">
   </div>
   <div class="sp-row"><button class="sbtn" onclick="addFromForm()">新增</button><button class="sbtn ghost" onclick="closePay()">關閉</button><span id="pfMsg" class="sp-msg"></span></div>
   <div class="sp-t" style="margin-top:12px">紀錄</div>
   <div id="recBox"></div>
-  <div class="sp-note">💡 行程每一項的「💳 刷卡」點開也能直接記帳，建議會依額度自動換卡。<br>匯率 1 NT$ = <input id="fxIn" type="number" step="0.01" style="width:58px;font-size:11px" onchange="setFx(this.value)"> ¥（換算上限用）<br>紀錄存在這台手機。</div>
+  <div class="sp-note"><span class="cp-only">💡 行程每一項的「💳 刷卡」點開也能直接記帳，建議會依額度自動換卡。<br></span>匯率 1 NT$ = <input id="fxIn" type="number" step="0.01" style="width:58px;font-size:11px" onchange="setFx(this.value)"> ¥（換算上限用）<br>紀錄存在這台手機。</div>
 </div>
 
 <div class="daytabs" id="dayTabs"></div>
@@ -258,6 +258,7 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
    days：每天的日期，順序對應 D1、D2…
    dep／ret：出發、回到台灣的時間（含時區）；tz：當地與 UTC 的時差（小時） */
 const TRIP={
+  cardPlan:false,   // 刷卡建議還沒整理：先不顯示每項的刷卡按鈕和額度；照這趟的卡片改好 CARDS、CAP_NT、data-rules 後改成 true
   id:'trip2027',
   days:['2027-05-01','2027-05-02','2027-05-05'],
   dep:'2027-05-01T08:00:00+08:00',
@@ -298,7 +299,7 @@ function setChecked(cb, on){
 }
 function restore(){
   allCb().forEach(function(cb){
-    try { if (localStorage.getItem(keyOf(cb)) === '1') setChecked(cb, true); } catch(e) {}
+    try { const v=localStorage.getItem(keyOf(cb)); if (v === '1' || (v === null && cb.closest('.item').hasAttribute('data-done'))) setChecked(cb, true); } catch(e) {}   // data-done＝Claude 確認過已完成的待辦
   });
 }
 function resetAll(){
@@ -319,14 +320,14 @@ function updateProgress() {
 
 /* ── 💳 刷卡紀錄與動態建議 ── */
 const PAYKEY=TRIP.id+'_pay', FXKEY=TRIP.id+'_fx';
-const CARDS={U:['#EA580C','uniopen'],K:['#1F2937','熊本熊卡'],KP:['#E11D48','PayPay'],J:['#0F766E','吉鶴 Apple Pay'],W:['#0369A1','老婆 JCB'],CUBE:['#7C3AED','CUBE'],S:['#16A34A','西瓜卡'],C:['#6B7280','現金']};
+const CARDS={ANA:['#1E3A8A','ANA Pay'],U:['#EA580C','uniopen'],K:['#1F2937','熊本熊卡'],KP:['#E11D48','PayPay'],J:['#0F766E','吉鶴 Apple Pay'],W:['#0369A1','老婆 JCB'],CUBE:['#7C3AED','CUBE'],S:['#16A34A','西瓜卡'],C:['#6B7280','現金']};
 const CPN={conv:'便利商店券',dept:'百貨店券',gu:'UNIQLO・GU券',drug:'藥妝店券',air:'機場券'};
 const CAP_NT={U:6250,K:8333,KP:2857};
 const DAYDATE=TRIP.days;
 let recs=[], jrecs=[];
 /* 手帳（journal-data.json，Claude 記的帳）也算進額度：跟手機裡手動記的同卡、同人、同金額、同一天的視為同一筆，不重複算 */
 function allRecs(){ const pool={}, key=function(r){return r.c+'|'+r.w+'|'+r.y+'|'+r.d;}; recs.forEach(function(r){ const k=key(r); pool[k]=(pool[k]||0)+1; }); const out=recs.slice(); jrecs.forEach(function(j){ const k=key(j); if(pool[k]>0) pool[k]--; else out.push(j); }); return out; }
-function loadJournalRecs(){ fetch('journal-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){ if(!d||!d.receipts) return; jrecs=d.receipts.filter(function(r){ return r.card && CARDS[r.card] && r.total>0; }).map(function(r){ return {i:'j-'+r.id,c:r.card,w:r.who==='wife'?'wife':'me',y:r.total,d:r.day,t:r.time||'',p:'',n:(r.store_zh||r.store||'').replace(/^[^\w\u3040-\u9fff]+/,'').slice(0,30),j:1}; }); renderAll(); }).catch(function(){}); }
+function loadJournalRecs(){ fetch('journal-data.json?t='+Date.now(),{cache:'no-store'}).then(function(r){ return r.ok?r.json():null; }).then(function(d){ if(!d||!d.receipts) return; jrecs=d.receipts.filter(function(r){ return r.card && CARDS[r.card] && !!r.total; }).map(function(r){ return {i:'j-'+r.id,c:r.card,w:r.who==='wife'?'wife':'me',y:r.total,d:r.day,t:r.time||'',p:'',n:(r.store_zh||r.store||'').replace(/^[^\w\u3040-\u9fff]+/,'').slice(0,30),j:1}; }); renderAll(); }).catch(function(){}); }
 function fx(){ try{ const v=parseFloat(localStorage.getItem(FXKEY)); if(v>1&&v<10) return v; }catch(e){} return 4.65; }
 function setFx(v){ v=parseFloat(v); if(v>1&&v<10){ try{localStorage.setItem(FXKEY,v);}catch(e){} renderAll(); } }
 function capY(c){ return Math.round(CAP_NT[c]*fx()/100)*100; }
@@ -402,12 +403,14 @@ function renderCaps(){
   const box=document.getElementById('capBox'); if(!box) return;
   function bar(name,v,cap,color,sub){ const p=Math.min(100,Math.round(v/cap*100)); return '<div class="cap"><div class="ct"><span><b>'+name+'</b> '+(sub||'')+'</span><span>'+yen(v)+' / '+yen(cap)+(v>=cap?' ✓':'')+'</span></div><div class="cbar"><i style="width:'+p+'%;background:'+color+'"></i></div></div>'; }
   let h='';
+  if(TRIP.cardPlan!==false){
   h+=bar('uniopen',spent('U','me'),capY('U'),'#EA580C','11% 加碼上限');
   h+=bar('熊本熊卡 刷卡',spent('K','me'),capY('K'),'#1F2937','6% 加碼上限');
   h+=bar('熊本熊 PayPay',spent('KP','me'),capY('KP'),'#E11D48','5% 上限');
   let c='';
   Object.keys(CPN).forEach(function(t){ ['me','wife'].forEach(function(w){ c+='<span class="'+(cpnUsed(t,w)?'u':'')+'">'+(w==='me'?'你':'老婆')+'・'+CPN[t]+'</span>'; }); });
   h+='<div class="ct" style="font-size:11.5px;color:#444;margin-top:4px"><b>樂享券</b>（劃線＝已用）</div><div class="cpn">'+c+'</div>';
+  }
   const AR=allRecs(), tot=AR.reduce(function(a,r){return a+r.y;},0);
   h+='<div style="font-size:11.5px;color:#666">總花費 <b>'+yen(tot)+'</b>（約 NT$'+Math.round(tot/fx()).toLocaleString('en-US')+'）</div>';
   box.innerHTML=h;
@@ -463,6 +466,7 @@ function mergeRecs(inc){
   const sel=document.getElementById('pfDay');
   if(sel){ for(let i=1;i<=DAYDATE.length;i++){ const o=document.createElement('option'); o.value='D'+i; o.textContent='D'+i+'（'+DAYDATE[i-1].slice(5).replace('-','/')+'）'; sel.appendChild(o); } sel.value=todayDay(); }
 })();
+if(TRIP.cardPlan===false) document.documentElement.classList.add('no-cardplan');
 loadRecs();
 /* 手帳的帳（journal-data.json）等頁面畫完、閒下來再抓，抓到會自動重算刷卡額度（開頁不卡） */
 window.addEventListener('load',function(){ (window.requestIdleCallback||function(cb){setTimeout(cb,300);})(loadJournalRecs); },{once:true});
@@ -539,6 +543,7 @@ refreshCode();
 </script>
 <script src="../trip-kit/trip.js?v=18"></script>
 <script src="../trip-kit/budget.js?v=1"></script>
+<script defer src="../trip-kit/now.js?v=1"></script>
 <script>
 /* ── 出發倒數 ── */
 (function(){

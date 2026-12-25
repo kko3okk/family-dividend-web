@@ -85,7 +85,7 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
 .gh3{display:block;font-size:14.5px;font-weight:700;color:#5D3713;margin:22px 2px 10px;padding:0 0 7px;border-bottom:2px dotted #E8D6A2;line-height:1.5;background:none}
 .grpb>.gh3:first-child{margin-top:8px}
 </style>
-<link rel="stylesheet" href="../trip-kit/trip.css?v=5">
+<link rel="stylesheet" href="../trip-kit/trip.css?v=6">
 </head>
 <body>
 <nav>
@@ -139,7 +139,7 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
   var opt={cache:'no-store',signal:ctl?ctl.signal:undefined};
   /* 先讀算好的小檔 spend-summary.json（build-spend-summary.py 產生），沒有才讀整份手帳現算 */
   fetch('spend-summary.json?t='+Date.now(),opt).then(function(r){ if(r.ok) return r.json(); return fetch('journal-data.json?t='+Date.now(),opt).then(function(r2){ if(!r2.ok) throw new Error('HTTP '+r2.status); return r2.json(); }); }).then(function(j){ clearTimeout(to); try{
-    var R=(j.receipts||[]).filter(function(r){return +r.total>0;});
+    var R=(j.receipts||[]).filter(function(r){return !!+r.total;});
     if(!R.length && !(j.prepaid||[]).length){hint('還沒有消費紀錄');done=true;return;}
     var h='',tot=0,tf=0,N=0;
     if(R.length){
@@ -199,6 +199,9 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
 <!--SPEND:END-->
 
 <div class="sub">札幌｜4/16–4/23, 2027｜卡片活動出發前再整理</div>
+<!-- 整理好這趟的刷卡建議後：拿掉這張提示和 cardPlan 的 hidden，行程頁 TRIP.cardPlan 改 true -->
+<div class="card" id="cardPlanTodo"><b>這趟的刷卡建議還沒整理</b><br>各卡的海外回饋常在季初、半年改，出發前兩週查好最新的再放上來。花費總結照常看上面。</div>
+<div id="cardPlan" hidden>
 <h2>💳 這趟要記的卡</h2>
 <div class="leg">
 <div class="lg"><span class="cc" style="background:#EA580C">主卡</span><div><b>預設主卡，沒特別寫就刷它</b>｜回饋 %｜每月上限</div></div>
@@ -254,6 +257,7 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
 <div class="card">每張卡的回饋、上限與注意事項。</div>
 </div>
 </details>
+</div>
 <script>
 (function(){
   var ds=[].slice.call(document.querySelectorAll('.dayd'));

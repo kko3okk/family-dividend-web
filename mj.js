@@ -77,6 +77,9 @@ function penInfo(p, pen){
   const late = left > 0 && lastShot > exp ? Math.min(left, Math.ceil(diff(exp, lastShot) / EVERY)) : 0;
   return { n, cap, left, exp, daysLeft, late, empty: !pen.done && left === 0, old: !pen.done && daysLeft < 0 };
 }
+/* 還沒讀到雲端資料、手機也沒有紀錄時，不能說「還沒開始」（會誤會成沒打過） */
+const unread = p => !loaded && !!token() && !logs(p).length;
+const unreadTxt = () => state === "err" ? "讀取失敗，這裡先不顯示紀錄" : "讀取中…";
 const activePen = p => pens(p).find(x => !x.done) || null;
 function nextSite(p){
   const l = logs(p).find(x => x.site); if (!l) return SITES[0];
@@ -179,6 +182,13 @@ function penSVG(label, opt){
 }
 
 function renderNext(){
+  if (unread(who())) {
+    const bad = state === "err";
+    $("mjNextBox").innerHTML = `<div class="mj-hero"><div><div class="h-eyebrow">NEXT SHOT</div><div class="mj-big">${bad ? "讀取失敗" : "讀取中…"}</div><div class="h-sub">${bad ? "不是沒有紀錄，是這次連不上雲端。" : "正在讀雲端的施打紀錄"}</div></div></div>${bad ? `<div class="mj-acts"><button class="btn" id="mjRetry">重新讀取</button></div>` : ""}<div class="h-sync" id="mjSync"></div>`;
+    if (bad) $("mjRetry").onclick = () => { setSync("syncing"); render(); pull(); };
+    setSync(bad ? "err" : "syncing", msg);
+    return;
+  }
   const p = who(), L = logs(p), pl = { ...P(p).plan, dose: curDose(p) }, nx = P(p).plan.next, pen = activePen(p);
   const last = L[0], nxt = last ? addDays(last.date, EVERY) : null, d = nxt ? diff(today(), nxt) : null;
   let big, small, cls = "";
@@ -240,7 +250,7 @@ function renderPens(){
       <div class="mj-pinfo"><div>${md(pen.opened)} 開封 · ${md(i.exp)} 到期</div><div class="mj-dots">${dots}</div></div>
       ${st}${lt}</button>`;
   };
-  $("mjPenBox").innerHTML = (list.length ? list.slice(0, 4).map(row).join("") : `<div class="t-empty">還沒有登記筆。開封第一支時按下面的按鈕。</div>`)
+  $("mjPenBox").innerHTML = (list.length ? list.slice(0, 4).map(row).join("") : `<div class="t-empty">${unread(p) ? unreadTxt() : "還沒有登記筆。開封第一支時按下面的按鈕。"}</div>`)
     + `<button class="mini mj-wide" id="mjNewPen">＋ 開封一支新筆</button>
        <div class="note">一支筆裝 4 個整劑，打比較小的劑量就能打比較多次（依剩下的總量自動算）；開封後放室溫（30°C 以下）、蓋好筆蓋，原廠建議<b>開封 30 天</b>後丟棄。還沒開封的放冰箱 2–8°C，不要冷凍。</div>`;
   $("mjNewPen").onclick = () => openPen(null);
@@ -265,7 +275,7 @@ function renderLogs(){
       <span class="mj-no">${L.length - i}</span>
       <span class="mj-lm"><b>${md(l.date)}</b><small>${s ? s.short : "–"}${l.kg ? ` · ${l.kg} kg` : ""}${(l.fx && l.fx.length) ? ` · ${esc(l.fx.join("、"))}` : ""}${l.note ? ` · ${esc(l.note)}` : ""}</small></span>
       <span class="mj-ld">${mg(l.dose)}</span></button>`;
-  }).join("") : `<div class="t-empty">還沒有紀錄</div>`);
+  }).join("") : `<div class="t-empty">${unread(p) ? unreadTxt() : "還沒有紀錄"}</div>`);
   $("mjLogBox").querySelectorAll("[data-log]").forEach(b => b.onclick = () => openLog(b.dataset.log));
 }
 
@@ -434,7 +444,7 @@ loadLocal();
 let sub = "kb"; try { sub = localStorage.getItem(LS_SUB) || "kb"; } catch(e){}
 if (/^#(mj|secMJ)/.test(location.hash)) sub = "mj";
 setSub(sub);
-window.MJ = { render, pull, setSub,
+window.MJ = { render, pull, setSub, first(){ return loaded ? null : pull(); },
   info(){ if (!D) return null; const p = who(), L = logs(p); if (!L.length) return null;   // 給「今天」頁：下一針與筆的到期
     const pen = activePen(p), pi = pen ? penInfo(p, pen) : null;
     return { next: nextDate(p), site: nextSite(p).name, penExp: pi ? pi.exp : null, penLeft: pi ? pi.left : null }; } };

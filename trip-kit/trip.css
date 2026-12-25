@@ -291,3 +291,6 @@ html[data-theme="c"] #tripHomeFab{font-family:var(--round)!important;letter-spac
 html[data-theme="d"] #tripBar{background:rgba(43,47,110,.92)!important;box-shadow:0 0 0 1px rgba(242,217,138,.4),0 12px 28px -12px rgba(31,37,82,.6)!important}
 html[data-theme="d"] #tripHomeFab{box-shadow:inset 0 0 0 1.5px var(--gold2)}
 html[data-theme="d"] #tripShareFab{color:#FFF6DA!important}
+
+/* 刷卡建議還沒整理的旅程（TRIP.cardPlan:false）：不顯示刷卡按鈕和額度 */
+html.no-cardplan .paybtn,html.no-cardplan .payl,html.no-cardplan .cp-only{display:none!important}

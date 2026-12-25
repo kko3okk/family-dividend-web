@@ -29,11 +29,24 @@ const median = a => { if (!a.length) return null; const b = [...a].sort((x, y) =
 const lastN = (c, months) => { const now = ym(D.updated.slice(0, 7)); return c.trades.filter(t => now - ym(t.d) < months); };
 const color = i => COL[i % COL.length];
 
+/* 排程每月 2、12、22 日 18:51 更新；隔天還沒有新資料就提醒 */
+function staleNote(){
+  const p = n => String(n).padStart(2, "0"), d = new Date();
+  for (let i = 0; i < 40; i++){
+    d.setDate(d.getDate() - 1);
+    if (![2, 12, 22].includes(d.getDate())) continue;
+    const due = `${d.getFullYear()}-${p(d.getMonth() + 1)}-${p(d.getDate())}`;
+    if (String(D.updated) >= due) return "";
+    return `<div class="hs-stale" role="status"><b>${d.getMonth() + 1}/${d.getDate()} 沒有更新</b>，下面是 ${esc(D.updated.slice(5).replace("-", "/"))} 的資料。</div>`;
+  }
+  return "";
+}
+
 /* ── 候選社區總覽 ── */
 function renderOverview(){
   const b = D.budget, cs = [...D.communities].sort((a, b) => a.rank - b.rank);
   const hits = cs.filter(c => c.trades.some(t => t.total <= c.target && ym(D.updated.slice(0, 7)) - ym(t.d) < 12));
-  $("hsOverBox").innerHTML = `
+  $("hsOverBox").innerHTML = staleNote() + `
     <div class="hs-top">
       <div><small>預算</small><b>${wan(b.ideal)}</b><span>理想，上限 ${wan(b.max)} 萬</span></div>
       <div><small>最近檢查</small><b>${esc(D.updated.slice(5).replace("-", "/"))}</b><span>${hits.length ? `${hits.length} 個社區近一年有成交到目標價` : "還沒有社區成交到目標價"}</span></div>
