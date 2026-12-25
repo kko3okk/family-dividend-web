@@ -88,6 +88,11 @@
 
 `data/ai_tag.json` 給每檔推薦標的一個 AI 關聯標籤（ai 直接鏈／aix 擴產間接／mix 部分 AI／non 非 AI），先查 `by_code` 再查 `by_sub` 子產業預設；`abtest.py` 寫進 `paper/picks.json`（`ai`、`ai_why`）與 `picks.md`，網站推薦清單顯示標籤並可篩選。這只是分類資訊，不影響第 6 條排序與進出場。新標的或看法改變時只改 `ai_tag.json`（`why` 一句話，屬推估）。
 
+## Mac mini 上的東西（12/26 Chang 的通用規則）
+
+- 任何跑在 Mac mini 上的東西，要遠端操作或看狀態，預設做成「只有 Tailscale 連得到的網頁按鈕＋ntfy 推播」，不用 iPhone 捷徑、不用 GitHub 中轉。集中在私有庫 `mac-mini-monitor`（規則見它的 `CLAUDE.md`），不要在這個網站做 Mac 的控制按鈕。
+- 這個網站只顯示結果資料。這裡是公開庫：Tailscale 網址、ntfy 主題名稱都不要寫進來。
+
 ## 自動排程說明頁
 
 網站「設定 → 自動排程」列出所有定期執行的工作（GitHub Actions 兩個庫＋Claude 排程任務）。新增、刪除或改時間時，同步更新 `index.html` 的 `data-v="sched"` 區塊（每列的 `data-k`）與入口上的項目數，以及私有庫 `scripts/sched_status.py` 的 `ITEMS`（紅綠燈依此判定，每小時由 sched-status 工作流程更新 `holdings/sched_status.json`）。
