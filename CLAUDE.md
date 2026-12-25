@@ -92,6 +92,11 @@
 
 網站「設定 → 自動排程」列出所有定期執行的工作（GitHub Actions 兩個庫＋Claude 排程任務）。新增、刪除或改時間時，同步更新 `index.html` 的 `data-v="sched"` 區塊（每列的 `data-k`）與入口上的項目數，以及私有庫 `scripts/sched_status.py` 的 `ITEMS`（紅綠燈依此判定，每小時由 sched-status 工作流程更新 `holdings/sched_status.json`）。
 
+## 財務 → 每月花費（12/26）
+
+- 畫面 `spending.js`（`#secSpend`，沒有資料時整張不出現），資料在**私有庫** `spending.json`（只有每月各主類別合計，不放明細、商家；金額不寫進這個公開庫）。
+- 每月 3 日 07:09 由 Claude 排程任務「每月花費彙整（MOZE）」讀 Mac mini 的 MOZE 備份更新。記帳還是在 MOZE，這裡只看結果。
+
 ## 健康 → 猛健樂分頁
 
 - 健康頁上方分成「壺鈴運動｜猛健樂」兩個子頁；猛健樂畫面在 `mj.js`，資料在**私有庫** `family-dividend-data/mounjaro.json`（劑量、體重、筆的規格只放私有庫，這裡不要寫）。
