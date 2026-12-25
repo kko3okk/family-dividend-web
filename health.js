@@ -231,7 +231,18 @@ function setCount(p, date, id, n){
   } else sfx("tap");
   render();
 }
+/* 一次把今天剩下的動作都記成目標次數 */
+function doneAll(){
+  const p = who(), d = today(), tg = targetsFor(p, d), left = MV(p).filter(m => { const e = entry(p, d); return (e && e.c ? (e.c[m.id] || 0) : 0) < (tg[m.id] || defOf(m)); });
+  if (!left.length || !confirm(`把剩下 ${left.length} 個動作都記成完成？`)) return;
+  const e = HD.logs[p][d] = HD.logs[p][d] || { c:{}, tg:{ ...plan(p).targets } };
+  e.c = e.c || {}; e.tg = e.tg || { ...plan(p).targets };
+  left.forEach(m => { if (!e.tg[m.id]) e.tg[m.id] = plan(p).targets[m.id]; e.c[m.id] = e.tg[m.id]; });
+  mark(`log|${p}|${d}`); sfx("fanfare"); try { petalRain(); } catch(x){}
+  say(`🎉 今天 ${MV(p).length} 個動作全部完成！`, 3600); render();
+}
 function onAct(e){
+  if (e.target.closest("[data-all]")) { doneAll(); return; }
   const b = e.target.closest("[data-act]"); if (!b) return;
   const row = b.closest(".h-row"), p = who(), date = row.dataset.date, id = row.dataset.id;
   const e0 = entry(p, date), cur = e0 && e0.c ? (e0.c[id] || 0) : 0;
@@ -411,7 +422,7 @@ function renderToday(){
   $("hDate").textContent = `${dt.getMonth() + 1}/${dt.getDate()}（${WD[dt.getDay()]}）· ${NAMES[p]}`;
   $("hSub").textContent = `${pl.weight} 公斤壺鈴 · ${MOVES.length} 個動作 × ${same ? tgs[0] + " 下" : "各自目標"}${ex ? "＋" + ex : ""}`;
   const rg = $("hRing"); rg.innerHTML = ring(st); rg.classList.toggle("full", st.all);
-  $("hRows").innerHTML = rowsHTML(p, d);
+  $("hRows").innerHTML = (st.all ? "" : `<button type="button" class="btn h-allbtn" data-all="1">${st.any ? "剩下的全部做完" : "全部做完"}</button>`) + rowsHTML(p, d);
   $("hFill").style.width = (st.goal ? Math.min(100, st.reps / st.goal * 100) : 0) + "%";
 
   // 30 天挑戰：數的是「訓練日」，旅遊休息日不算、挑戰自動順延
@@ -434,6 +445,11 @@ function renderToday(){
   const tripNote = isTrip(d)
     ? `<div class="h-trip-note">${PLANE}<span>${esc(TRIP.get(d))}期間 · 今天自動記為旅遊休息，不影響連續天數</span></div>`
     : skipped ? `<div class="h-trip-note">${PLANE}<span>出國 ${skipped} 天不計入，挑戰往後順延</span></div>` : "";
+  if (d > lastDay) {        // 挑戰結束就不再占位置，只留連續天數和旅遊提示
+    $("hChal").innerHTML = (sk ? `<div class="t"><div>🔥 連續 ${sk} 天</div></div>` : "") + (isTrip(d) ? tripNote : "");
+    $("hChal").style.display = $("hChal").innerHTML ? "" : "none"; return;
+  }
+  $("hChal").style.display = "";
   $("hChal").innerHTML = `<div class="t"><div>${head}</div>
     <span>達成 ${got} 天${sk ? ` · <b class="fire">🔥 連續 ${sk} 天</b>` : ""}</span></div>
     <div class="h-strip">${cells}</div>${tripNote}`;
@@ -505,7 +521,7 @@ function setMode(m, scroll){
   document.body.classList.toggle("mode-tcg", g);
   $("domain").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.d === m));
   try { localStorage.setItem(LS_MODE, m); } catch(e){}
-  const br = document.querySelector(".gbrand"); if (br) br.setAttribute("href", h ? "#secHBody" : t ? "#secTNext" : k ? "#secHsOver" : g ? "#secCgOver" : "#secMap");
+  const br = document.querySelector(".gbrand"); if (br) br.setAttribute("href", h ? "#secHToday" : t ? "#secTNext" : k ? "#secHsOver" : g ? "#secCgOver" : "#secMap");
   if (td) { try { window.Today?.render(); } catch(e){} }
   else if (h) { render(); if (!TRIP.size) loadTrips(); if (!loaded && token()) pull(); }
   else if (t) { try { window.Travel?.render(); } catch(e){} }
@@ -589,6 +605,7 @@ if (!document.body.classList.contains("mode-health")) pull();   // 背景先載�
 loadTrips();
 window.Health = { render, pull, setMode,
   first(){ return loaded ? null : pull(); },              // 首頁「今天」小卡：雲端還沒讀過才讀
+  active(){ const p = who(); if (!HD) return false; for (let i = 0; i < 14; i++) if (dayStat(p, addDays(today(), -i)).any) return true; return false; },   // 近兩週有做過才提醒
   ready(){ if (loaded) return true; try { return !!localStorage.getItem(LS_DATA); } catch(e){ return false; } },
   todayStat(){ if (!HD) return null; const p = who(); return { ...dayStat(p, today()), trip: isTrip(today()), moves: MV(p).map(m => { const e = entry(p, today()), c = e && e.c ? (e.c[m.id] || 0) : 0, t = (targetsFor(p, today())[m.id]) || plan(p).targets[m.id] || defOf(m); return { name: m.name, c, t }; }) }; },   // 給「今天」頁
   info(){                                                  // 給設定頁看的摘要

@@ -183,16 +183,8 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 <div id="payPanel" class="paypanel">
   <div class="sp-t">💳 刷卡合計（依紀錄自動計算）</div>
   <div id="capBox"></div>
-  <div class="sp-t" style="margin-top:10px">＋ 記一筆</div>
-  <div class="pf">
-    <select id="pfCard"><option value="U">uniopen</option><option value="K">熊本熊卡（刷卡）</option><option value="KP">玉山Wallet PayPay</option><option value="J">吉鶴 Apple Pay</option><option value="W">老婆 JCB</option><option value="CUBE">CUBE</option><option value="C">現金</option></select>
-    <select id="pfWho"><option value="me">我刷的</option><option value="wife">老婆刷的</option></select>
-    <input id="pfYen" type="number" inputmode="numeric" placeholder="金額 ¥">
-    <select id="pfDay"></select>
-    <select id="pfCpn" class="cp-only"><option value="">沒用樂享券</option><option value="conv">便利商店券</option><option value="dept">百貨店券</option><option value="gu">UNIQLO・GU券</option><option value="drug">藥妝店券</option><option value="air">機場券</option></select>
-    <input id="pfNote" type="text" placeholder="備註（店名）">
-  </div>
-  <div class="sp-row"><button class="sbtn" onclick="addFromForm()">新增</button><button class="sbtn ghost" onclick="closePay()">關閉</button><span id="pfMsg" class="sp-msg"></span></div>
+  <div class="sp-note">要記帳就把收據傳給 Claude，會記到 Google 試算表並同步到這裡。</div>
+  <div class="sp-row"><button class="sbtn ghost" onclick="closePay()">關閉</button></div>
   <div class="sp-t" style="margin-top:12px">紀錄</div>
   <div id="recBox"></div>
   <div class="sp-note"><span class="cp-only">💡 行程每一項的「💳 刷卡」點開也能直接記帳，建議會依額度自動換卡。<br></span>匯率 1 NT$ = <input id="fxIn" type="number" step="0.01" style="width:58px;font-size:11px" onchange="setFx(this.value)"> ¥（換算上限用）<br>紀錄存在這台手機。</div>
@@ -203,6 +195,7 @@ nav.pages a.on{background:#1a1a1a;color:#fff;border-color:#1a1a1a}
 <div class="section">
   <div class="section-title">✈️ 出發前準備</div>
   <div id="tripBudget"></div>
+  <div id="tripBook"></div>
   <div class="card">
     <div class="item" data-k="flight"><div class="cb" onclick="toggle(this)"></div><div class="content"><div class="label">✅ 機票已訂<span class="tag t-move">5/1去 5/5回</span></div><div class="note">票價／人數｜進出機場｜接送、貴賓室</div></div></div>
     <div class="item" data-k="hotel"><div class="cb" onclick="toggle(this)"></div><div class="content"><div class="label">✅ 住宿已訂<span class="tag t-stay">已完成</span></div><div class="note">飯店名稱、日期、房型</div></div></div>
@@ -543,6 +536,7 @@ refreshCode();
 </script>
 <script src="../trip-kit/trip.js?v=18"></script>
 <script src="../trip-kit/budget.js?v=1"></script>
+<script src="../trip-kit/booking.js?v=1"></script>
 <script defer src="../trip-kit/now.js?v=1"></script>
 <script>
 /* ── 出發倒數 ── */

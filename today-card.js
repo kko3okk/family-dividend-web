@@ -35,7 +35,7 @@ async function draw(){
     if (m) { const d = num(m.next) - num(t0);
       if (d <= 7) L.push([d <= 0 ? "今天" : d === 1 ? "明天" : `${d} 天後`, d < 0 ? `猛健樂晚了 ${-d} 天` : `猛健樂下一針・${m.site}`, () => go("health", "mj", "secMJNext")]); } } catch(e){}
   try { const s = window.Health.ready() ? window.Health.todayStat() : null;
-    if (s && !s.trip && !s.all) { const n = s.moves.filter(m => m.c < m.t).length;
+    if (s && !s.trip && !s.all && window.Health.active()) { const n = s.moves.filter(m => m.c < m.t).length;
       L.push(["今天", s.any ? `壺鈴還差 ${n} 個動作` : "壺鈴還沒開始", () => go("health", "kb", "secHToday")]); } } catch(e){}
   try { (await window.Travel.deadlines()).forEach(x => { const d = num(x.date) - num(t0);
     if (d <= 7) L.push([d < 0 ? "過期" : d === 0 ? "今天" : md(x.date), x.title, () => go("travel", null, "secTNext")]); }); } catch(e){}

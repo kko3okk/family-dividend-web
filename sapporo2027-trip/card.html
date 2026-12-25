@@ -154,6 +154,8 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
     var sum=function(o){return o.me+o.wife;};
     var N=j.count||R.length;
     var h='<div class="ss-tot"><div><b>'+y(tot)+'</b><span>≈ '+nt(tot)+'（匯率 '+fx+'）</span></div><div><b>'+N+' 筆</b><span>手帳收據</span></div><div><b>'+y(tf)+'</b><span>免稅購物</span></div></div>';
+    var topC=CAT.filter(function(c){return cat[c[0]];}).sort(function(a,b){return sum(cat[b[0]])-sum(cat[a[0]]);})[0], topP=Object.keys(pay).sort(function(a,b){return sum(pay[b])-sum(pay[a]);})[0];
+    h+='<div class="note" style="font-size:13.5px;color:inherit"><b>'+topC[1].replace(/^\S+\s/,'')+'花最多，占 '+Math.round(sum(cat[topC[0]])/tot*100)+'%</b>；最常用'+esc(CN[topP]||topP)+'，占 '+Math.round(sum(pay[topP])/tot*100)+'%。'+(box.dataset.tip?'<br>👉 下次：'+esc(box.dataset.tip):'')+'</div>';
     h+='<h4>💰 誰付的</h4>';
     ['me','wife'].forEach(function(w){ if(who[w]) h+=row(WHO[w],who[w],tot,[[who[w],WC[w]]],Math.round(who[w]/tot*100)+'%'); });
     var leg='<div class="ss-leg"><i style="background:'+WC.me+'"></i>我<i style="background:'+WC.wife+'"></i>老婆</div>';

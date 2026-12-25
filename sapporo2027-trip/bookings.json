@@ -1,0 +1,10 @@
+{
+ "note": "餐廳訂位清單（行程頁「出發前」的訂位卡）。status：todo 還沒訂／booked 已訂。使用者傳訂位截圖就改成 booked，時間不同也改 time 和行程頁。公開檔：不寫訂位代號、姓名、電話以外的個人資料。tel 是店家電話。",
+ "open_from": "2027-03-16",
+ "items": [
+  { "id": "crab", "day": "D2", "date": "2027-04-17", "time": "17:30", "name": "えびかに合戦 札幌本店", "people": 2, "how": "Hot Pepper 網站訂", "url": "https://www.hotpepper.jp/strJ000100030/", "tel": "011-210-0411", "say": "選螃蟹吃到飽 90 分", "status": "todo" },
+  { "id": "sushi", "day": "D3", "date": "2027-04-18", "time": "11:45", "name": "おたる政寿司 本店", "people": 2, "how": "TableCheck 網站訂", "url": "https://www.tablecheck.com/shops/masazushi-honten/reserve", "tel": "0134-64-1101", "say": "午餐最後點餐 14:30", "status": "todo" },
+  { "id": "yakiniku", "day": "D4", "date": "2027-04-19", "time": "19:00", "name": "焼肉 トトリ 本店", "people": 2, "how": "電話訂，沒找到網路訂位；可以請飯店幫忙打", "url": "https://ssl.tabelog.com/en/hokkaido/A0101/A010103/1000023/", "tel": "011-531-5893", "say": "", "status": "todo" },
+  { "id": "lamb", "day": "D7", "date": "2027-04-22", "time": "18:00", "name": "札幌成吉思汗 しろくま 札幌本店", "people": 2, "how": "Tabelog 網站訂", "url": "https://tabelog.com/en/hokkaido/A0101/A010103/1000800/", "tel": "011-552-4690", "say": "只有吧台座", "status": "todo" }
+ ]
+}
