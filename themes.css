@@ -327,3 +327,84 @@ html[data-theme="d"] .sp-btn.main{background:var(--chang);box-shadow:0 0 0 1.5px
 html[data-theme="d"] .sp-foot{color:var(--gold)}
 html[data-theme="d"] .sp-foot::before,html[data-theme="d"] .sp-foot::after{content:" ✦ ";color:var(--gold2)}
 html[data-theme="d"] .th-card{background:var(--card)}
+
+
+/* ─────────────────────────────────────────────
+   E｜雪鎮極光（2026-12-26 Chang 選定）：極光夜空＋雪地、紫色重點、冰塊重點數字
+   每個分頁一張原創插畫（art/snow/*.svg，貓和車是主角），畫在 body 背景最上面，導覽列往下讓出 --sn 的高度。
+   ───────────────────────────────────────────── */
+html[data-theme="e"]{
+  --paper:#EAF6FB; --card:#FFFFFF; --card2:#E6F3FA; --line:#C6E1EE;
+  --ink:#14345E; --brown:#123059; --mut:#48688C; --mut2:#5F7D9E;
+  --chang:#5B3FC4; --chang-soft:#E7E1FB;          /* 極光紫 */
+  --wife:#C9386A;  --wife-soft:#FBE1EA;           /* 貓的圍巾 */
+  --green:#1F9E7A; --green-soft:#D9F4EA; --green-ink:#117A5C;
+  --sky:#EAF6FB; --dot:1px solid #D3E8F2;
+  --soft:0 1px 0 #D3E8F2,0 14px 28px -22px rgba(18,53,102,.5);
+  --serif:"Chiron GoRound TC","PingFang TC",sans-serif;
+  --font-round:"Chiron GoRound TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
+  --ice:linear-gradient(118deg,rgba(255,255,255,.7) 0 16%,transparent 16.4% 46%,rgba(255,255,255,.5) 46.4% 55%,transparent 55.4%),linear-gradient(150deg,#D6F6FB,#9FDCED 55%,#C2B6F5);
+  --sn:272px; --sc:url(art/snow/home.svg);
+}
+html[data-theme="e"] body.mode-health{--sc:url(art/snow/health.svg)}
+html[data-theme="e"] body.mode-travel{--sc:url(art/snow/travel.svg)}
+html[data-theme="e"] body.mode-tcg{--sc:url(art/snow/tcg.svg)}
+html[data-theme="e"] body:not(.mode-health):not(.mode-travel):not(.mode-tcg):not(.mode-home):not(.mode-today){--sc:url(art/snow/fin.svg)}
+html[data-theme="e"] body{letter-spacing:.02em;background:var(--paper) var(--sc) center top/100% var(--sn) no-repeat}
+/* 導覽列：夜空色，插畫從後面透出來 */
+html[data-theme="e"] .gnav{background:rgba(18,53,102,.9);box-shadow:none;margin-bottom:calc(var(--sn) - 66px)}
+html[data-theme="e"] .gnav .gtitle,html[data-theme="e"] .gbrand{color:#fff;font-weight:800;letter-spacing:.06em}
+html[data-theme="e"] .glinks a{color:#CFE6F5}
+html[data-theme="e"] .glinks a.on{background:#fff;color:#123059;box-shadow:none}
+html[data-theme="e"] .gicon{color:#E3F1FA}
+html[data-theme="e"] .gnav .traveler{background:rgba(255,255,255,.16)}
+html[data-theme="e"] .gnav .traveler div{color:#DCEBF7}
+html[data-theme="e"] .gnav .traveler div.on{color:#fff}
+html[data-theme="e"] .domain{background:rgba(255,255,255,.12)}
+html[data-theme="e"] .domain button{color:#DCEBF7}
+html[data-theme="e"] .domain button.on{background:#fff;color:#123059}
+/* 卡片：白雪卡、右上一片雪花；小標不用英文大寫間距 */
+html[data-theme="e"] .card{border-radius:16px;box-shadow:var(--soft);position:relative}
+html[data-theme="e"] .card h3{font-weight:800;letter-spacing:.04em;color:var(--brown)}
+html[data-theme="e"] .card h3::before{letter-spacing:.06em;color:var(--pcol,var(--chang));font-family:var(--serif)}
+html[data-theme="e"] .card:not(.yrcard)::after{content:"";position:absolute;top:0;right:22px;width:46px;height:20px;pointer-events:none;
+  background:#BFE3F0;clip-path:polygon(0 0,100% 0,92% 38%,84% 20%,74% 100%,64% 24%,50% 55%,40% 18%,28% 82%,17% 20%,8% 45%)}
+html[data-theme="e"] .h-title,html[data-theme="e"] .yrhead .big,html[data-theme="e"] dialog h2,html[data-theme="e"] .t-title{font-weight:800}
+/* 重點數字封在冰塊裡 */
+html[data-theme="e"] .scene{border-radius:16px;box-shadow:var(--soft)}
+html[data-theme="e"] .scene .strip,html[data-theme="e"] .cg-hero,html[data-theme="e"] .t-cd:not(.now){background:var(--ice)}
+html[data-theme="e"] .scene .strip *,html[data-theme="e"] .cg-hv small,html[data-theme="e"] .cg-hv span,html[data-theme="e"] .cg-hv b,html[data-theme="e"] .t-cd:not(.now) *{color:#0F2C54}
+html[data-theme="e"] .scene .strip{border-top:6px solid #fff}
+html[data-theme="e"] .t-cd:not(.now){border-radius:0;box-shadow:none;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
+html[data-theme="e"] .qbar,html[data-theme="e"] .h-bar,html[data-theme="e"] .pbar{background:#D5EAF4}
+html[data-theme="e"] .qbar i,html[data-theme="e"] .h-bar i,html[data-theme="e"] .pbar i{background:linear-gradient(90deg,#7FD3E8,var(--pcol,var(--chang)))}
+html[data-theme="e"] .h-row.done .h-bar i{background:linear-gradient(90deg,#8FE6CB,var(--green))}
+html[data-theme="e"] .adv,html[data-theme="e"] .qsum,html[data-theme="e"] .exnext,html[data-theme="e"] .more,html[data-theme="e"] .h-chal,
+html[data-theme="e"] .h-stats div,html[data-theme="e"] .paysum div,html[data-theme="e"] .h-row{border-radius:14px}
+html[data-theme="e"] .yrcard::after{color:rgba(91,63,196,.07);letter-spacing:.02em}
+html[data-theme="e"] dialog{border-radius:18px}
+html[data-theme="e"] dialog::backdrop,html[data-theme="e"] .milestone{background:rgba(18,53,102,.55)}
+/* 按鈕、分頁列 */
+html[data-theme="e"] .btn,html[data-theme="e"] dialog button.go{border-radius:14px;box-shadow:none}
+html[data-theme="e"] .fab{box-shadow:0 0 0 3px #fff,0 10px 20px -8px rgba(18,53,102,.7)}
+html[data-theme="e"] .tabbar{background:#123566;border-radius:20px;box-shadow:0 -5px 0 -1px #fff,0 14px 28px -14px rgba(18,53,102,.8)}
+html[data-theme="e"] .tabbar button{color:#BCD6EA}
+html[data-theme="e"] .tabbar button.on{background:#fff;color:#123059;border-radius:14px;box-shadow:none}
+html[data-theme="e"] .tabbar button.on svg{color:var(--chang)}
+html[data-theme="e"] .gsum b,html[data-theme="e"] .exnext .big,html[data-theme="e"] .adv .d b,html[data-theme="e"] .preview b{color:var(--pcol,var(--chang))}
+html[data-theme="e"] .toast,html[data-theme="e"] #sndMsg{background:#123566;color:#fff}
+/* 設定頁 */
+html[data-theme="e"] .sp,html[data-theme="e"] .sp-view{background-color:var(--paper)}
+html[data-theme="e"] .sp-view[data-v="home"]{background:var(--paper) url(art/snow/home.svg) center top/100% 220px no-repeat}
+html[data-theme="e"] .sp-hd{background:rgba(18,53,102,.9);box-shadow:none}
+html[data-theme="e"] .sp-view[data-v="home"] .sp-hd{margin-bottom:140px}
+html[data-theme="e"] .sp-hd h2{color:#fff;font-weight:800}
+html[data-theme="e"] .sp-back,html[data-theme="e"] .sp-x{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
+html[data-theme="e"] .sp-group,html[data-theme="e"] .sp-steps,html[data-theme="e"] .sp-me,html[data-theme="e"] .sp-hero,html[data-theme="e"] .sp-app:not(.center){border-radius:16px;box-shadow:var(--soft)}
+html[data-theme="e"] .sp-me{border-left:none;background:var(--ice)}
+html[data-theme="e"] .sp-me-t,html[data-theme="e"] .sp-me-t *{color:#0F2C54}
+html[data-theme="e"] .sp-ic.b{background:#D6F0F8;color:#1F6E92}
+html[data-theme="e"] .sp-btn.main{background:var(--chang);box-shadow:none;border-radius:14px}
+html[data-theme="e"] .sp-sw[aria-checked="true"]{background:var(--chang)}
+html[data-theme="e"] .sp-foot{color:var(--mut)}
+@media(min-width:761px){html[data-theme="e"]{--sn:340px}html[data-theme="e"] .gnav{margin-bottom:calc(var(--sn) - 34px)}html[data-theme="e"] .sp-view[data-v="home"]{background-size:100% 300px}html[data-theme="e"] .sp-view[data-v="home"] .sp-hd{margin-bottom:220px}}

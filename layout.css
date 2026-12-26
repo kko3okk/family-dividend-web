@@ -129,3 +129,8 @@ html[data-theme="d"] .td-gh,html[data-theme="d"] .td-when span{position:relative
 html[data-theme="d"] .td-gh{display:inline-block;background:rgba(255,253,247,.9);padding:3px 10px;border-radius:999px;margin-left:52px}
 html[data-theme="d"] .td-when{color:var(--brown)}
 html[data-theme="d"] .td-when{text-shadow:0 0 6px #fff,0 0 2px #fff}
+/* E｜雪鎮極光 */
+html[data-theme="e"] .ly-hero-in{border-radius:16px;background:var(--ice)}
+html[data-theme="e"] .ly-hero-in *{color:#0F2C54}
+html[data-theme="e"] .ly-tile,html[data-theme="e"] .td-card{border-radius:16px}
+html[data-theme="e"] .td-act{background:var(--chang);color:#fff}

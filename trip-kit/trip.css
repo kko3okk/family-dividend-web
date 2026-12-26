@@ -216,7 +216,7 @@ details summary{cursor:pointer}
 }
 
 /* ═══ 外觀主題（2026-12-21）：跟著首頁「設定 → 外觀主題」
-   gate.js 在每頁 <head> 讀 localStorage「uiTheme」，套 <html data-theme="a|b|c|d">；沒選＝みのわ（上面原本的樣子）。 ═══ */
+   gate.js 在每頁 <head> 讀 localStorage「uiTheme」，套 <html data-theme="a|b|c|d|e">；沒選＝みのわ（上面原本的樣子）。 ═══ */
 html[data-theme] nav.pages, html[data-theme] body>nav{background:color-mix(in srgb,var(--paper) 90%,transparent)!important}
 html[data-theme] .daytabs{background:color-mix(in srgb,var(--paper) 92%,transparent)}
 html[data-theme] .cb{border-color:var(--line-c)!important}
@@ -281,6 +281,18 @@ html[data-theme="d"] .dtab.on,html[data-theme="d"] .chip.on{box-shadow:inset 0 0
 html[data-theme="d"] .sbtn,html[data-theme="d"] .pbtn,html[data-theme="d"] .qlog button{box-shadow:inset 0 0 0 1.5px var(--gold2),0 8px 16px -8px var(--mustard)!important}
 html[data-theme="d"] .fplane::before{border-top-color:var(--gold)}
 html[data-theme="d"] .day-block .card::before{border-left-color:var(--gold)}
+/* E｜雪鎮極光（12/26） */
+html[data-theme="e"]{--paper:#EAF6FB;--card:#FFFFFF;--card2:#E6F3FA;--line-c:#C6E1EE;--ink:#14345E;--ink2:#48688C;--ink3:#5F7D9E;--brown:#123059;
+  --mustard:#5B3FC4;--green:#1F9E7A;--green-ink:#117A5C;--pink:#C9386A;
+  --yama-l:#E7E1FB;--coral-l:#FBE1EA;--mizu-l:#DDF2F9;--waka-l:#D9F4EA;--fuji-l:#ECE8FC;--yama:#CFC3F7;--mizu:#AFE0EE;--waka:#A9E4CF;--coral:#F3BACB;
+  --r:16px;--dot:1px solid #D3E8F2;--soft:0 1px 0 #D3E8F2,0 14px 28px -22px rgba(18,53,102,.5)}
+html[data-theme="e"] body{letter-spacing:.02em;background:var(--paper) url(../art/snow/travel.svg) center top/100% 240px no-repeat!important}
+html[data-theme="e"] nav.pages, html[data-theme="e"] body>nav{background:#1D4072!important;box-shadow:0 0 0 100vmax #1D4072!important;clip-path:inset(-100vmax -100vmax 0);margin-bottom:190px!important}
+html[data-theme="e"] nav.pages a, html[data-theme="e"] body>nav a{background:rgba(255,255,255,.14)!important;color:#E3F1FA!important;box-shadow:none!important}
+html[data-theme="e"] nav.pages a.on, html[data-theme="e"] body>nav a.on{background:#fff!important;color:#123059!important}
+html[data-theme="e"] .hero{border-radius:16px}
+html[data-theme="e"] .sbtn,html[data-theme="e"] .pbtn,html[data-theme="e"] .qlog button{border-radius:14px!important;box-shadow:none!important}
+@media(min-width:1024px){html[data-theme="e"] body{background-size:100% 320px!important}html[data-theme="e"] nav.pages, html[data-theme="e"] body>nav{margin-bottom:270px!important}}
 /* 左下「家的旅程」浮動膠囊（trip-home.js 注入）也跟著主題 */
 html[data-theme] #tripHomeFab{background:var(--mustard)!important}
 html[data-theme] #tripShareFab{color:var(--brown)!important}

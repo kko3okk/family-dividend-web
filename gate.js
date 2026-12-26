@@ -20,10 +20,12 @@
 
   // 外觀主題（12/21）：首頁「設定 → 外觀主題」存在 uiTheme；每頁 <head> 都會先跑這支，所以旅程頁也一起套
   (function theme() {
+    // 12/26 Chang 選定「雪鎮極光」（e）：他的手機自動換一次；停在「老婆」的手機、訪客不動。之後在設定改什麼就是什麼
+    if (get("themeE") !== "1" && get("familyDevice") === "1") { if (get("person") !== "wife") set("uiTheme", "e"); set("themeE", "1"); }
     var t = get("uiTheme") || "";
-    if (!/^[abcd]$/.test(t)) return;
+    if (!/^[abcde]$/.test(t)) return;
     var d = document.documentElement; d.setAttribute("data-theme", t);
-    var bg = { a: "#FBF6E6", b: "#F5F0E4", c: "#F2F2F7", d: "#2B2F6E" }[t];
+    var bg = { a: "#FBF6E6", b: "#F5F0E4", c: "#F2F2F7", d: "#2B2F6E", e: "#123566" }[t];
     document.addEventListener("DOMContentLoaded", function () { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = bg; });
     if (t === "d" && !document.getElementById("fontSerif")) {
       var l = document.createElement("link"); l.id = "fontSerif"; l.rel = "stylesheet";

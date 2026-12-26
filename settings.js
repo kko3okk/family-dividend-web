@@ -10,8 +10,8 @@ page.classList.add("gone");
 const NAME = { chang: "CHANG", wife: "老婆" };
 const TAB = { last: "記住上次", today: "今天", home: "家", fin: "財務", health: "健康", tcg: "收藏", travel: "旅遊" };
 const LS_START = "startTab", LS_THEME = "uiTheme";
-const THEME = { "": "目前", a: "A 精修", b: "B 手帳", c: "C 清爽", d: "D 童話" };
-const THEME_BG = { "": "#FDF7E1", a: "#FBF6E6", b: "#F5F0E4", c: "#F2F2F7", d: "#2B2F6E" };
+const THEME = { "": "目前", a: "A 精修", b: "B 手帳", c: "C 清爽", d: "D 童話", e: "E 雪鎮極光" };
+const THEME_BG = { "": "#FDF7E1", a: "#FBF6E6", b: "#F5F0E4", c: "#F2F2F7", d: "#2B2F6E", e: "#123566" };
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 let stack = ["home"], conn = null, goneT = null;   // conn：最近一次測試連線結果 {ok, msg}
 
