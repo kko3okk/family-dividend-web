@@ -5,16 +5,26 @@ Claude 依這份規則處理，把結果寫進這趟資料夾的 `journal-data.j
 
 一律用繁體中文回覆。
 
-## 記帳：Google 試算表是主帳，網站同步顯示（12/14 起；11/3–12/14 是寫 Notion）
+## 記帳流程（12/26 起，一批一次做完）
 
-> 12/14 起記帳記到 Google 試算表《旅遊消費紀錄》的「消費紀錄」分頁（主帳），再同步到這裡的 `journal-data.json` 給網站顯示（`trip-kit/tools/sync_sheet.py`）。欄位和步驟見根目錄 CLAUDE.md「消費紀錄以 Google 試算表為主帳」。下面的 Notion 段落只留作紀錄；收據明細的寫法（下面各欄位說明）照舊。
+主帳是 Google 試算表《旅遊消費紀錄》的「消費紀錄」分頁，網站的 `journal-data.json` 是顯示用副本。欄位說明見根目錄 CLAUDE.md。**使用者一次傳幾張就一批處理，不要一張一張記、一張一張推。**
 
+1. 讀完這批收據，寫成 `new.json`（陣列，格式見 `trip-kit/tools/ledger.py` 開頭；欄位意思見下面「記帳」）。
+2. Sheets `get_values` 讀「消費紀錄!A:P」存檔 → `python3 trip-kit/tools/ledger.py add <趟> --log log.json --in new.json`。它會去重、算天數和 id、比對品項合計與西瓜卡餘額，並印出要寫進試算表的 range 和 values。
+3. 照印出的內容呼叫**一次** `update_values`（J 欄是 null，不會動到 NT$ 公式）。**不要用 `append_values`**：NT$ 公式讓 1000 列都算有資料，會寫到第 1001 列。
+4. 重讀「消費紀錄!A:P」「旅程!A:I」→ `sync_sheet.py … --dry-run` 顯示「沒有差異」→ 推 GitHub。
+5. 回覆只要：記了幾筆、合計 ¥ 與約 NT$、每筆一行（店名、金額、卡別），再列「待確認」和 ⚠。品項明細網站看得到，不用逐項貼；使用者問才列。
 
-每一筆收據、出發前預付，都要**同時**寫進這趟的 `journal-data.json`（照下面的規則）和 Notion《資金與時程總覽》→《旅遊》底下的「消費紀錄」資料庫（「旅程」欄位關聯到這一趟）。沒有自動同步，兩邊都由 Claude 寫。
-- Notion 欄位對照：`id`→來源ID（兩邊一定要一樣）、`store_zh`→店家、`total`→日圓（台幣計價填「台幣」）、`card`→付款方式（U=uniopen、K=熊本熊卡、KP=玉山 PayPay、J=吉鶴 Apple Pay、W=老婆 JCB、S=Suica、C=現金…）、`who`→誰付（Chang／老婆）、`cat`→分類（food 餐飲、conv 超商超市、shop 購物、play 遊樂扭蛋、trans 交通、stay 住宿、sight 景點門票、other 其他）、`tax_free`→免稅、`suica`→西瓜卡、`notes`→備註、日期＋時間→日期（當地時間照寫，加 `+08:00`）。品項寫在頁面內容，一行一項：`- 中文品名 ×數量 ¥價格`。預付的勾「預付」。
-- 改帳、刪帳：兩邊一起改（用來源ID 找 Notion 那一筆）。
-- 使用者說「同步消費」：從 Notion 讀這趟的消費紀錄，跟 `journal-data.json` 比對，Notion 上有改的寫回網站（日文品名保留網站原本的）。
-- 已結束的大阪 2026/10 也已經整趟匯進 Notion（11/3），之後改大阪的帳一樣兩邊改。
+**少問、不猜**
+- 沒說誰付、哪張卡：先看照片上的線索（收據印的付款方式、西瓜卡餘額、錢包截圖），再看 `ledger.py use` 的預設；都沒有就**留空＝待確認**，不要自己填 uniopen。大阪那趟的更正大多是卡別猜錯。
+- 待確認不要每筆追問，集中在回覆最後一行；使用者說「今天對帳」時跑 `ledger.py check <趟>` 一次問完。
+- 「接下來都用老婆的熊本熊」→ `ledger.py use <趟> who=wife card=K`；「換回來／不要預設」→ `use <趟> clear`。改了 `ledger.json` 要一起推。
+
+**扭蛋、夾娃娃**：同一家店一筆，使用者說「再 500」就 `ledger.py set <趟> --log log.json --id <ID> total=+500`，照印出的 range 更新試算表那一列。不要每次投幣新增一筆。
+
+**改帳**：用 `ledger.py set`（total、who、card、suica、cat、time、store_zh、notes）。**刪帳、或使用者自己在試算表改**：先改試算表，再跑 `sync_sheet.py`（不加 `--dry-run`）。
+
+**今天對帳**：`ledger.py check` → 回覆待確認清單、各張西瓜卡「帳上應剩」、今天合計，請使用者對一下手機錢包的餘額；對不上就找少記的車資或販賣機。
 
 ## 隱私（repo 是公開的）
 
@@ -54,16 +64,16 @@ Claude 依這份規則處理，把結果寫進這趟資料夾的 `journal-data.j
 ```
 
 - `id`：`r` + 日期 + 時間 + 店名英文簡寫，不能重複。
+- `price` 是**單價**，`qty` 是數量；折扣另寫一行負數。
 - `zh` 要說明是什麼商品，不要只音譯（例如「ロートVアクティブ」寫「樂敦眼藥水」）。
 - 看不清楚的數字填 `null`，不要猜。折扣列成負數的一行。
-- `card`：代號對應 `index.html` 的 `CARDS`（U=uniopen、K=熊本熊卡、KP=PayPay、J=吉鶴 Apple Pay、W=老婆 JCB、CUBE=CUBE、S=西瓜卡 Suica、C=現金，依這趟實際用的卡調整）。使用者沒說時：信用卡用 U，現金用 C。
-- `who`：`me` 或 `wife`，沒說就 `me`。
+- `card`：代號對應 `index.html` 的 `CARDS`（U=uniopen、K=熊本熊卡、KP=PayPay、J=吉鶴 Apple Pay、W=老婆 JCB、CUBE=CUBE、S=西瓜卡 Suica、C=現金，依這趟實際用的卡調整）。使用者沒說、收據也看不出來就不寫（待確認），不要猜。
+- `who`：`me` 或 `wife`，沒說就不寫（待確認）。
 - `cat`：分類，手帳「購物收據」的篩選用。food=餐飲（餐廳、咖啡、小吃）、conv=超商超市（便利商店、超市、販賣機）、shop=購物（藥妝、服飾、雜貨、周邊）、play=遊樂扭蛋（扭蛋、夾娃娃、遊樂場、一番賞）、trans=交通、stay=住宿（含住宿稅）、sight=景點門票（神社、展望台、入場券）、other=其他。沒寫的話網頁會依店名猜。
 - `group`／`group_name`：同一家店分好幾次付款（不同卡、不同人刷）時，每次付款各記一筆收據，再給它們相同的 `group`（例如 `d5-crossstore`）和合併後的店名 `group_name`。手帳列表會合併成一張，列出每次付款；刷卡紀錄、西瓜卡稽核、我／老婆篩選仍照每一筆算。
 - `suica`：西瓜卡（`card` 是 S）才寫，標是哪一張：A＝我的消費用（…3112）、B＝我的搭車用、W＝老婆的（…3216）。新的一趟依實際卡片調整 `journal-data.json` 的 `suica.cards`。
 - 照片：使用者要「附上圖片」時，把照片壓到長邊 1600px 放進**私有庫** `family-dividend-data/trips/<趟>/journal/<moment id>.jpg`（用 git push，不要放公開庫），在那筆 `moments` 加 `"pimg": "trips/<趟>/journal/<id>.jpg"`。手帳只有驗證過的手機會顯示照片，訪客看不到。
-- 收據或錢包截圖上看得到西瓜卡**餘額**時，在 `suica.anchors` 加一筆 `{"c":"A","day":"D5","time":"15:26","bal":15739,"src":"7-11 收據"}`（時間＝那筆消費之後）。手帳「購物收據」上方的「🚃 西瓜卡餘額稽核」會用最後一筆餘額往下扣，對不上就是漏記。
-- 回覆時列出：店名、品項中文、合計 ¥ 與約 NT$（匯率 4.65），以及記在哪張卡。
+- 收據或錢包截圖上看得到西瓜卡**餘額**時，在 `new.json` 那筆寫 `"bal": 15739`，`ledger.py` 會自動加進 `suica.anchors` 並比對；只有錢包截圖沒有消費時，手動加一筆 `{"c":"A","day":"D5","time":"15:26","bal":15739,"src":"7-11 收據"}`（時間＝那筆消費之後）。手帳「購物收據」上方的「🚃 西瓜卡餘額稽核」會用最後一筆餘額往下扣，對不上就是漏記。
 
 ## 「日記」：照片 → `moments`
 

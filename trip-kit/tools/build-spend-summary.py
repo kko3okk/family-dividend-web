@@ -11,7 +11,7 @@ for r in d.get('receipts', []):
     t = r.get('total') or 0
     if not t: continue   # 退稅、退款是負數，也要算進去
     n += 1
-    g[(('wife' if r.get('who') == 'wife' else 'me'), r.get('card') or 'U', r.get('cat') or 'other', r.get('day'), bool(r.get('tax_free')))] += t
+    g[(('wife' if r.get('who') == 'wife' else 'me'), r.get('card') or '?', r.get('cat') or 'other', r.get('day'), bool(r.get('tax_free')))] += t
 out = {'note': '由 build-spend-summary.py 從 journal-data.json 產生，改帳後要重跑', 'updated': d.get('updated'), 'count': n,
        'receipts': [{'who': k[0], 'card': k[1], 'cat': k[2], 'day': k[3], 'tax_free': k[4], 'total': v} for k, v in sorted(g.items())],
        'prepaid': d.get('prepaid', [])}

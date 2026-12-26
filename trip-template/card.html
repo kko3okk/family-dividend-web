@@ -122,7 +122,7 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
 <script>
 (function(){
   var box=document.getElementById('spendSum'); if(!box) return;
-  var CN={K:'熊本熊卡',U:'uniopen',KP:'PayPay',J:'吉鶴 Apple Pay',W:'老婆 JCB',CUBE:'CUBE',S:'西瓜卡 Suica',ANA:'ANA Pay',C:'現金'};
+  var CN={K:'熊本熊卡',U:'uniopen',KP:'PayPay',J:'吉鶴 Apple Pay',W:'老婆 JCB',CUBE:'CUBE',S:'西瓜卡 Suica',ANA:'ANA Pay',C:'現金','?':'待確認'};
   var CC={K:'#1F2937',U:'#EA580C',KP:'#E11D48',J:'#0F766E',W:'#7C3AED',CUBE:'#0369A1',S:'#16A34A',ANA:'#1E3A8A',C:'#6B7280'};
   var CAT=[['shop','🛍️ 購物'],['food','🍜 餐飲'],['play','🎮 遊樂扭蛋'],['conv','🏪 超商超市'],['trans','🚇 交通'],['sight','⛩️ 景點門票'],['stay','🏨 住宿'],['other','🧾 其他']];
   var WHO={me:'我',wife:'老婆'}, WC={me:'#2563EB',wife:'#DB2777'};
@@ -145,7 +145,7 @@ details.grp[open]>summary::after{transform:rotate(180deg)}
     if(R.length){
     var tot=0,tf=0,who={},pay={},cat={},day={},cross={};
     R.forEach(function(r){
-      var t=+r.total,w=r.who==='wife'?'wife':'me',p=r.card||'U',c=CAT.some(function(x){return x[0]===r.cat;})?r.cat:'other';
+      var t=+r.total,w=r.who==='wife'?'wife':'me',p=r.card||'?',c=CAT.some(function(x){return x[0]===r.cat;})?r.cat:'other';
       tot+=t; if(r.tax_free) tf+=t;
       who[w]=(who[w]||0)+t; pay[p]=pay[p]||{me:0,wife:0}; pay[p][w]+=t;
       cat[c]=cat[c]||{me:0,wife:0}; cat[c][w]+=t; day[r.day]=day[r.day]||{me:0,wife:0}; day[r.day][w]+=t;

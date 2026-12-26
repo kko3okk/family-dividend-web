@@ -102,6 +102,7 @@ button{cursor:pointer}
 .jx-fx{font-size:12px;color:var(--ink2,#8A7150);display:flex;gap:6px;align-items:center;justify-content:flex-end;margin:-2px 0 10px}
 .jx-fx input{width:64px}
 .jx-how{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.jx-how>div{background:var(--card2,#FBF3DA);border-radius:16px;padding:9px 11px;min-width:0}.jx-how ul{margin:4px 0 0 16px;font-size:12.5px;line-height:1.6}@media (max-width:420px){.jx-how{grid-template-columns:1fr}}
+.jx-say{display:flex;flex-direction:column;gap:6px;align-items:stretch}.jx-say .jx-btn{text-align:left;white-space:normal;min-height:44px}
 details summary{cursor:pointer;font-size:13px;color:var(--ink2,#8A7150)}
 .jx-mode{font-size:12px;border-radius:999px;padding:2px 10px;background:var(--waka-l,#EEF6D6)}
 .jx-mode.off{background:var(--yama-l,#FBEFC4)}
@@ -118,7 +119,7 @@ details summary{cursor:pointer;font-size:13px;color:var(--ink2,#8A7150)}
   <a href="journal.html" class="on">📸 手帳</a>
 </nav>
 <h1>旅途手帳</h1>
-<div class="sub">拍照記錄每一天、拍收據記帳｜傳給 Claude 就會翻譯、寫摘要</div>
+<div class="sub">拍照記錄每一天｜收據傳給 Claude 就會記帳、翻譯</div>
 
 <div class="jx-row" style="margin-bottom:10px;justify-content:space-between">
   <span id="aiMode" class="jx-mode off">☁️ Claude 整理：讀取中…</span>
@@ -135,16 +136,6 @@ details summary{cursor:pointer;font-size:13px;color:var(--ink2,#8A7150)}
   <div class="jx-row" style="margin-top:8px"><button class="jx-btn warm" id="cloudRe">🔄 重新整理</button><span id="aiMsg" class="jx-meta"></span></div>
 </div>
 
-<details class="jx-panel" id="howBox">
-  <summary><b>📖 兩種記錄方式差在哪？</b></summary>
-  <div class="jx-how">
-    <div><b>📷 這頁的拍照／拍收據</b>
-      <ul><li>照片只存在這支手機，不會上傳</li><li>收據自動抓合計金額，加進刷卡紀錄</li><li>日文用網頁內建辨識＋Google 翻譯</li><li>摘要是固定格式，不是 AI 寫的</li><li>免費、沒網路也能存</li></ul></div>
-    <div><b>☁️ 傳給 Claude（Claude App）</b>
-      <ul><li>品項逐條翻成中文、說明是什麼商品</li><li>照片有標題、日記式摘要、日文翻譯</li><li>晚上可寫成當天的旅遊日記</li><li>推上網站，兩支手機都看得到（標 ☁️）</li><li>照片本身不會放上網站</li></ul></div>
-  </div>
-  <p class="jx-meta" style="margin-top:6px">兩種可以混著用：隨手先拍在這頁，想要翻譯或日記時再把照片傳給 Claude。同一張收據不要兩邊都記，不然金額會重複。</p>
-</details>
 <div class="jx-tabs" role="tablist">
   <button class="jx-tab" id="tabJ" role="tab" aria-selected="true">📸 旅遊日記</button>
   <button class="jx-tab" id="tabR" role="tab" aria-selected="false">🧾 購物收據</button>
@@ -170,15 +161,16 @@ details summary{cursor:pointer;font-size:13px;color:var(--ink2,#8A7150)}
   </div>
   <details class="jx-suica hide" id="suicaBox"></details>
   <div class="jx-fx"><label for="fx">匯率 1 NT$ =</label><input id="fx" class="jx-in" type="number" step="0.01" inputmode="decimal"><span>¥</span></div>
-  <div class="jx-acts">
-    <label class="jx-big">📷 拍收據<input id="inR" type="file" accept="image/*" capture="environment" class="hide"></label>
-    <label class="jx-big alt">🖼️ 從相簿選<input id="inR2" type="file" accept="image/*" multiple class="hide"></label>
-  </div>
+  <div class="jx-panel hide" id="pendBox"></div>
+  <details class="jx-panel" id="sayBox"><summary><b>🧾 怎麼記帳最快？</b></summary>
+    <p style="margin:8px 0 4px"><b>收據照片一次全選，傳給 Claude</b>，不用一張一張傳。補一句誰付、哪張卡；沒說的先留「待確認」，晚上一次補。點一句就會複製：</p>
+    <div class="jx-say" id="says"></div>
+    <p class="jx-meta" style="margin-top:6px">沒收據就直接打字。西瓜卡、信用卡的付款通知或錢包截圖也可以當收據。夾娃娃、扭蛋玩完再說總共花多少就好。</p>
+  </details>
   <div class="jx-stat" id="statR" aria-live="polite"></div>
   <div class="jx-filters jx-cats" id="whos" role="group" aria-label="誰付的"></div>
   <div class="jx-filters jx-cats" id="cats" role="group" aria-label="分類篩選"></div>
   <div class="jx-list" id="listR"></div>
-  <p class="jx-meta" style="margin-top:14px">💡 收據存好後會自動加進「行程頁 → 💳 刷卡紀錄」，額度建議會一起更新；改金額、換卡或刪除也會同步。</p>
 </section>
 
 <script>
@@ -203,7 +195,8 @@ const TRIP={
 const DAYS=TRIP.days.map((x,i)=>({k:'D'+(i+1),iso:x.iso,p:x.p,d:(+x.iso.slice(5,7))+'/'+(+x.iso.slice(8,10))}));
 const TZS=(TRIP.tz>=0?'+':'-')+String(Math.abs(TRIP.tz)).padStart(2,'0')+':00';
 const CARDS=[['U','uniopen'],['K','熊本熊卡'],['KP','玉山Wallet PayPay'],['J','吉鶴 Apple Pay'],['W','老婆 JCB'],['CUBE','CUBE'],['S','西瓜卡 Suica'],['ANA','ANA Pay'],['C','現金']];
-const cardName=k=>(CARDS.find(c=>c[0]===k)||['','未選'])[1];
+const pendOf=m=>[!m.who&&'誰付',!m.card&&'付款方式',m.card==='S'&&!m.suica&&'哪張西瓜卡'].filter(Boolean);
+const cardName=k=>k==='?'?'付款方式待確認':(CARDS.find(c=>c[0]===k)||['','未選'])[1];
 /* 收據分類：Claude 寫的 cat 優先，沒有就依店名猜 */
 const CATS=[['food','🍜 餐飲'],['conv','🏪 超商超市'],['shop','🛍️ 購物'],['play','🎮 遊樂扭蛋'],['trans','🚇 交通'],['stay','🏨 住宿'],['sight','⛩️ 景點門票'],['other','🧾 其他']];
 const catName=k=>(CATS.find(c=>c[0]===k)||CATS[CATS.length-1])[1];
@@ -247,11 +240,11 @@ async function loadCloud(){
     const r=await fetch('journal-data.json?t='+Date.now(),{cache:'no-store'}); if(!r.ok) throw new Error('HTTP '+r.status);
     const j=await r.json(); cloud=[]; suicaCfg=j.suica||null;
     (j.moments||[]).forEach(m=>cloud.push(Object.assign({},m,{kind:'m',cloud:true,id:'c'+m.id,ts:cts(m)})));
-    (j.receipts||[]).forEach(m=>cloud.push(Object.assign({},m,{kind:'r',cloud:true,id:'c'+m.id,ts:cts(m),card:m.card||'U',who:m.who||'me'})));
+    (j.receipts||[]).forEach(m=>cloud.push(Object.assign({},m,{kind:'r',cloud:true,id:'c'+m.id,ts:cts(m),card:m.card||'?',who:m.who||'me',pend:pendOf(m)})));
     Object.entries(j.diaries||{}).forEach(([k,t])=>cloud.push({kind:'d',cloud:true,id:'cd'+k,day:k,text:String(t)}));
     // 收據同步到行程頁的刷卡紀錄（id 以 cj 開頭，雲端刪掉的也一起移除）
     let pay=payLoad().filter(x=>!String(x.i).startsWith('cj'));
-    cloud.filter(c=>c.kind==='r'&&+c.total>0).forEach(c=>pay.push({i:'cj'+c.id,c:c.card,w:c.who,y:Math.round(+c.total),d:c.day,p:'',n:('☁️'+(c.store_zh||c.store||'收據')).slice(0,30)}));
+    cloud.filter(c=>c.kind==='r'&&+c.total>0&&c.card!=='?').forEach(c=>pay.push({i:'cj'+c.id,c:c.card,w:c.who,y:Math.round(+c.total),d:c.day,p:'',n:('☁️'+(c.store_zh||c.store||'收據')).slice(0,30)}));
     ls.set(PAYKEY,JSON.stringify(pay));
     const n=cloud.filter(c=>c.kind!=='d').length;
     $('aiMode').textContent='☁️ Claude 已整理 '+n+' 筆'+(j.updated?'｜更新 '+j.updated:''); $('aiMode').classList.toggle('off',!n);
@@ -385,31 +378,9 @@ $('mkDiary').onclick=async()=>{
 $('cpDiary').onclick=async()=>{const t=$('diaryP').textContent;try{await navigator.clipboard.writeText(t);$('diaryMsg').textContent='已複製 ✓';}catch(e){const r=document.createRange();r.selectNodeContents($('diaryP'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('diaryMsg').textContent='已選取，長按複製';}};
 
 /* ===== 購物收據 ===== */
-async function addReceipts(files){
-  const dk=day==='ALL'?defaultDay():day;
-  for(const f of files){
-    const id=uid(),pid='p'+id;
-    $('statR').textContent='儲存收據照片…';
-    const blob=await shrink(f,2000,.86); await putBlob(pid,blob);
-    const r={id,kind:'r',day:dk,ts:Date.now(),photo:pid,store:'',store_zh:'',items:[],total:null,tax:null,tax_free:false,card:'U',who:'me',notes:'',ocr:'',status:'analyzing'};
-    await putRec(r); recs.unshift(r); renderR();
-    await readReceipt(r,blob);
-  }
-}
-async function readReceipt(r,blob){
-  await basicReceipt(r,blob);
-  if(r.total>0) paySync(r);
-  await putRec(r); renderR();
-}
-async function basicReceipt(r,blob){
-  $('statR').textContent='辨識收據文字…（第一次要下載辨識資料，約 10–30 秒）';
-  try{const t=await ocr(blob,p=>$('statR').textContent='辨識中 '+p+'%');r.ocr=t;r.total=r.total||guessTotal(t);r.status='done';
-    $('statR').textContent=r.total?'已辨識，合計 '+yen(r.total)+'，請確認金額':'辨識完成，沒抓到合計，請手動輸入金額';}
-  catch(e){r.status='done';$('statR').textContent=e.message+'，請手動輸入金額';}
-}
 function cloudReceipt(r){
   let h='<div class="jx-body"><div class="jx-row" style="justify-content:space-between;align-items:flex-start;flex-wrap:nowrap"><div style="min-width:0;flex:1"><div class="jx-ttl">'+esc(r.store_zh||r.store||'收據')+'</div>'+(r.store&&r.store_zh?'<div class="jx-meta">'+esc(r.store)+'</div>':'')+'</div><div class="jx-amt">'+(r.total!=null?esc(yen(r.total)):'—')+'<br><small>≈ NT$'+Math.round((+r.total||0)/fx).toLocaleString('en-US')+'</small></div></div>';
-  h+='<div class="jx-meta"><span class="jx-pill">☁️ Claude 整理</span><span class="jx-pill">'+esc(catName(catOf(r)))+'</span>'+esc(di(r.day).k+' '+di(r.day).d+' '+(r.parts?tTime(r.parts[0].ts)+'–'+tTime(r.parts[r.parts.length-1].ts)+'・分 '+r.parts.length+' 次付款':tTime(r.ts)+'・'+cardName(r.card)+(r.who==='wife'?'（老婆刷）':'')))+(r.tax_free?' <span class="jx-pill">免稅</span>':'')+'</div>';
+  h+='<div class="jx-meta"><span class="jx-pill">☁️ Claude 整理</span><span class="jx-pill">'+esc(catName(catOf(r)))+'</span>'+esc(di(r.day).k+' '+di(r.day).d+' '+(r.parts?tTime(r.parts[0].ts)+'–'+tTime(r.parts[r.parts.length-1].ts)+'・分 '+r.parts.length+' 次付款':tTime(r.ts)+'・'+cardName(r.card)+(r.who==='wife'?'（老婆刷）':'')))+(r.tax_free?' <span class="jx-pill">免稅</span>':'')+(r.pend&&r.pend.length&&!r.parts?' <span class="jx-pill">❓ '+esc(r.pend.join('、'))+'</span>':'')+'</div>';
   if(r.parts)h+='<div class="jx-tw"><table><tbody>'+r.parts.map(p=>'<tr><td>'+esc(tTime(p.ts))+'</td><td>'+esc(cardName(p.card))+(p.who==='wife'?'（老婆）':'（我）')+'</td><td class="n">'+esc(yen(p.total))+'</td></tr>').join('')+'</tbody></table></div>';
   if(r.items&&r.items.length)h+='<details'+(day!=='ALL'?' open':'')+'><summary>品項明細（'+r.items.length+'）</summary><div class="jx-tw"><table><thead><tr><th>品項</th><th class="n">數量</th><th class="n">金額</th></tr></thead><tbody>'+
     r.items.map(x=>'<tr><td>'+esc(x.zh||x.ja)+(x.ja&&x.zh?'<span class="jp">'+esc(x.ja)+'</span>':'')+'</td><td class="n">'+(x.qty!=null?esc(x.qty):'')+'</td><td class="n">'+(x.price!=null?esc(yen(x.price)):'')+'</td></tr>').join('')+
@@ -440,8 +411,20 @@ function renderSuica(){
   if(un.length) h+='<div class="jx-meta">⚠️ 有 '+un.length+' 筆西瓜卡收據還沒標是哪張卡，跟 Claude 說一聲</div>';
   box.innerHTML=h;
 }
+/* 記帳小抄：點一下複製 */
+async function copyTxt(b,t){let ok=false;try{await navigator.clipboard.writeText(t);ok=true;}catch(e){}
+  const o=b.dataset.o||(b.dataset.o=b.textContent);b.textContent=ok?'已複製 ✓':'長按文字複製';setTimeout(()=>b.textContent=o,1400);}
+['記帳（老婆付，熊本熊卡）','接下來都用我的 uniopen，直到我說換','拉麵 2,000 現金 我付','夾娃娃總共 1,500 老婆的西瓜卡','今天對帳'].forEach(t=>{
+  const b=document.createElement('button');b.className='jx-btn';b.textContent=t;b.onclick=()=>copyTxt(b,t);$('says').appendChild(b);});
+function renderPend(){
+  const box=$('pendBox'),p=cloud.filter(r=>r.kind==='r'&&r.pend&&r.pend.length).sort((a,b)=>a.ts-b.ts);
+  box.classList.toggle('hide',!p.length); if(!p.length)return;
+  const ln=p.map(r=>di(r.day).k+' '+(r.time||'')+' '+(r.store_zh||r.store||'')+' '+yen(r.total)+'：'+r.pend.join('、'));
+  box.innerHTML='<b>❓ '+p.length+' 筆待確認</b><ul style="margin:6px 0 8px 18px">'+ln.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul><button class="jx-btn warm" id="pendCp">複製清單，補完傳給 Claude</button>';
+  $('pendCp').onclick=e=>copyTxt(e.currentTarget,'補記帳：\n'+ln.join('\n'));
+}
 async function renderR(){
-  renderSuica();
+  renderSuica(); renderPend();
   const both=recs.concat(cloud); const dsel0=day==='ALL'?both.filter(r=>r.kind==='r'):both.filter(r=>r.kind==='r'&&r.day===day);
   const whoOf=r=>r.who==='wife'?'wife':'me';
   {const ws={ALL:0,me:0,wife:0};dsel0.forEach(r=>{ws.ALL+=(+r.total||0);ws[whoOf(r)]+=(+r.total||0);});const wb=$('whos');wb.innerHTML='';
@@ -460,7 +443,7 @@ async function renderR(){
   const by={};all.forEach(r=>{if(+r.total)by[r.card]=(by[r.card]||0)+(+r.total);});
   $('byCard').innerHTML=Object.entries(by).map(([k,v])=>'<span class="jx-pill">'+esc(cardName(k))+' '+esc(yen(v))+'</span>').join('');
   const box=$('listR'); const items=sel.sort((a,b)=>b.ts-a.ts);
-  if(!items.length){box.innerHTML='<div class="jx-empty">'+(day==='ALL'?'還沒有收據。':esc(di(day).k+' '+di(day).d)+' 還沒有收據。')+'<br>按「📷 拍收據」會自動抓合計金額，並加進刷卡紀錄；想要逐項翻譯，把收據傳給 Claude 說「記帳」。</div>';return;}
+  if(!items.length){box.innerHTML='<div class="jx-empty">'+(day==='ALL'?'還沒有收據。':esc(di(day).k+' '+di(day).d)+' 還沒有收據。')+'<br>把收據照片傳給 Claude 說「記帳」，就會出現在這裡。</div>';return;}
   box.innerHTML='';
   /* 同一家店分好幾次付款：收據各自一筆（卡別、誰刷、西瓜卡稽核照算），列表合併成一張（JSON 的 group 相同） */
   const view=[],grp={};
@@ -484,16 +467,13 @@ async function renderR(){
     if(r.notes)h+='<div class="jx-meta">💡 '+esc(r.notes)+'</div>';
     if(r.err)h+='<div class="jx-meta">⚠️ '+esc(r.err)+'</div>';
     h+='<details><summary>看收據照片</summary><img class="jx-ph" style="border-radius:14px;margin-top:6px" alt="收據照片" src="'+esc(await photoURL(r.photo))+'"></details>';
-    h+='<div class="jx-row"><button class="jx-btn" data-a="re">🔄 重新辨識</button><button class="jx-btn danger" data-a="del">刪除</button>'+(r.payId&&r.total>0?'<span class="jx-meta">✓ 已記入刷卡紀錄</span>':'')+'</div></div>';
+    h+='<div class="jx-row"><button class="jx-btn danger" data-a="del">刪除</button>'+(r.payId&&r.total>0?'<span class="jx-meta">✓ 已記入刷卡紀錄</span>':'')+'</div></div>';
     c.innerHTML=h;
     c.querySelectorAll('[data-f]').forEach(el=>el.onchange=async()=>{const f=el.dataset.f;r[f]=f==='total'?(el.value===''?null:Math.round(+el.value)):el.value;paySync(r);await putRec(r);renderR();});
-    c.querySelector('[data-a="re"]').onclick=async()=>{r.status='analyzing';r.err='';await readReceipt(r,await getBlob(r.photo));};
     armDel(c.querySelector('[data-a="del"]'),async()=>{payDel(r);await delRec(r.id);await delBlob(r.photo);recs=recs.filter(x=>x.id!==r.id);renderR();});
     box.appendChild(c);
   }
 }
-$('inR').onchange=e=>{addReceipts([...e.target.files]);e.target.value='';};
-$('inR2').onchange=e=>{addReceipts([...e.target.files]);e.target.value='';};
 
 /* ===== 啟動 ===== */
 renderDays();
