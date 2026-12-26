@@ -100,7 +100,8 @@
       var tm = read(day + 1)[0];
       h += '<div class="tn-s"><div class="tn-t">今天的行程都走完了</div>' + (tm ? '<div class="tn-k">明天第一站<b>' + esc(tm.lab) + "</b></div><div>" + esc(tm.t) + "</div>" : "") + "</div>";
     }
-    h += '<div class="tn-f"><button type="button" data-act="day">📋 今天完整行程</button><a href="map.html' + (/[?&]guest=1/.test(location.search) ? "?guest=1" : "") + "#D" + day + '">🗺️ 今天地圖</a></div>';
+    h += '<div class="tn-f"><button type="button" data-act="day">📋 今天完整行程</button><a href="map.html' + (/[?&]guest=1/.test(location.search) ? "?guest=1" : "") + "#D" + day + '">🗺️ 今天地圖</a></div>' +
+      (document.getElementById("guide-sos") ? '<div class="tn-f"><button type="button" data-guide="sos">📞 急用聯絡・日文地址</button></div>' : "");
     box.innerHTML = h;
   }
   draw();
