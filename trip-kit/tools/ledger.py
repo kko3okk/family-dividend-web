@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""旅途記帳：一次處理一批收據（1 筆或 20 筆都一樣），省掉逐筆寫 JSON、算列號、對格式。
+"""旅途記帳：買完傳一張就記一筆，一次多張也同樣處理，省掉逐筆寫 JSON、算列號、對格式。
 
 流程（先用 Sheets get_values 讀「消費紀錄!A:P」存檔，當 --log）：
   1. add  <趟> --log log.json --in new.json      檢查、去重、補欄位；印出要寫進試算表的 range 和 values
   2. 照印出的內容呼叫一次 Sheets update_values（J 欄是 null＝跳過，不會蓋掉 NT$ 公式）
      不要用 append_values：NT$ 公式讓 1000 列都算有資料，會寫到第 1001 列。
-  3. 重讀試算表存檔，跑 sync_sheet.py --dry-run，顯示「沒有差異」再推
+  3. updatedRange 對就推，回覆貼「回覆」那行；sync_sheet.py --dry-run 留到「今天對帳」
 
 其他：
   set   <趟> --log log.json --id ID 欄位=值 …    改一筆（total=+300 是累加；扭蛋、夾娃娃用這個）
@@ -76,6 +76,13 @@ def pending(r):
     if r.get('card') == 'S' and not r.get('suica'):
         p.append('哪張西瓜卡')
     return p
+
+
+def reply(r, fx):
+    w = {'me': '我', 'wife': '老婆', 'both': '共同'}.get(r.get('who'))
+    p = pending(r)
+    return (f"✓ {r.get('store_zh') or r.get('store')} ¥{r['total']:,}（約 NT${round(r['total'] / fx):,}）" +
+            ''.join('｜' + x for x in (w, CARD_N.get(r.get('card'), r.get('card'))) if x) + (f"　❓{'、'.join(p)}？" if p else ''))
 
 
 def out_rows(rows, first):
@@ -154,7 +161,13 @@ def cmd_add(a, c, data):
     if rows:
         save(f'{a.folder}/journal-data.json', data)
         out_rows(rows, max(i for i, r in enumerate(log) if r and r[0]) + 2)
-        print(f"\n這批 {len(rows)} 筆，合計 ¥{sum(r[8] for r in rows):,}")
+        fx = data.get('fx') or 4.65
+        print('\n回覆：')
+        for r, _ in fresh:
+            print(reply(r, fx))
+        for d in dict.fromkeys(r['day'] for r, _ in fresh):
+            t = sum(r['total'] for r in data['receipts'] if r['day'] == d)
+            print(f'{d} 累計 ¥{t:,}（約 NT${round(t / fx):,}）')
 
 
 def cmd_set(a, c, data):
