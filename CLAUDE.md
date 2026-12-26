@@ -80,7 +80,7 @@
 
 - 「家」分頁的五張卡（候選社區、3 房成交走勢、在售物件、周邊行情、檢查紀錄），畫面在 `housing.js`，資料在**私有庫** `family-dividend-data/housing.json`（成交價、目標價只放私有庫，這裡不要寫數字）。`window.Home` 就是 `housing.js`。
 - 資料由 Claude 排程任務「房市實價登錄追蹤（內政部原始檔）」每月 2、12、22 日 18:51 更新：用 Mac mini 的 Chrome 在內政部網站同源讀實價登錄原始檔，加上 591／樂居在售物件，改 `housing.json`（每次要更新 `updated_at`，排程紅綠燈靠它）並同步寫 Google 試算表「台中中科周邊購屋時機研究」的「實價追蹤紀錄」分頁。
-- **找房地圖（12/27）**：頁面 `housemap/index.html`（入口是家分頁「找房地圖」卡片），成交讀**私有庫** `housemap.json`，預算和候選社區讀 `housing.json`，這裡不寫任何價格；底圖 `housemap/base.json` 是 OpenStreetMap 路網（ODbL，要保留出處）。同一個排程任務更新，程式和步驟在私有庫 `housemap/README.md`。搜尋一句話用規則解析，不接 AI。收藏只存在各手機（localStorage `hmFav`）。改 `base.json` 時兩個庫都要換，並更新頁面裡的 `?v=`。
+- **找房地圖（12/27）**：頁面 `housemap/index.html`（入口是家分頁「找房地圖」卡片），成交讀**私有庫** `housemap.json`，預算和候選社區讀 `housing.json`，這裡不寫任何價格；底圖 `housemap/base.json` 是 OpenStreetMap 路網（ODbL，要保留出處）。同一個排程任務更新，程式和步驟在私有庫 `housemap/README.md`。搜尋一句話用規則解析，不接 AI。手機上：篩選是地圖上方一排按鈕＋底部抽屜、社區資料是底部小卡（往上拉看全部）、單指捲頁面兩指移地圖（全螢幕時單指可移）；篩選條件存各手機 `hmF`（只存跟預設不同的）。**想看／不考慮**兩人分開記（`localStorage.person`），由網頁直接寫私有庫 `housemap-marks.json`，最後改的為準；自己標不考慮的只在自己手機隱藏，對方看得到標記。「新」標記看成交第 9 欄是否等於 `last_new`。改 `base.json` 時兩個庫都要換，並更新頁面裡的 `?v=`。
 - 候選社區有增減時改 `housing.json` 的 `communities`（id／name／target／rank…）和排程任務的追蹤清單。結構有改才改 `housing.js`，並更新 `index.html` 的 `?v=`、`APP_VERSION` 和 `version.json`。
 
 ## 主動池出場判定
