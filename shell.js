@@ -1,5 +1,5 @@
 /* ═══ 家的旅程 · 外殼（2026-12-27 Chang：照喜歡的那個家庭 app 的排版）═══
-   上方膠囊：今天｜自選｜家。「家」＝入口頁；中間那格每支手機自己選（設定 → 中間的分頁，localStorage midTab）。
+   上方兩格：今天｜家。「家」＝入口頁，財務、健康、旅遊等功能頁都在它底下，標題前有返回箭頭。
    底部輸入框只做本機搜尋（頁面、卡片），其他內容帶去 Claude App，網站不接 AI、不用金鑰。
    切換分頁仍走 Health.setMode；換人仍走 #traveler（舊導覽列藏起來但保留，其他程式還在用）。 */
 (function(){
@@ -26,24 +26,23 @@ const I = {
 };
 const PAGE = { today: "今天", hub: "家", fin: "財務", health: "健康", home: "買房", tcg: "收藏", travel: "旅遊" };
 const cur = () => ["today", "hub", "health", "travel", "home", "tcg"].find(m => B.classList.contains("mode-" + m)) || "fin";
-const mid = () => { let m = ""; try { m = localStorage.getItem("midTab"); } catch(e){} return PAGE[m] && m !== "today" && m !== "hub" ? m : "fin"; };
 const txt = id => { const e = $(id), t = e ? e.textContent.trim() : ""; return t === "–" ? "" : t; };
 const go = (m, card) => { window.Health.setMode(m, true); if (card) setTimeout(() => window.Layout.open(card), 60); };
 
 /* ── 上方 ── */
 const top = document.createElement("header"); top.className = "sh-top"; top.id = "shTop";
-top.innerHTML = `<nav class="sh-pill sh-tabs" aria-label="分頁"><button data-m="today">今天</button><button data-m="mid"></button><button data-m="hub">家</button></nav>
+top.innerHTML = `<nav class="sh-pill sh-tabs" aria-label="分頁"><button data-m="today">今天</button><button data-m="hub">家</button></nav>
 <div class="sh-pill sh-tools"><button id="shSet" aria-label="設定">${L('<path d="M5 7h9M18 7h1M5 17h1M10 17h9"/><circle cx="16" cy="7" r="2.200"/><circle cx="8" cy="17" r="2.200"/>')}</button><button id="shWho"></button></div>`;
-const page = document.createElement("div"); page.className = "sh-page"; page.innerHTML = `<h1></h1><button type="button">＋ 記一筆</button>`;
+const page = document.createElement("div"); page.className = "sh-page"; page.innerHTML = `<button type="button" class="sh-back" aria-label="回到家">${L('<path d="M15 5l-7 7 7 7"/>')}</button><h1></h1><button type="button" class="sh-add">＋ 記一筆</button>`;
 const nav = $("gnav"); nav.parentNode.insertBefore(top, nav); nav.parentNode.insertBefore(page, nav);
-page.querySelector("button").onclick = () => $("addBtn").click();
+page.querySelector(".sh-back").onclick = () => go("hub");
+page.querySelector(".sh-add").onclick = () => $("addBtn").click();
 const tip = document.createElement("div"); tip.className = "sh-tip"; tip.setAttribute("role", "status"); B.appendChild(tip); let tipT = null;
 function tell(s){ tip.textContent = s; tip.classList.add("on"); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove("on"), 1900); }
 function who(){ return (typeof person !== "undefined" && person) || "chang"; }
 function sync(){
-  const m = cur(), mb = top.querySelector('[data-m="mid"]'), show = m === "today" || m === "hub" ? mid() : m;
-  mb.textContent = PAGE[show]; mb.dataset.to = show;
-  top.querySelectorAll(".sh-tabs button").forEach(b => { const on = b === mb ? b.dataset.to === m : b.dataset.m === m; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", "page"); else b.removeAttribute("aria-current"); });
+  const m = cur(), at = m === "today" ? "today" : "hub";   // 各功能頁都算在「家」底下
+  top.querySelectorAll(".sh-tabs button").forEach(b => { const on = b.dataset.m === at; b.classList.toggle("on", on); if (on) b.setAttribute("aria-current", m === at ? "page" : "true"); else b.removeAttribute("aria-current"); });
   const w = who() === "wife";
   $("shWho").innerHTML = `<span class="sh-av${w ? " wife" : ""}">${w ? "妻" : "C"}</span>`;
   $("shWho").setAttribute("aria-label", w ? "現在是老婆，點一下換成 Chang" : "現在是 Chang，點一下換成老婆");
@@ -54,7 +53,7 @@ top.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.id === "shSet"){ window.Settings.open(); return; }
   if (b.id === "shWho"){ const d = document.querySelector(`#traveler [data-p="${who() === "wife" ? "chang" : "wife"}"]`); if (d) d.click(); setTimeout(() => { sync(); hubData(); tell(who() === "wife" ? "現在看的是老婆的資料" : "現在看的是 Chang 的資料"); }, 60); return; }
-  go(b.dataset.to || b.dataset.m);
+  go(b.dataset.m);
 });
 
 /* ── 家：入口頁 ── */
@@ -133,7 +132,7 @@ let t = null; const later = () => { clearTimeout(t); t = setTimeout(hubData, 200
 ["famDiv", "trCount", "mFill", "todoBox", "holdBody", "hRows", "cardsApp", "tNextBox"].forEach(id => { const e = $(id); if (e) new MutationObserver(later).observe(e, { childList: true, subtree: true, characterData: true, attributes: id === "mFill" }); });
 new MutationObserver(sync).observe(B, { attributes: true, attributeFilter: ["class"] });
 const navh = () => document.documentElement.style.setProperty("--navh", top.offsetHeight + "px"); navh(); addEventListener("resize", navh); setTimeout(navh, 400);
-window.Shell = { sync, pages: PAGE, mid };
+window.Shell = { sync, pages: PAGE };
 
 /* ── 手機的「返回」：先關滑出視窗／設定，再回上一頁，不會直接離開網站 ── */
 const want = () => ({ m: cur(), o: B.classList.contains("ly-sheet-open") ? "sheet" : B.classList.contains("set-open") ? "set" : "" });

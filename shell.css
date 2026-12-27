@@ -2,18 +2,21 @@
 .gnav,.tabbar,.fab,.gprog,#tdCard{display:none!important}
 .sh-top{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 10px;padding:max(10px,env(safe-area-inset-top)) 0 6px}
 .sh-pill{display:flex;align-items:center;padding:3px;border-radius:999px;background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);box-shadow:0 2px 14px rgba(80,50,40,.09),inset 0 0 0 1px rgba(255,255,255,.7)}
-.sh-tabs button{border:0;background:none;font:500 15px/1 var(--font-round);color:#55545a;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.sh-tabs button{min-width:78px;border:0;background:none;font:500 15px/1 var(--font-round);color:#55545a;min-height:44px;padding:0 18px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .sh-tabs button.on{background:#19191c;color:#fff}
 .sh-tools button{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;border-radius:999px;color:#2a2a2e;cursor:pointer}
 .sh-tools svg{width:19px;height:19px}
 .sh-av{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;font:600 12px/1 var(--font-round);color:#14202e;background:#74aef2;flex:none}
 .sh-av.wife{background:#f2a384;color:#33170b}
 .sh-av.s{width:20px;height:20px;font-size:10px}
-.sh-page{display:none;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 8px;min-height:44px}
+.sh-page{display:none;align-items:center;gap:4px;margin:0 4px 8px -8px;min-height:44px}
+.sh-page h1{flex:1}
+.sh-back{border:0;background:none;width:44px;height:44px;display:grid;place-items:center;color:var(--ink);cursor:pointer;border-radius:50%}
+.sh-back svg{width:22px;height:22px}
 .sh-page h1{margin:0;font:500 24px/1.2 var(--font-round);color:var(--ink)}
-.sh-page button{border:0;background:var(--chang);color:#fff;font:500 15px/1 var(--font-round);min-height:44px;padding:0 15px;border-radius:999px;cursor:pointer}
+.sh-add{border:0;background:var(--chang);color:#fff;font:500 15px/1 var(--font-round);min-height:44px;padding:0 15px;border-radius:999px;cursor:pointer}
 body:not(.mode-today):not(.mode-hub) .sh-page{display:flex}
-body.mode-health .sh-page button,body.mode-travel .sh-page button,body.mode-home .sh-page button,body.mode-tcg .sh-page button{display:none}
+body:is(.mode-health,.mode-travel,.mode-home,.mode-tcg) .sh-add{display:none}
 
 /* 入口頁「家」 */
 .hub{display:none}

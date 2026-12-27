@@ -66,8 +66,6 @@ function refresh(){
   if (syncV){ syncV.textContent = !t ? "未設定" : conn && !conn.ok ? "連線失敗" : "已連線";
     syncV.className = "sp-v " + (!t ? "warn" : conn && !conn.ok ? "warn" : "ok"); }
   setText("spStartV", TAB[startTab()] || "記住上次");
-  { const m = window.Shell ? window.Shell.mid() : "fin"; setText("spThemeV", TAB[m]);
-    page.querySelectorAll("#spMid .sp-row").forEach(b => b.classList.toggle("on", b.dataset.mid === m)); }
   setText("spVerV", "v" + APP_VERSION);
   const sw = $("spSnd"); if (sw) sw.setAttribute("aria-checked", (typeof Snd !== "undefined" && Snd.on) ? "true" : "false");
 
@@ -159,8 +157,6 @@ page.addEventListener("click", async e => {
   if (who){ const d = document.querySelector(`#traveler div[data-p="${who.dataset.p}"]`); if (d) d.click(); refresh(); return; }
   const st = t.closest("#spStartList button");
   if (st){ try { localStorage.setItem(LS_START, st.dataset.t); } catch(e){} refresh(); setTimeout(back, 220); return; }
-  const mb = t.closest("#spMid [data-mid]");
-  if (mb){ try { localStorage.setItem("midTab", mb.dataset.mid); } catch(e){} window.Shell.sync(); refresh(); try { Snd.fx("tap"); } catch(e){} return; }
   if (t.closest("#spSnd")){ if (typeof Snd !== "undefined") Snd.toggle(); setTimeout(refresh, 60); return; }
   if (t.closest("#tokenSave")){ saveToken(); return; }
   if (t.closest("#spTest")){ test(); return; }
