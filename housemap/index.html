@@ -85,6 +85,7 @@ canvas{touch-action:pan-y}#mw.pin canvas{touch-action:none}#mw{position:sticky;t
 <div class="f" id="gr"><span>房數</span><div class="row" id="fr"></div></div>
 <div class="f" id="ga"><span>屋齡</span><div class="row" id="fa"></div></div>
 <div class="f" id="go2"><span>其他</span><div class="row" id="fo"></div></div>
+<div class="f" id="gz"><span>蛋黃區、蛋白區</span><div class="row" id="fz"></div><div class="row" id="fq" style="margin-top:8px"></div><p class="s" id="zx" style="margin-top:8px"></p></div>
 <button class="b f" id="rst" type="button">回到預設條件</button>
 </div>
 <div id="mw"><div class="bar" id="bar"></div><div id="mapbox"><canvas id="cv" tabindex="0" role="img" aria-label="社區成交地圖，下方清單有相同內容"></canvas><div id="cnt"></div>
@@ -104,7 +105,7 @@ canvas{touch-action:pan-y}#mw.pin canvas{touch-action:none}#mw{position:sticky;t
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:var(--soft)}tr.off td{opacity:.5}
 a{color:var(--violet);font-weight:600}
 main>section~section{margin-top:44px}
-.lh{display:flex;align-items:center;justify-content:space-between;gap:10px}.lh h2{flex:1;font-size:20px}.lh select{flex:none}#ls{list-style:none;margin:10px 0 14px;padding:0}
+.zt{display:inline-block;font-style:normal;font-size:13px;font-weight:800;line-height:1.5;border-radius:7px;padding:0 7px;margin-left:7px;vertical-align:2px;color:#14345e}.z0{background:#ffd54a}.z1{background:#fff;box-shadow:inset 0 0 0 1.5px var(--line)}.z2{background:#f0c3a8}.z-1{background:none;color:var(--soft);font-weight:400}#lt b{display:inline-block;width:12px;height:12px;border-radius:3px;margin:0 3px 0 8px;vertical-align:-1px}.lh{display:flex;align-items:center;justify-content:space-between;gap:10px}.lh h2{flex:1;font-size:20px}.lh select{flex:none}#ls{list-style:none;margin:10px 0 14px;padding:0}
 #ls li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;margin:0 -8px;padding:0 0 0 8px;transition:background .22s cubic-bezier(.22,1,.36,1)}
 #ls li.hot{background:var(--mist)}#ls .no{flex:none;min-width:28px;height:28px;border-radius:14px;padding:0 5px;background:var(--night);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}#ls li.hot .no{background:var(--violet)}
 #ls .rd{grid-column:1/-1;font-size:15px;color:var(--ink)}details.s summary{min-height:44px;padding:9px 0;cursor:pointer}
@@ -136,12 +137,23 @@ let RD=[],RN={};
 // 路名：roads.json 每筆 [路名, 等級 0–4, [[x,y,dx,dy…]…]]
 const RE=/^(.+?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?)/,ds=(p,a,b)=>{const X=b[0]-a[0],Y=b[1]-a[1],L=X*X+Y*Y,t=L?Math.max(0,Math.min(1,((p[0]-a[0])*X+(p[1]-a[1])*Y)/L)):0;return Math.hypot(p[0]-a[0]-t*X,p[1]-a[1]-t*Y)};
 function roads(j){RD=j.map(([n,k,l])=>{let b=[1e9,1e9,-1e9,-1e9];l=l.map(q=>{let x=0,y=0;const o=[];for(let i=0;i<q.length;i+=2){x+=q[i];y+=q[i+1];const X=x*.915;o.push([X,y]);b=[Math.min(b[0],X),Math.min(b[1],y),Math.max(b[2],X),Math.max(b[3],y)]}return o});return RN[n]={n,k,l,b}}).sort((a,b)=>b.k-a.k)}
+// 蛋黃／蛋白／蛋殼：沒有官方劃分，用成交單價推算。每個位置看附近約 500 公尺的社區，取加權中位單價（屋齡先換算成同樣 5 年）。
+// a＝三區一起比：最貴地段（第 90 百分位）的 85% 以上／60–85%／60% 以下；d＝各區自己比：同一區裡前、中、後三分之一。這裡只寫比例，不寫價格
+const ZN=['蛋黃','蛋白','蛋殼'],ZC=[[255,205,60,.5],[236,246,253,.3],[214,130,92,.36]];let ZS=[],ZT={},ZB={};
+const zv=(x,y)=>{let w=0,n=0,b=1e9,d='';const g=[];for(const q of ZS){const r=Math.hypot(q.x-x,q.y-y);if(r<b){b=r;d=q.d}if(r>1100)continue;const k=q.n*Math.exp(-((r/450)**2)/2);g.push([q.v,k]);w+=k}if(w<3)return null;for(const[v,k]of g){n+=k;if(n>=w/2)return{v,d}}};
+const zr=(q,m)=>{if(!q)return -1;const t=m=='a'?ZT.a:ZT[q.d];return q.v>=t[0]?0:q.v>=t[1]?1:2},zt=h=>h.zq===undefined?-1:zr(h.zq,F.zm||'a');
+function zones(){const pc=(a,p)=>a[Math.min(a.length-1,Math.floor(a.length*p))];ZB={};ZS=H.filter(h=>h.pr<3).map(h=>({x:h.x*.915,y:h.y,d:h.d,n:Math.min(8,h.t.length),v:med(h.t.map(t=>t[6]/t[5]*Math.exp(.0158*(h.age-5))))})).sort((a,b)=>a.v-b.v);
+ H.forEach(h=>h.zq=zv(h.x*.915,h.y));const all=H.filter(h=>h.zq).map(h=>h.zq.v).sort((a,b)=>a-b),t=pc(all,.9);ZT={a:[t*.85,t*.6]};for(const d of DS){const a=H.filter(h=>h.zq&&h.d==d).map(h=>h.zq.v).sort((x,y)=>x-y);ZT[d]=[pc(a,2/3),pc(a,1/3)]}}
+// 底色先畫成小圖（一格約 80 公尺），地圖移動時只要貼上去
+function zmap(m){if(ZB[m])return ZB[m];const S=72,x0=1200,y0=-900,w=236,h=196,e=document.createElement('canvas');e.width=w;e.height=h;const g=e.getContext('2d'),I=g.createImageData(w,h);
+ ZB.g=ZB.g||Array.from({length:w*h},(_,i)=>zv(x0+(i%w+.5)*S,y0+((i/w|0)+.5)*S));ZB.g.forEach((q,i)=>{const z=zr(q,m);if(z<0)return;const c=ZC[z];I.data.set([c[0],c[1],c[2],c[3]*255],i*4)});g.putImageData(I,0,0);return ZB[m]={e,x0,y0,w:w*S,h:h*S}}
+const zp=h=>{const z=zt(h);return F.zm?`<i class="zt z${z}">${z<0?'資料少':ZN[z]}</i>`:''};
 // 最近的大路（主要道路，不含自己那條），直線公尺
 const near=h=>{if(h.nr!==undefined||!RD.length)return h.nr;const p=[h.x*.915,h.y];let m=700,r=null;for(const o of RD){if(o.k>3||o.k<1||o.n==h.rd)continue;if(p[0]<o.b[0]-m||p[0]>o.b[2]+m||p[1]<o.b[1]-m||p[1]>o.b[3]+m)continue;for(const l of o.l)for(let i=1;i<l.length;i++){const d=ds(p,l[i-1],l[i]);if(d<m){m=d;r=o.n}}}return h.nr=r?[r,Math.round(m*1.11/10)*10]:null};
 const by=h=>{const n=near(h);return n?`${n[1]<30?'緊鄰':'近'}${n[0]}${n[1]<30?'':` ${n[1]} 公尺`}`:''};
 const prep=()=>H.forEach(h=>{h.rd=(h.a.match(RE)||[])[1]||'';h.nm=h.n||h.a;h.yr=+h.c.slice(0,3)+1911;h.age=Math.max(0,NOW-h.yr-(+h.c.slice(3)-1)/12);h.key=h.k;h.ok=h.d+h.a+h.c});
 const CO=['#d6f6fb','#86cdf0','#7f9ff7','#b18cf7','#f08fd0','#ff7f9c'],CB=[1000,1300,1600,2000,2800];const col=t=>CO[CB.filter(b=>t>=b).length];
-const D0={lo:400,hi:4000,ds:[...DS],rm:[3],age:7,park:true,bl:0,zk:0,fav:false,nw:false,no:false};
+const D0={lo:400,hi:4000,ds:[...DS],rm:[3],age:7,park:true,bl:0,zk:0,fav:false,nw:false,no:false,zm:'a',zs:[]};
 let F={...D0,ds:[...DS]},sel=null,hot=null,show=10,sort='s',res=[],lst=[],fol=true,vw=null,LN=0;
 // 房貸試算：貸 8 成、30 年、2.2%
 const R=.022/12,K=R/(1-(1+R)**-360),monthly=p=>p*1e4*.8*K,fromPay=m=>m/K/.8/1e4;
@@ -152,7 +164,7 @@ const mk=(h,w=me)=>(MK[w+'|'+h.key]||{}).v||0;
 const save=()=>{try{const d={};for(const k in F)if(JSON.stringify(F[k])!=JSON.stringify(D0[k])&&!['nw','no'].includes(k))d[k]=F[k];localStorage.setItem('hmF',JSON.stringify({F:d,sort}))}catch(e){}};
 const isN=t=>LN&&t[8]==LN;
 function hit(t,h,f=F,noPrice){return (!f.nw||isN(t))&&f.rm.includes(t[2])&&(!f.park||t[7]=='F')&&(noPrice||t[6]>=f.lo&&(t[6]<=f.hi||f.hi>=4000))}
-function okH(h,f=F){return f.ds.includes(h.d)&&h.age<=f.age+.0001&&(!f.bl||h.bl<=f.bl)&&(!f.zk||h.zk<=f.zk)&&(!f.fav||WHO.some(w=>mk(h,w)==1))&&(f.no?mk(h)==2:mk(h)!=2)}
+function okH(h,f=F){return f.ds.includes(h.d)&&h.age<=f.age+.0001&&(!f.bl||h.bl<=f.bl)&&(!f.zk||h.zk<=f.zk)&&(!f.fav||WHO.some(w=>mk(h,w)==1))&&(f.no?mk(h)==2:mk(h)!=2)&&(!f.zs.length||f.zs.includes(zt(h)))}
 function search(){res=[];for(const h of H){h.on=0;if(!okH(h))continue;const m=h.t.filter(t=>hit(t,h));if(!m.length)continue;
  h.on=1;h.k=m;h.md=med(m.map(t=>t[6]));h.u=med(m.map(t=>t[6]/t[5]));h.pg=med(m.map(t=>t[5]));
  h.sc=25*(1-(h.md-F.lo)/Math.max(1,F.hi-F.lo))+40*Math.max(0,Math.min(1,1-(h.zk-3)/5))+20*Math.max(0,1-h.bl/3)+15*Math.min(1,m.length/8);h.sc*=.4+.6*m.length/h.t.filter(t=>hit(t,h,F,1)).length;res.push(h)}
@@ -169,14 +181,17 @@ function ui(){
  chips('fr',[2,3,4].map(r=>[r+' 房',r]),v=>F.rm.includes(v),v=>F.rm=tog(F.rm,v));
  chips('fa',[['3 年內',3],['7 年內',7],['10 年內',10],['不限',99]],v=>F.age==v,v=>F.age=v);
  chips('fo',[['平面車位','p'],['藍線 1 km 內','b'],['中科 5 km 內','z'],['只看想看的','f'],['看不考慮的','n']],v=>({p:F.park,b:F.bl,z:F.zk,f:F.fav,n:F.no})[v],v=>{if(v=='p')F.park=!F.park;if(v=='b')F.bl=F.bl?0:1;if(v=='z')F.zk=F.zk?0:5;if(v=='f'){F.fav=!F.fav;F.no=false}if(v=='n'){F.no=!F.no;F.fav=false}});
+ chips('fz',[['三區一起比','a'],['各區自己比','d'],['不顯示','']],v=>F.zm==v,v=>{F.zm=v;if(!v)F.zs=[]});
+ $('fq').hidden=!F.zm;chips('fq',ZN.map((n,i)=>['只看'+n,i]),v=>F.zs.includes(v),v=>F.zs=F.zs.includes(v)?F.zs.filter(x=>x!=v):[...F.zs,v]);
+ $('zx').textContent=F.zm?`沒有官方劃分，這是用成交單價推算的：看每個位置附近約 500 公尺的行情，屋齡先換算成一樣。${F.zm=='a'?'以三區最貴的地段為準，單價到它的 85% 以上是蛋黃，60% 到 85% 是蛋白，60% 以下是蛋殼。':'在同一個行政區裡，單價前三分之一是蛋黃，中間是蛋白，後三分之一是蛋殼。'}沒有底色的地方是成交太少。只反映價格，不代表生活機能。`:'';leg();
  const o=[F.park&&'平車',F.bl&&'近藍線',F.zk&&`中科 ${F.zk} km`,F.fav&&'想看',F.no&&'不考慮'].filter(Boolean);
- $('bar').innerHTML=[[`${nf(F.lo)}–${nf(F.hi)} 萬`,'bud',F.lo!=D0.lo||F.hi!=D0.hi],[F.rm.join('、')+' 房','gr',F.rm.join()!=D0.rm.join()],[F.age<99?F.age+' 年內':'屋齡不限','ga',F.age!=D0.age],[F.ds.length==3?'三區':F.ds.map(d=>d.slice(0,2)).join('、'),'gd',F.ds.length<3],[o.join('・')||'其他','go2',F.bl||F.zk||F.fav||F.no||!F.park]].map(x=>`<button type="button" class="b ${x[2]?'on':''}" data-g="${x[1]}">${x[0]} ▾</button>`).join('');
+ $('bar').innerHTML=[[`${nf(F.lo)}–${nf(F.hi)} 萬`,'bud',F.lo!=D0.lo||F.hi!=D0.hi],[F.rm.join('、')+' 房','gr',F.rm.join()!=D0.rm.join()],[F.age<99?F.age+' 年內':'屋齡不限','ga',F.age!=D0.age],[F.ds.length==3?'三區':F.ds.map(d=>d.slice(0,2)).join('、'),'gd',F.ds.length<3],[o.join('・')||'其他','go2',F.bl||F.zk||F.fav||F.no||!F.park],[F.zs.length?F.zs.map(i=>ZN[i]).join('、'):F.zm?(F.zm=='a'?'蛋黃：三區比':'蛋黃：各區比'):'蛋黃蛋白','gz',F.zs.length]].map(x=>`<button type="button" class="b ${x[2]?'on':''}" data-g="${x[1]}">${x[0]} ▾</button>`).join('');
  const n=res.reduce((s,h)=>s+h.k.length,0);$('cnt').textContent=`${res.length} 個社區・${n} 筆成交`;$('bn').textContent=`${res.length} 個社區符合`;list();stats();detail();dirty()}
 function list(){
  lst=fol?res.filter(seen):res;H.forEach(h=>h.no=0);lst.slice(0,show).forEach((h,i)=>h.no=i+1);const out=res.length-lst.length;
  $('lh').textContent=!res.length?'沒有符合的成交，放寬預算或屋齡試試':!lst.length?'這個範圍沒有符合的社區':out?`地圖範圍內 ${lst.length} 個社區`:`${lst.length} 個社區有符合的成交`;
  $('fol').setAttribute('aria-pressed',fol);$('all').hidden=!out;$('all').textContent=`範圍外還有 ${out} 個，看全部`;if(hot&&!hot.no)hot=null;
- $('ls').innerHTML=lst.slice(0,show).map(h=>`<li class="${h===(sel||hot)?'hot':''}"><span class="no" aria-hidden="true">${h.no}</span><button class="g" data-k="${h.i}"><strong>${esc(h.nm)}${h.k.some(isN)?'<i class="nt">新</i>':''}</strong><em>${nf(h.md)} 萬</em><span class="rd">${h.n?esc(h.a)+'，':''}${by(h)}</span><small>${h.d}・${h.yr} 年・${h.f} 樓<br>中科 ${h.zk} km・藍線 ${h.bl} km</small><small>${h.k.length} 筆・${h.pg.toFixed(0)} 坪</small>${h.k.filter(isN).slice(0,3).map(t=>`<small class="nd">${dt(t[0])} 成交 ${t[1]} 樓・${t[5]} 坪・${nf(t[6])} 萬</small>`).join('')}${other(h)}</button>${star(h)}</li>`).join('');
+ $('ls').innerHTML=lst.slice(0,show).map(h=>`<li class="${h===(sel||hot)?'hot':''}"><span class="no" aria-hidden="true">${h.no}</span><button class="g" data-k="${h.i}"><strong>${esc(h.nm)}${zp(h)}${h.k.some(isN)?'<i class="nt">新</i>':''}</strong><em>${nf(h.md)} 萬</em><span class="rd">${h.n?esc(h.a)+'，':''}${by(h)}</span><small>${h.d}・${h.yr} 年・${h.f} 樓<br>中科 ${h.zk} km・藍線 ${h.bl} km</small><small>${h.k.length} 筆・${h.pg.toFixed(0)} 坪</small>${h.k.filter(isN).slice(0,3).map(t=>`<small class="nd">${dt(t[0])} 成交 ${t[1]} 樓・${t[5]} 坪・${nf(t[6])} 萬</small>`).join('')}${other(h)}</button>${star(h)}</li>`).join('');
  const nn=[];H.forEach(h=>{if(okH(h))h.t.forEach(t=>isN(t)&&hit(t,h)&&nn.push(t))});$('nw').hidden=!nn.length&&!F.nw;$('nwt').textContent=`${Math.floor(LN/100)%100}/${LN%100} 更新多了 ${nn.length} 筆符合條件的成交`;$('nwb').textContent=F.nw?'看全部':'只看新的';$('more').hidden=lst.length<=show}
 const star=h=>`<button class="star" data-s="${h.i}" aria-pressed="${mk(h)==1}" aria-label="想看 ${esc(h.nm)}">${mk(h)==1?'★':'☆'}</button>`;
 const ot=()=>me=='chang'?'wife':'chang',other=h=>mk(h,ot())?`<small class="nd">${NM[ot()]}：${mk(h,ot())==1?'想看':'不考慮'}</small>`:'';
@@ -190,7 +205,7 @@ const dt=d=>`${Math.floor(d/100)+1911}/${d%100}`;
 function detail(){const h=sel;if(!h){$('det').innerHTML='';$('det').classList.remove('up');return}
  const up=$('det').classList.contains('up'),pos=$('det').scrollTop;
  const T=[...h.t].sort((a,b)=>b[0]-a[0]),ok=okH(h),all=h.t.filter(t=>t[2]==3),b=all.length?all:h.t,q=h.info,g='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台中市'+h.d+(h.m=='wq'?h.n:h.a));
- $('det').innerHTML=`<div class="hd"><button id="grab" type="button" aria-expanded="${up}">${up?'收起':'往上拉看每筆成交'}</button><button class="x" id="cx" type="button" aria-label="關閉">✕</button></div><div class="top" style="display:flex;gap:8px;align-items:start"><div style="flex:1"><h2>${esc(h.nm)}</h2><p style="font-weight:600">${h.d}${esc(h.a)}</p><p class="s">${by(h)?by(h)+'・':''}${h.yr} 年 ${+h.c.slice(3)} 月完工・${h.f} 層${h.pr>1?'・約略位置':''}</p></div>${star(h)}</div>
+ $('det').innerHTML=`<div class="hd"><button id="grab" type="button" aria-expanded="${up}">${up?'收起':'往上拉看每筆成交'}</button><button class="x" id="cx" type="button" aria-label="關閉">✕</button></div><div class="top" style="display:flex;gap:8px;align-items:start"><div style="flex:1"><h2>${esc(h.nm)}${zp(h)}</h2><p style="font-weight:600">${h.d}${esc(h.a)}</p><p class="s">${by(h)?by(h)+'・':''}${h.yr} 年 ${+h.c.slice(3)} 月完工・${h.f} 層${h.pr>1?'・約略位置':''}</p></div>${star(h)}</div>
  <div class="kv"><div><span class="s">${all.length?'三房':'成交'}中位總價</span><b>${nf(med(b.map(t=>t[6])))} 萬</b></div><div><span class="s">每坪（含車位）</span><b>${med(b.map(t=>t[6]/t[5])).toFixed(1)} 萬</b></div><div><span class="s">離中科</span><b>${h.zk} km</b></div><div><span class="s">離藍線</span><b>${h.bl} km</b></div></div>
  <div class="row" style="margin-bottom:10px"><button class="b" type="button" data-m="1" aria-pressed="${mk(h)==1}">想看</button><button class="b" type="button" data-m="2" aria-pressed="${mk(h)==2}">不考慮</button>${other(h)}</div>
  ${q?`<div class="memo"><b>你的候選社區</b>，${q.households} 戶，${esc(q.builder)}，目標 ${nf(q.target)} 萬。${esc(q.note)}。${esc(q.commute)}，${esc(q.noise)}。<br>${esc(q.list.date)} 在售：591 有 ${q.list.n591??'查無'} 筆，${esc(q.list.range||'')}。</div>`:''}
@@ -252,6 +267,7 @@ const clip=(a,b)=>{let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1];for(const[p,q]o
 function draw(){if(!W||!M)return;if(!calm.matches&&Math.abs(tT-V.t)>.5){V.t+=(tT-V.t)*.2;dirty()}else V.t=tT;
  sr=Math.sin(V.r);cr=Math.cos(V.r);st=Math.sin(V.t*Z);ct=Math.cos(V.t*Z);
  c.setTransform(cv.width/W,0,0,cv.width/W,0,0);c.fillStyle='#123566';c.fillRect(0,0,W,HH);c.lineJoin=c.lineCap='round';
+ if(F.zm&&ZS.length){const z=zmap(F.zm),q=V.s;c.save();c.transform(cr*q,-sr*q*ct,-sr*q,-cr*q*ct,W/2-(V.x*cr-V.y*sr)*q,HH/2+(V.x*sr+V.y*cr)*q*ct);c.imageSmoothingQuality='high';c.drawImage(z.e,z.x0,z.y0,z.w,z.h);c.restore()}
  const k=Math.max(1,Math.min(3,V.s*14));
  M.ad.forEach(a=>line(a[1],1.2,'#6f93c4',[3,5]));
  const cur=sel||hot,on=RD.length?road(k,cur&&cur.rd,cur):(line(M.se,k,'#27548d'),line(M.pr,k*1.4,'#33659f'),line(M.tr,k*1.6,'#3f73ae'),[]);line(M.ra,1.2,'#5d7ca6',[6,4]);line(M.mw,k*1.9,'#4d7fb8');
@@ -296,7 +312,7 @@ addEventListener('keydown',e=>{if(e.key=='Escape'){if(full())$('bf').click();els
 $('b3').onclick=()=>{stop();tT=tT?0:58;$('b3').setAttribute('aria-pressed',!!tT);$('br').hidden=!tT;if(tT){V.r=.35}else V.r=0;leg();dirty();moved()};
 $('bi').onclick=()=>{zoom(1.45);moved()};$('bo').onclick=()=>{zoom(.69);moved()};$('bh').onclick=$('all').onclick=()=>{if(sel){sel=null;detail()}home()};$('br').onclick=()=>{stop();V.r+=Math.PI/6;dirty();moved()};
 $('fol').onclick=()=>{fol=!fol;show=10;list();mark2();dirty()};
-const leg=()=>{$('lg').innerHTML=CO.map((x,i)=>`<span><i style="background:${x}"></i>${i?nf(CB[i-1])+'+':'<1,000'}</span>`).join('');$('lt').textContent=tT?'樓高照總樓層，亮燈的是成交過的樓層。兩指可縮放、旋轉。':'顏色是總價（萬），數字是清單編號'};leg();
+const leg=()=>{$('lg').innerHTML=CO.map((x,i)=>`<span><i style="background:${x}"></i>${i?nf(CB[i-1])+'+':'<1,000'}</span>`).join('');if(F.zm){$('lt').innerHTML='圓點是總價（萬），底色'+ZN.map((n,i)=>`<b style="background:${['#ffd54a','#dcebf5','#d6825c'][i]}"></b>${n}`).join('');return}$('lt').textContent=tT?'樓高照總樓層，亮燈的是成交過的樓層。兩指可縮放、旋轉。':'顏色是總價（萬），數字是清單編號'};leg();
 
 $('r1').oninput=e=>{F.lo=Math.min(+e.target.value,F.hi-50);upd()};$('r2').oninput=e=>{F.hi=Math.max(+e.target.value,F.lo+50);upd()};
 $('payb').onclick=()=>{const v=+$('pay').value.replace(/\D/g,'');if(v>5000){F.hi=Math.max(500,Math.min(4000,Math.floor(fromPay(v)/50)*50));F.lo=Math.min(F.lo,F.hi-50);upd()}};
@@ -325,15 +341,15 @@ function parse(s){s=s.replace(/,|，(?=\d{3})/g,'');const f={},say=[];let m;
  if(m=s.match(/(\d+)\s*年/))f.age=+m[1];else if(/新房|新成屋/.test(s))f.age=3;
  const d=DS.filter(x=>s.includes(x.slice(0,2)));if(/東海/.test(s)&&!d.includes('龍井區'))d.push('龍井區');if(d.length)f.ds=d;
  if(/不要車位|不用車位|不限車位/.test(s))f.park=false;else if(/車位/.test(s))f.park=true;
- if(/藍線|捷運/.test(s))f.bl=1;if(m=s.match(/中科\D{0,3}(\d+(?:\.\d+)?)\s*(?:km|公里)/i))f.zk=+m[1];else if(/中科/.test(s))f.zk=5.5;return f}
+ if(/藍線|捷運/.test(s))f.bl=1;if(m=s.match(/中科\D{0,3}(\d+(?:\.\d+)?)\s*(?:km|公里)/i))f.zk=+m[1];else if(/中科/.test(s))f.zk=5.5;const z=ZN.map((n,i)=>s.includes(n)?i:-1).filter(i=>i>=0);if(z.length)f.zs=z;return f}
 function apply(f){sel=null;const o={...F};const n=(v,a,b)=>Number.isFinite(+v)&&v!==null&&v!==''?Math.max(a,Math.min(b,+v)):null;let v;
  if((v=n(f.lo,400,3950))!=null)o.lo=v;if((v=n(f.hi,450,4000))!=null)o.hi=v;if(o.lo>=o.hi)o.lo=f.lo!=null&&f.hi==null?(o.hi=4000,o.lo):Math.max(400,o.hi-600);
  if(Array.isArray(f.rm)){const r=f.rm.map(Number).filter(x=>[2,3,4].includes(x));if(r.length)o.rm=r}if(Array.isArray(f.ds)){const d=DS.filter(x=>f.ds.includes(x));if(d.length)o.ds=d}
- if((v=n(f.age,0,99))!=null)o.age=v;if((v=n(f.bl,0,20))!=null)o.bl=v;if((v=n(f.zk,0,30))!=null)o.zk=v;if(typeof f.park=='boolean')o.park=f.park;o.fav=o.nw=o.no=false;F=o;upd();home()}
-const sum=()=>`${F.ds.map(d=>d.slice(0,2)).join('、')}，${nf(F.lo)}–${nf(F.hi)} 萬，${F.rm.join('、')} 房${F.age<99?`，${F.age} 年內`:''}${F.park?'，平面車位':''}${F.bl?`，藍線 ${F.bl} km 內`:''}${F.zk?`，中科 ${F.zk} km 內`:''}：${res.length} 個社區。`;
+ if((v=n(f.age,0,99))!=null)o.age=v;if((v=n(f.bl,0,20))!=null)o.bl=v;if((v=n(f.zk,0,30))!=null)o.zk=v;if(typeof f.park=='boolean')o.park=f.park;if(f.zs){o.zs=f.zs;o.zm=o.ds.length==1?'d':o.zm||'a'}o.fav=o.nw=o.no=false;F=o;upd();home()}
+const sum=()=>`${F.ds.map(d=>d.slice(0,2)).join('、')}，${nf(F.lo)}–${nf(F.hi)} 萬，${F.rm.join('、')} 房${F.age<99?`，${F.age} 年內`:''}${F.park?'，平面車位':''}${F.bl?`，藍線 ${F.bl} km 內`:''}${F.zk?`，中科 ${F.zk} km 內`:''}${F.zs.length?`，${F.zs.map(i=>ZN[i]).join('、')}（${F.zm=='a'?'三區一起比':'各區自己比'}）`:''}：${res.length} 個社區。`;
 $('ask').onsubmit=e=>{e.preventDefault();const s=$('q').value.trim();if(!s)return;const f=parse(s);if(!Object.keys(f).length){$('reply').textContent='看不出條件。試試「沙鹿三房，近藍線，10 年內」。';return}
  if(!/^(再|也|改|那|換|還要|加)/.test(s))F={...D0,ds:[...DS]};apply(f);$('reply').textContent=(res.length?'':'沒有找到。')+sum()};
-$('ex').innerHTML=['沙鹿三房','近藍線、有平面車位','離中科近的新房','西屯兩房 10 年內'].map(x=>`<button type="button" class="b">${x}</button>`).join('');$('ex').onclick=e=>{if(e.target.matches('button')){$('q').value=e.target.textContent;$('ask').requestSubmit()}};
+$('ex').innerHTML=['沙鹿三房','蛋白區三房','近藍線、有平面車位','離中科近的新房'].map(x=>`<button type="button" class="b">${x}</button>`).join('');$('ex').onclick=e=>{if(e.target.matches('button')){$('q').value=e.target.textContent;$('ask').requestSubmit()}};
 if(document.fonts)document.fonts.ready.then(dirty);
 // 載入：成交與候選社區在私有庫，用這支裝置的 Token 讀
 (async()=>{let old=[],sv=null;try{tk=localStorage.getItem('gh_token')||'';me=localStorage.getItem('person')=='wife'?'wife':'chang';MK=JSON.parse(localStorage.getItem('hmMK')||'{}');old=JSON.parse(localStorage.getItem('hmFav')||'[]');sv=JSON.parse(localStorage.getItem('hmF')||'null')}catch(e){}
@@ -342,7 +358,7 @@ if(document.fonts)document.fonts.ready.then(dirty);
   M=b;H=d.homes.filter(h=>h.x!=null);H.forEach((h,i)=>h.i=i);
   if(q){D0.hi=q.budget.max;D0.lo=Math.max(400,Math.round(q.budget.max/100)*50);q.communities.forEach(c=>{const h=H.find(h=>h.m==c.id);if(h){h.n=c.name;h.info={...c,list:c.listings[c.listings.length-1]||{}}}})}
   F={...D0,ds:[...DS],...(sv&&sv.F||{})};if(sv&&sv.sort){sort=sv.sort;$('so').value=sort}LN=d.last_new||0;
-  prep();H.forEach(h=>{const k=me+'|'+h.key;if(old.includes(h.ok)&&!MK[k])MK[k]={v:1,t:1,n:h.nm}});const off=d.homes.length-H.length;$('src').textContent=`成交資料：${d.source}，最新成交 ${dt(d.through)}，${d.updated_at.slice(0,10)} 更新。${off?`另有 ${off} 個新社區查不到位置，沒有列出。`:''}`;upd();home(1);
+  prep();zones();H.forEach(h=>{const k=me+'|'+h.key;if(old.includes(h.ok)&&!MK[k])MK[k]={v:1,t:1,n:h.nm}});const off=d.homes.length-H.length;$('src').textContent=`成交資料：${d.source}，最新成交 ${dt(d.through)}，${d.updated_at.slice(0,10)} 更新。${off?`另有 ${off} 個新社區查不到位置，沒有列出。`:''}`;upd();home(1);
   pull().then(()=>{try{localStorage.setItem('hmMK',JSON.stringify(MK));localStorage.removeItem('hmFav')}catch(e){}search();ui();push()}).catch(e=>note('讀不到你們的標記（'+e.message+'），先用這支手機存的。'))}
  catch(e){$('reply').textContent='資料讀取失敗（'+e.message+'）。請回家的旅程「設定」確認 GitHub Token，或稍後再試。'}})();
 }</script></body></html>
