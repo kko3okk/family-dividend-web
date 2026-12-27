@@ -76,6 +76,7 @@
 - **「今天」**（`#todayApp`，`layout.js` 的 `renderToday()`）：一張清單卡（第一件放大，超過 5 件收起來）＋兩欄小卡（`shell.js` 的 `widgets()`）。多一種事件就在 `renderToday()` 加一段。
 - **其他頁**：重點卡＋兩欄磚塊，點磚塊從底部滑出完整卡片。**新增卡片要加進 `layout.js` 的 `CONF`**，一句摘要寫在 `SUM`。沒有「原本排版」可切換了。
 - **底部輸入框**：只做本機搜尋（頁面、卡片、旅程），其他內容用 `claude.ai/new?q=` 帶去 Claude App。網站不接 AI、不放金鑰。
+- **獨立頁面**：`sim.html`（模擬帳戶）、`collection/`、`fantasy/`、`housemap/` 不在首頁裡，改外觀時要一頁一頁確認（12/27 漏改過 `sim.html`）。`sim.html` 共用 `themes.css`，自己只放排版；帳戶名稱重複時在 `NOTE` 補一句區別。
 - **使用者體驗的底線（12/27 測試後定的）**：主要按鈕至少 42px 高；手機「返回」先關滑出視窗／設定，再回上一頁（`shell.js` 的 `track()`，用 `history.state` 的 `m`／`o`），新增會蓋住畫面的視窗要一起接進去；表單的送出鈕不能被擠出畫面；從旅程頁回來要停在原本那一頁。改版面後用假資料在 390×844 走一次：今天 → 家 → 持股 → 返回、搜尋、換人、記一筆。
 - `gate.js` 固定套 `<html data-theme="f">`；首頁樣式在 `themes.css`（分享頁 `collection/` 也載這支），旅程手帖在 `trip-kit/trip.css` 最後的「外觀」區塊。新增畫面用 CSS 變數（`--glass`、`--card2`、`--ink`、`--mut`、`--chang`…），不要寫死顏色。
 - 插畫 `art/warm/*.svg` 由 `scripts/art_warm.py` 產生（透明底細線稿），只放在入口頁卡片和頁尾。貓的花色、車色目前是假設，改 `CAT`／`CAR` 再重跑。不畫電影、遊戲角色或標誌，也不照抄別的 app 的插圖。

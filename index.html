@@ -1434,7 +1434,7 @@
     .sp-hd{padding-left:max(18px,calc(50% - 280px));padding-right:max(18px,calc(50% - 280px))}
   }
 </style>
-<link rel="stylesheet" href="themes.css?v=2026.12.27-1800">
+<link rel="stylesheet" href="themes.css?v=2026.12.27-1830">
 <script>document.documentElement.classList.add("ly-new")</script>
 <link rel="stylesheet" href="layout.css?v=2026.12.27-1800">
 <link rel="stylesheet" href="shell.css?v=2026.12.27-1800">
@@ -1997,7 +1997,7 @@ function setSndIcon(state){const b=document.getElementById("sndBtn");if(!b)retur
   b.innerHTML=SND_ICON[state==="off"?"off":"on"];b.classList.toggle("dim",state==="pending");b.classList.toggle("on",state==="on");}
 setSndIcon("off");
 const TODO_ICON={"💰": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"7\" rx=\"6.5\" ry=\"2.8\"/><path d=\"M5.5 7v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V7\"/><path d=\"M5.5 12v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5\"/></svg>", "📅": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"4\"/><path d=\"M8 3.5v4M16 3.5v4M4 10.5h16\"/></svg>", "📝": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4h7l4 4v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/><path d=\"M14 4v4h4M8.5 12.5h7M8.5 16h4.5\"/></svg>", "🛒": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 8.5h13l-1.2 10a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8Z\"/><path d=\"M9 8.5V7a3 3 0 0 1 6 0v1.5\"/></svg>"};
-const APP_VERSION="2026.12.27-1800";
+const APP_VERSION="2026.12.27-1830";
 const OWNER="kko3okk", REPO="family-dividend-data", FILE="data.json";
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
 const MILES=[{name:"旅遊站",amt:150000,icon:"🎈"},{name:"房貸站",amt:610000,icon:"🏡"},{name:"退休站",amt:1000000,icon:"🏯"}];
@@ -2516,7 +2516,7 @@ function drawEq(){
   const W=Math.max(280,Math.round(w.getBoundingClientRect().width)),H=W>600?220:170,L=10,R=52,T=14,B=24;
   const vs=S.map(p=>p[1]),mn=Math.min(...vs),mx=Math.max(...vs),pad=(mx-mn)*0.15||1,lo=mn-pad,hi=mx+pad,n=S.length;
   const y=v=>T+(H-T-B)*(1-(v-lo)/(hi-lo)),x=i=>L+(W-L-R)*i/Math.max(1,n-1);
-  const last=S[n-1][1],up=last>=S[0][1],col=up?"#5E8F2B":"#D9534F";
+  const last=S[n-1][1],up=last>=S[0][1],col=up?"#3F8F55":"#C4573A";
   const pts=S.map((p,i)=>`${x(i).toFixed(1)},${y(p[1]).toFixed(1)}`).join(" ");
   const area=`M${x(0).toFixed(1)},${(H-B).toFixed(1)} L${pts.replace(/ /g," L")} L${x(n-1).toFixed(1)},${(H-B).toFixed(1)} Z`;
   const md=d=>(+d.slice(5,7))+"/"+(+d.slice(8,10));
@@ -2588,8 +2588,8 @@ function posCard(p,short){
     const hi=Math.max(p.hi_since||0,px),gain=hi/ec-1,h55=p.exit&&p.exit.h55;
     const L=[
       {k:"a",n:"前 55 日最低收盤",v:p.lo55,on:true,hit:px<p.lo55},
-      {k:"b",n:"賺 20% 後高點回落 15%",v:+(hi*0.85).toFixed(2),on:gain>=0.20,hit:gain>=0.20&&px<=hi*0.85,note:gain<0.20?`持有高點 ${hi} 需達 ${(ec*1.2).toFixed(1)} 才生效`:`持有高點 ${hi}`},
-      {k:"c",n:"曾賺 5% 後近 55 日高回落 18%",v:h55?+(h55*0.82).toFixed(2):null,on:gain>=0.05&&!!h55,hit:gain>=0.05&&!!h55&&px<=h55*0.82,note:gain<0.05?`需曾賺 5%（${(ec*1.05).toFixed(1)}）才生效`:(h55?`近 55 日高 ${h55}`:"")}
+      {k:"b",n:"賺 20% 後高點回落 15%",v:+(hi*0.85).toFixed(2),on:gain>=0.20,hit:gain>=0.20&&px<=hi*0.85,note:gain<0.20?`持有高點 ${+hi.toFixed(2)} 需達 ${(ec*1.2).toFixed(1)} 才生效`:`持有高點 ${+hi.toFixed(2)}`},
+      {k:"c",n:"曾賺 5% 後近 55 日高回落 18%",v:h55?+(h55*0.82).toFixed(2):null,on:gain>=0.05&&!!h55,hit:gain>=0.05&&!!h55&&px<=h55*0.82,note:gain<0.05?`需曾賺 5%（${(ec*1.05).toFixed(1)}）才生效`:(h55?`近 55 日高 ${+(+h55).toFixed(2)}`:"")}
     ];
     const hits=L.filter(x=>x.hit),act=L.filter(x=>x.on&&x.v);
     const near=act.length?act.reduce((m,x)=>x.v>m.v?x:m):null;
@@ -2768,6 +2768,7 @@ document.getElementById("poolSeg").addEventListener("click",async e=>{
   if(POOLV==="div")return;
   if(!POOL){renderPool();try{await loadPool();if(!LIVE)await loadLive().catch(()=>{});if(!EQ)await loadEq();}catch(err){document.getElementById("poolBox").innerHTML=`<div class="note">${err.message}</div>`;return;}}
   renderPool();
+  if(POOLV==="act"&&!EQ){await loadEq();if(EQ&&POOLV==="act")renderPool();}   // 股息池的「轉入額度」會先把 POOL 載好，資產曲線要自己補載
   if(POOLV==="act"&&!PICKS)await loadPicks();
   renderPicks();
   autoRefreshPrices();   // 交易時段且報價舊於 20 分鐘 → 自動觸發 prices 工作流程
@@ -2947,7 +2948,7 @@ function showMilestone(idx,divNow){const m=MILES[idx-1];if(!m)return;
 let TRX=null,TR_LOADING=false;
 async function loadTransfer(){
   if(TRX||TR_LOADING)return;TR_LOADING=true;
-  try{if(!POOL)await loadPool();TRX=POOL&&POOL.transfer||null;}catch(e){TRX={error:e.message};}
+  try{if(!POOL)await loadPool();TRX=POOL&&POOL.transfer||{error:"還沒有轉入額度的資料"};}catch(e){TRX={error:e.message};}
   TR_LOADING=false;renderTransfer();
 }
 function renderTransfer(){
