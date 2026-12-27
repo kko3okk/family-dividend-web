@@ -9,6 +9,16 @@
       "end": "2027-04-23",
       "people": 2,
       "path": "sapporo2027-trip/",
+      "ready": [
+        { "t": "去程機票", "done": true },
+        { "t": "回程機票", "done": true },
+        { "t": "飯店", "done": true },
+        { "t": "餐廳訂位", "bookings": true, "tick": "sapporo2027_k_booking" },
+        { "t": "網卡", "tick": "sapporo2027_k_esim" },
+        { "t": "保險", "tick": "sapporo2027_k_insurance" },
+        { "t": "Visit Japan Web", "tick": "sapporo2027_k_vjw" },
+        { "t": "刷卡建議", "tick": "sapporo2027_k_cardplan" }
+      ],
       "pages": [
         {
           "label": "行程",

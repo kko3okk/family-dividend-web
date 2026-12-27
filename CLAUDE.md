@@ -60,6 +60,13 @@
 - **刷卡建議**：新的一趟預設 `TRIP.cardPlan:false`（不顯示刷卡按鈕、額度，刷卡頁顯示「還沒整理」）；查好這趟的回饋、改完 `CARDS`／`CAP_NT`／`data-rules` 和 `card.html` 後才改成 `true`。不要沿用上一趟的額度。
 - 共用樣式在 `trip-kit/`（`trip.css`、`trip.js`、`icons.js`），改了要更新各頁引用的 `?v=` 版本號；首頁有改就同步更新 `APP_VERSION` 和 `version.json`。
 
+## 旅遊分頁：預算、變動、下一個去哪（12/27）
+
+- 順序：下一趟旅程 → 下一個去哪 → 旅遊日曆 → 旅遊紀錄。畫面在 `travel-plan.js`（放在 `travel.js` 前面）、樣式在 `travel-plan.css`。
+- **還能花**讀那一趟的 `journal-data.json`（算法跟 `trip-kit/budget.js` 一樣，改一邊要改兩邊）。**準備好了**讀 `trips.json` 該趟的 `ready`：`done`＝已完成、`tick`＝行程頁打勾的鍵、`bookings`＝`bookings.json` 全部 `booked`。新的一趟要填 `ready`。
+- **跟上次比**：跟這支手機前一個有打開旅遊分頁的日子比（localStorage `tpSnap`），只列有變的；匯率讀 open.er-api.com。
+- **下一個去哪**：候選地點在 `next-trips.json`，每項 1–5 分是 Claude 推估，去過或想法改變時改分數和 `why`；雨量、氣溫是氣象廳平年值，不要用猜的。已訂的那趟不放進候選。
+
 ## 外觀和排版（12/27 Chang 定案，全站唯一）
 
 - Chang 指定照他喜歡的一個家庭管理 app（Threads 上的 We Both）的**排版和字型**做：桃色＋淡紫的柔和底、半透明白卡、小而清楚的字、彩色實心圖示、細線稿插圖。**之後新畫面都以這套設計。** 試過又放棄的：雪鎮極光、滿版手繪橫幅、手寫字和粗墨線框（他覺得突兀），不要再加回來；舊主題要找回看 git 歷史。

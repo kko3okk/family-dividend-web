@@ -1,0 +1,57 @@
+/* 旅遊分頁：剩餘預算／準備進度／跟上次比／下一個去哪（畫面在 travel-plan.js）。顏色用主題變數。 */
+.tp-now{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:16px}
+.tp-now:empty{display:none}
+.tp-tile{background:var(--ice);border-radius:20px;padding:13px 14px;display:flex;flex-direction:column;gap:5px;min-width:0;color:var(--ink)}
+.tp-tile:only-child{grid-column:1/-1}
+.tp-tile>span{font-size:14px;font-weight:600}
+.tp-tile>b{font-size:21px;font-weight:400;line-height:1.15;font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+.tp-tile em{font-style:normal;font-size:16px;font-weight:600}
+.tp-tile small{font-size:13px;line-height:1.5;color:var(--mut)}
+.tp-bar{display:block;height:8px;border-radius:99px;background:var(--card);overflow:hidden;margin:3px 0}
+.tp-bar i{display:block;height:100%;border-radius:99px;background:var(--wife);transform-origin:left}
+.tp-dots{display:flex;gap:4px;margin:3px 0}
+.tp-dots i{flex:1;height:8px;border-radius:99px;background:var(--card)}
+.tp-dots i.on{background:var(--green)}
+.tp-h{font-size:15px;font-weight:600;color:var(--brown);margin:20px 0 6px;letter-spacing:.02em}
+.tp-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:var(--dot)}
+.tp-row:last-child{border-bottom:none}
+.tp-row b{display:block;font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
+.tp-row small{font-size:13.5px;color:var(--mut)}
+.tp-row em{flex:none;font-style:normal;font-size:14px;font-weight:600;padding:4px 11px;border-radius:99px;background:var(--card2);color:var(--ink)}
+.tp-row em.good{background:var(--green-soft);color:var(--green-ink)}
+.tp-row em.bad{background:var(--wife-soft);color:var(--wife)}
+.tp-n{font-size:13px;line-height:1.65;color:var(--mut);margin:12px 0 0}
+.tp-top{display:flex;align-items:center;gap:14px}
+.tp-score{font-size:68px;font-weight:600;line-height:1;letter-spacing:-.02em;font-variant-numeric:tabular-nums;color:var(--ink)}
+.tp-top strong{display:block;font-size:21px;font-weight:600;line-height:1.3}
+.tp-top span{font-size:15px;color:var(--mut)}
+.tp-axis{position:relative;margin-top:10px}
+.tp-road{position:absolute;left:0;right:0;bottom:24px;height:26px;display:flex;gap:4px}
+.tp-road i{flex:10;background:var(--wife-soft);border-radius:99px 6px 6px 99px}
+.tp-road i:nth-child(2){flex:15;background:var(--ice);border-radius:6px}
+.tp-road i:nth-child(3){flex:20;background:var(--green-soft);border-radius:6px 99px 99px 6px}
+.tp-ends{position:absolute;left:0;right:0;bottom:0;display:flex;font-size:13px;color:var(--mut);text-align:center}
+.tp-ends span{flex:15;white-space:nowrap}.tp-ends span:first-child{flex:10}.tp-ends span:last-child{flex:20}
+.tp-car{position:absolute;bottom:26px;width:50px;margin-left:-25px;transition:left .42s cubic-bezier(.22,1,.36,1);pointer-events:none;z-index:2}
+.tp-car svg{display:block;width:100%}
+.tp-axis button{position:absolute;width:72px;margin-left:-36px;padding:0;border:none;background:none;font:inherit;color:var(--mut);cursor:pointer;display:flex;flex-direction:column;align-items:center;-webkit-tap-highlight-color:transparent;transition:left .42s cubic-bezier(.22,1,.36,1),bottom .42s cubic-bezier(.22,1,.36,1)}
+.tp-axis button svg{width:48px;height:48px;padding:5px;box-sizing:border-box;border-radius:50%;background:var(--card2);position:relative;z-index:1}
+.tp-axis button span{font-size:13.5px;font-weight:600;line-height:1.5;white-space:nowrap;background:var(--card);border-radius:8px;padding:0 3px;margin-top:3px;position:relative;z-index:1}
+.tp-axis button>i{position:absolute;top:100%;left:50%;height:var(--stem);border-left:2px dotted var(--line)}
+.tp-axis button.on{color:var(--ink);z-index:1}
+.tp-axis button.on svg{background:var(--ice);box-shadow:0 0 0 2.5px var(--ink)}
+.tp-axis button:focus-visible,.tp-chips button:focus-visible{outline:3px solid var(--chang);outline-offset:2px;border-radius:14px}
+.tp-chips{display:flex;flex-wrap:wrap;gap:8px}
+.tp-chips button{min-height:42px;padding:7px 13px;border-radius:99px;border:2px solid var(--line);background:var(--card);color:var(--mut);font:inherit;font-size:15px;font-weight:600;cursor:pointer;text-decoration:line-through}
+.tp-chips button[aria-pressed="true"]{background:var(--chang-soft);border-color:var(--chang);color:var(--ink);text-decoration:none}
+.tp-chips small{display:inline-block;margin-left:6px;font-size:13px;color:var(--mut)}
+.tp-why{font-size:16px;line-height:1.7;margin:16px 0 0}
+.tp-mon{display:grid;grid-template-columns:repeat(12,1fr);gap:3px;align-items:end}
+.tp-mon div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:6px 0 4px;border-radius:10px;height:122px;box-sizing:border-box}
+.tp-mon i{width:62%;max-width:24px;border-radius:5px 5px 2px 2px;background:color-mix(in srgb,var(--chang) 35%,var(--card))}
+.tp-mon b{font-size:14px;line-height:1.5;margin-top:3px;font-variant-numeric:tabular-nums}
+.tp-mon small{font-size:12px;color:var(--mut);line-height:1.2}
+.tp-mon .a{background:var(--green-soft)}.tp-mon .a i{background:var(--green)}
+.tp-mon .b{box-shadow:inset 0 0 0 1.5px var(--green)}
+.tp-key{display:flex;flex-wrap:wrap;gap:2px 14px;font-size:13px;color:var(--mut);margin-top:6px}
+@media(prefers-reduced-motion:reduce){.tp-car,.tp-axis button{transition:none}}

@@ -33,6 +33,7 @@ const SUM = {
   secTx: () => txt("txLab"),
   yrCard: () => "逐年股息",
   secMap: () => { const v = txt("famDiv"); return v && v !== "–" ? `家庭合計 ${v}` : "存股里程碑地圖"; },
+  secTPick: c => { const n = c.querySelector(".tp-top strong"), s = c.querySelector(".tp-score"); return n && s ? `${n.textContent} ${s.textContent} 分` : ""; },
   secHsMap: () => "用總價和距離找社區",
   secHBody: () => "今天練到的部位",
   secHMoves: () => "動作圖解與每日目標",
@@ -43,7 +44,7 @@ const CONF = {
   mj:     { hero: "secMJNext", tiles: [["secMJPen"],["secMJLog","p"],["secMJGuide"]] },
   home:   { hero: "secHsOver", tiles: [["secHsMap","v"],["secHsTrade"],["secHsList"],["secHsArea"],["secHsLog"]] },
   tcg:    { hero: "secCgOver", tiles: [["secCgShelf","v"],["secCgLog"],["secCgTodo","y"]] },
-  travel: { hero: "secTNext",  tiles: [["secTCal"],["secTLog","v"]] },
+  travel: { hero: "secTNext",  tiles: [["secTPick","y"],["secTCal"],["secTLog","v"]] },
 };
 
 function heading(card, extra){
