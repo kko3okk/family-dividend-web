@@ -6,7 +6,7 @@ import html, sys
 F = "font-family=\"system-ui,'PingFang TC',sans-serif\""
 TRIPS = {
     "sapporo2027-trip": dict(
-        airport="新千歲機場國際線 3 樓出發大廳", pick="先領 Airporter 寄來的行李箱", close="15:15",
+        airport="新千歲機場國際線 3 樓出發大廳", pick="先領回寄放的行李箱", close="15:15",
         hotel="東急ステイ札幌大通", addr="札幌市中央区南2条西5丁目26-2",
         office="台北駐日經濟文化代表處 札幌分處", office_tel="011-222-2930", office_sos="080-1460-2568", nurse="011-272-7119"),
 }
