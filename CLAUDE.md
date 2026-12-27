@@ -60,12 +60,13 @@
 - **刷卡建議**：新的一趟預設 `TRIP.cardPlan:false`（不顯示刷卡按鈕、額度，刷卡頁顯示「還沒整理」）；查好這趟的回饋、改完 `CARDS`／`CAP_NT`／`data-rules` 和 `card.html` 後才改成 `true`。不要沿用上一趟的額度。
 - 共用樣式在 `trip-kit/`（`trip.css`、`trip.js`、`icons.js`），改了要更新各頁引用的 `?v=` 版本號；首頁有改就同步更新 `APP_VERSION` 和 `version.json`。
 
-## 旅遊分頁：預算、變動、下一個去哪（12/27）
+## 旅遊分頁：儀表板（12/27，Chang 要求照他在 Threads 看到的旅遊 dashboard 的 UI、儀表板和內容呈現）
 
-- 順序：下一趟旅程 → 下一個去哪 → 旅遊日曆 → 旅遊紀錄。畫面在 `travel-plan.js`（放在 `travel.js` 前面）、樣式在 `travel-plan.css`。
-- **還能花**讀那一趟的 `journal-data.json`（算法跟 `trip-kit/budget.js` 一樣，改一邊要改兩邊）。**準備好了**讀 `trips.json` 該趟的 `ready`：`done`＝已完成、`tick`＝行程頁打勾的鍵、`bookings`＝`bookings.json` 全部 `booked`。新的一趟要填 `ready`。
-- **跟上次比**：跟這支手機前一個有打開旅遊分頁的日子比（localStorage `tpSnap`），只列有變的；匯率讀 open.er-api.com。
-- **下一個去哪**：候選地點在 `next-trips.json`，每項 1–5 分是 Claude 推估，去過或想法改變時改分數和 `why`；雨量、氣溫是氣象廳平年值，不要用猜的。已訂的那趟不放進候選。
+- 畫面在 `travel-plan.js`（放在 `travel.js` 前面）、樣式在 `travel-plan.css`，容器是 `#secTNext`。手機由上到下：招呼＋一句話輸入 → 大分數＋適合度尺 → 圖片卡（適合你的｜去過的）→ 下一趟大卡（逐日格＋打開行程）→ 準備好了／還能花 → 最近要注意 → 哪個月去；電腦排三欄，右邊整條是下一趟。日曆和旅遊紀錄是下面的磚塊。
+- **只學排版和呈現方式**：不放對方的名稱、標誌、照片。風景圖 `art/places/*.svg` 由 `scripts/art_places.py` 產生（自己畫的平塗），新地點在那裡加場景。亮綠 `--lime` 只在這一頁用，標「重點和主要按鈕」。
+- **還能花／已付**讀那一趟的 `journal-data.json`（算法跟 `trip-kit/budget.js` 一樣，改一邊要改兩邊）。**準備好了**讀 `trips.json` 該趟的 `ready`：`done`＝已完成、`tick`＝行程頁打勾的鍵、`bookings`＝`bookings.json` 全部 `booked`。**逐日格**：那天有還沒訂的餐廳顯示「訂」，其他打勾。新的一趟要填 `ready`、`art`；結束後補 `tone`（卡片底色，要夠深，字是白的）。
+- **最近要注意**：先列跟這支手機前一個有打開的日子比有變的（localStorage `tpSnap`），再補 `deadlines.json` 最近的期限；匯率讀 open.er-api.com。
+- **適合度**：候選在 `next-trips.json`，每項 1–5 分是 Claude 推估，去過或想法改變時改分數和 `why`；雨量、氣溫是氣象廳平年值，不要用猜的。已訂的那趟不放進候選。一句話輸入是關鍵字規則（`KW`、`alias`），不接 AI；有寫月份時天氣也算一項。
 
 ## 外觀和排版（12/27 Chang 定案，全站唯一）
 

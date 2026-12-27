@@ -1,6 +1,6 @@
 /* ═══ 旅遊：下一趟＋旅遊紀錄（資料：trips.json）═══
    每一趟的詳細行程仍是各自資料夾裡的頁面（osaka-trip/、taipei-trip/…），
-   這裡只負責「總覽」：倒數、足跡、快速入口。新增旅程＝在 trips.json 加一筆。 */
+   這裡負責日曆、旅遊紀錄和資料；上半頁的儀表板在 travel-plan.js。新增旅程＝在 trips.json 加一筆。 */
 (function(){
 const $ = id => document.getElementById(id);
 const SV = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">';
@@ -83,55 +83,15 @@ async function deadlines(){
     return !done && dnum(x.date) - t0 >= -7;
   }).sort((a, b) => a.date.localeCompare(b.date));
 }
-async function renderDL(){
-  const el = $("tDL"); if (!el) return;
-  if (!privP) first();
-  const list = (await deadlines()).slice(0, 4), t0 = dnum(todayStr());
-  el.innerHTML = !list.length ? "" : `<div class="t-dlh">接下來的期限</div>` + list.map(x => {
-    const d = dnum(x.date) - t0;
-    return `<div class="t-dl${d <= 7 ? " hot" : ""}"><b>${md(x.date)}</b><span>${esc(x.title)}${x.s ? `<small>${esc(x.s)}</small>` : ""}</span><em>${d < 0 ? `過期 ${-d} 天` : d === 0 ? "今天" : `${d} 天`}</em></div>`;
-  }).join("");
-}
+function renderDL(){ if (window.TravelPlan) window.TravelPlan.look(); }   // 私有庫的期限讀到後，重畫「最近要注意」
 
+/* 上半頁的儀表板（下一趟、適合度、變動、月份）都在 travel-plan.js */
 function renderNext(list, today){
-  const box = $("tNextBox"); if (!box) return;
+  if (!$("tNextBox")) return;
   const cur = list.find(t => status(t, today) === "now");
   const nxt = list.filter(t => status(t, today) === "next").sort((a, b) => a.start.localeCompare(b.start))[0];
-  const t = cur || nxt;
-  if (!t){
-    box.innerHTML = `<div class="t-empty">還沒有排定的下一趟。<br>新的旅程規劃好後，加進 trips.json 就會出現在這裡。</div>`;
-    return;
-  }
-  const n = nights(t);
-  let cd;
-  if (cur){
-    const k = dnum(today) - dnum(t.start);
-    cd = `<div class="t-cd now"><small>旅程中</small><b>D${k + 1}</b><small>/ ${n + 1} 天</small></div>`;
-  } else {
-    const d = dnum(t.start) - dnum(today);
-    cd = `<div class="t-cd"><small>還有</small><b>${d}</b><small>天出發</small></div>`;
-  }
-  const todayPlan = cur && t.days ? t.days[dnum(today) - dnum(t.start)] : "";
-  box.innerHTML = `
-    <div class="t-hero">
-      ${cd}
-      <div class="t-ht">
-        <div class="t-place">${IC.pin}${esc(t.place)}</div>
-        <div class="t-title">${esc(t.title)}</div>
-        <div class="t-meta">${md(t.start)}（${wd(t.start)}）– ${md(t.end)}（${wd(t.end)}）· ${n + 1} 天 ${n} 夜 · ${t.people || 2} 人</div>
-      </div>
-    </div>
-    ${todayPlan ? `<div class="t-today"><span>今天</span>${esc(todayPlan)}</div>` : ""}
-    ${links(t)}
-    <div class="tp-now" id="tpNow"></div>
-    <div id="tpDiff"></div>
-    <div class="t-facts">
-      ${(t.flights || []).map(f => `<div>${IC.plane}<span>${esc(f)}</span></div>`).join("")}
-      ${(t.hotels || []).map(h => `<div>${IC.bed}<span>${esc(h)}</span></div>`).join("")}
-    </div>
-    <div id="tDL"></div>`;
-  renderDL();
-  if (window.TravelPlan) window.TravelPlan.next(t);   // 預算、準備進度、跟上次比（travel-plan.js）
+  window.TravelPlan.render({ list, today, trip: cur || nxt || null, fresh, deadlines });
+  if (!privP) first();
 }
 
 function renderLog(list, today){
@@ -285,7 +245,6 @@ async function load(){
 }
 
 async function render(){
-  if (window.TravelPlan) window.TravelPlan.places();
   try {
     const list = await load(), today = todayStr();
     renderCal(list, today); renderNext(list, today); renderLog(list, today);
