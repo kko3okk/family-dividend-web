@@ -1,5 +1,5 @@
 /* ═══ 家的旅程 · 新排版（2026-12-21）：「今天」首頁＋總覽磚塊＋底部滑出視窗
-   畫面邏輯在 layout.js。顏色只用主題變數，四個外觀主題共用。 ═══ */
+   畫面邏輯在 layout.js。顏色只用主題變數。 ═══ */
 
 /* 收成磚塊的卡片平常藏起來，只在滑出視窗裡出現 */
 body.ly .ly-tiled:not(.ly-in){display:none!important}
@@ -107,35 +107,16 @@ body.ly-sheet-open .tabbar,body.ly-sheet-open .fab{visibility:hidden}
 @media(min-width:960px){ #todayApp{max-width:640px;margin-left:auto;margin-right:auto} }
 
 /* ── 主題細節 ── */
-html[data-theme="b"] .ly-hero-in,html[data-theme="b"] .ly-tile,html[data-theme="b"] .td-card{border-radius:6px;border:1px solid var(--line)}
-html[data-theme="b"] .ly-tile.t-y,html[data-theme="b"] .ly-tile.t-g,html[data-theme="b"] .ly-tile.t-p,html[data-theme="b"] .ly-tile.t-v{border-style:dashed}
-html[data-theme="b"] .ly-panel{border-radius:10px 10px 0 0}
-html[data-theme="b"] .td-act,html[data-theme="b"] .ly-x{border-radius:6px}
-html[data-theme="c"] .ly-hero-in{border-radius:14px}
-html[data-theme="c"] .ly-tile,html[data-theme="c"] .td-card{border-radius:14px}
-html[data-theme="c"] .ly-tile .ly-t,html[data-theme="c"] .td-t{letter-spacing:0}
-html[data-theme="c"] .ly-en{color:var(--mut2);letter-spacing:.04em;font-family:var(--font-round)}
-html[data-theme="c"] .td-act{background:var(--pcol,var(--chang));color:#fff}
-html[data-theme="c"] .ly-panel{border-radius:14px 14px 0 0}
-html[data-theme="d"] .ly-hero-in,html[data-theme="d"] .ly-tile,html[data-theme="d"] .td-card{border:1px solid rgba(201,162,74,.38)}
-html[data-theme="d"] .ly-tile .ly-en,html[data-theme="d"] .ly-hero .ly-en{font-family:"Cinzel",serif;color:#9A7426}
-html[data-theme="d"] .td-act{background:var(--chang);color:#fff;box-shadow:inset 0 0 0 1.5px var(--gold2)}
-html[data-theme="d"] .td-gh{color:#9A7426;font-family:var(--d-title)}
-html[data-theme="d"] .ly-sh-hd{background:transparent}
-html[data-theme="d"] .ly-panel{background:var(--paper);box-shadow:0 0 0 1px rgba(201,162,74,.4),0 -20px 40px -20px rgba(31,37,82,.5)}
-/* 童話主題：時間線最上面落在夜空漸層上，日期與分組標題加一層底 */
-html[data-theme="d"] .td-head{background:var(--card);padding:12px 16px;border-radius:18px;border:1px solid rgba(201,162,74,.38);margin:0 0 6px}
-html[data-theme="d"] .td-gh,html[data-theme="d"] .td-when span{position:relative}
-html[data-theme="d"] .td-gh{display:inline-block;background:rgba(255,253,247,.9);padding:3px 10px;border-radius:999px;margin-left:52px}
-html[data-theme="d"] .td-when{color:var(--brown)}
-html[data-theme="d"] .td-when{text-shadow:0 0 6px #fff,0 0 2px #fff}
-/* E｜雪鎮極光 */
-html[data-theme="e"] .ly-hero-in{border-radius:16px;background:var(--ice)}
-html[data-theme="e"] .ly-hero-in *{color:#0F2C54}
-html[data-theme="e"] .ly-tile,html[data-theme="e"] .td-card{border-radius:16px}
-html[data-theme="e"] .td-act{background:var(--chang);color:#fff}
 
-/* ── 動態（規範：Design System 雪鎮極光 project/motion.md）──
+/* 童話主題：時間線最上面落在夜空漸層上，日期與分組標題加一層底 */
+
+/* F｜手繪暖色 */
+html[data-theme="f"] .ly-hero-in{border-radius:24px;background:var(--ice)}
+html[data-theme="f"] .ly-hero-in *{color:#2B2A33}
+html[data-theme="f"] .ly-tile,html[data-theme="f"] .td-card{border-radius:24px}
+html[data-theme="f"] .td-act{background:var(--chang);color:#fff}
+
+/* ── 動態──
    只在切換分頁時進場一次（health.js setMode 加 mo-in），資料刷新不重播 */
 @keyframes mo-enter{from{opacity:0;transform:translateY(8px)}}
 body.mo-in :is(.card,.scene,.ly-hero,.ly-tile,.td-head){animation:mo-enter .32s cubic-bezier(.22,1,.36,1) backwards}

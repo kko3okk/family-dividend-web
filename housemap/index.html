@@ -1,14 +1,14 @@
 <!DOCTYPE html>
 <html lang="zh-Hant"><head><meta charset="UTF-8">
-<script src="../gate.js?v=11"></script>
+<script src="../gate.js?v=12"></script>
 <script src="../trip-kit/icons.js?v=12"></script>
 <!-- 找房地圖：成交在私有庫 family-dividend-data/housemap.json，候選社區與預算在 housing.json；這裡不寫任何價格。底圖 base.json 來自 OpenStreetMap。 -->
 <title>找房地圖｜家的旅程</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#123566"><link rel="icon" href="../icon-192.png?v=2">
+<meta name="theme-color" content="#FFD2B8"><link rel="icon" href="../icon-192.png?v=2">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;600;800&display=swap">
 <style>
-:root{color-scheme:light;--snow:#f1fafe;--ink:#14345e;--soft:#48688c;--card:#fff;--mist:#cdeaf5;--line:#a9d3e4;--violet:#5b3fc4;--onv:#fff;--night:#123566;--alert:#c2274b;--aurora:#6ff0c8}
+:root{color-scheme:light;--snow:#f7f3f1;--ink:#2b2a33;--soft:#685c5a;--card:#fff;--mist:#ffe6d8;--line:#e3d3c9;--violet:#2c62a8;--onv:#fff;--night:#123566;--alert:#b9382d;--aurora:#6ff0c8}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--snow);color:var(--ink);font:16px/1.65 "Chiron GoRound TC","PingFang TC","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;line-height:1.35;text-wrap:balance}h2{font-size:24px}
@@ -26,18 +26,18 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 </style></head><body>
 
 <style>
-header{position:relative;background:linear-gradient(#0c2550,#1d4d86 70%,#5b3fc4);color:#fff}
-header img{display:block;width:100%;height:250px;object-fit:cover;object-position:60% 100%}
+header{position:relative;background:#ffd2b8;color:var(--ink)}
+header img{display:block;width:100%;height:384px;object-fit:cover;object-position:46% 100%}
 header div{position:absolute;inset:18px 0 auto}
-h1{font-size:clamp(32px,8vw,44px);line-height:1.1;text-shadow:0 2px 12px #0c2550}
-header p{max-width:19em;text-shadow:0 1px 8px #0c2550}
+h1{font-size:clamp(32px,8vw,44px);line-height:1.1}
+header p{max-width:19em}
 #ask{display:flex;gap:8px;margin:-30px auto 0;position:relative;background:var(--card);border:2px solid var(--violet);border-radius:18px;padding:6px}
 #ask input{flex:1;border:0;background:none;padding:8px 10px;min-height:48px;outline:0}
 #ask button{border:0;border-radius:13px;background:var(--violet);color:var(--onv);font-weight:800;padding:0 18px}
 #ex{margin:10px 0 0}#ca{margin-top:12px}#ca .row{margin-top:4px}#ex .b{font-weight:400;font-size:15px}
 #reply{margin-top:12px;padding:12px 16px;background:var(--mist);border-radius:14px;white-space:pre-wrap}#reply:empty{display:none}
 </style>
-<header><img src="../art/snow/home.svg" alt="" width="1200" height="400"><div><div class="w" style="position:static"><a href="../index.html" style="color:#fff;display:inline-flex;min-height:44px;align-items:center;margin-top:-10px">‹ 家的旅程</a><h1>找房地圖</h1><p>沙鹿、龍井、西屯，用成交總價找家</p></div></div></header>
+<header><img src="../art/warm/home.svg" alt="" width="1200" height="400"><div><div class="w" style="position:static"><a href="../index.html" style="color:var(--ink);display:inline-flex;min-height:44px;align-items:center;margin-top:-10px">‹ 家的旅程</a><h1>找房地圖</h1><p>沙鹿、龍井、西屯，用成交總價找家</p></div></div></header>
 <main class="w">
 <form id="ask"><input id="q" aria-label="想找什麼樣的家" placeholder="社區名稱，或「近中科三房」" autocomplete="off"><button id="go">找</button></form>
 <div class="row" id="ex"></div>

@@ -1,236 +1,6 @@
-/* ═══ 家的旅程 · 可切換主題（2026-12-21）═══
-   預設（沒有 data-theme）＝目前的みのわ風格，完全不動。
-   設定 → 偏好 → 外觀主題 選 A／B／C 時，<html data-theme="a|b|c">，這支檔案在 みのわ 之後載入、覆蓋。
-   選擇存在這支手機的 localStorage「uiTheme」；<head> 的小腳本在繪製前就套上，不會閃。
-   兩位旅人的顏色一律走 --chang／--wife，JS 的 PCOL 會讀這兩個變數。 */
-
-/* ─────────────────────────────────────────────
-   A｜みのわ精修：同一套暖色，收斂圓角、陰影、分隔線，數字更清楚
-   ───────────────────────────────────────────── */
-html[data-theme="a"]{
-  --paper:#FBF6E6; --card:#FFFFFF; --card2:#F8F1DD; --line:#ECE1C4;
-  --ink:#4A3319; --brown:#4E3015; --mut:#86704F; --mut2:#A8936F;
-  --chang:#D9A40A; --chang-soft:#FAEFC9;
-  --wife:#DB7396; --wife-soft:#FBE5EC;
-  --green:#8DC234; --green-soft:#EDF5DA; --green-ink:#557F12;
-  --dot:1px solid #EFE6CF;
-  --soft:0 1px 2px rgba(78,48,21,.06),0 8px 24px -16px rgba(78,48,21,.28);
-  --r-lg:22px; --r-md:16px; --r-sm:10px;
-}
-html[data-theme="a"] body{letter-spacing:.02em}
-html[data-theme="a"] .card{border-radius:var(--r-lg);box-shadow:var(--soft);padding:20px 18px 18px}
-html[data-theme="a"] .card h3{letter-spacing:.06em;font-size:17px}
-html[data-theme="a"] .card h3::before{letter-spacing:.18em;font-size:10.5px}
-html[data-theme="a"] .adv,html[data-theme="a"] .qsum,html[data-theme="a"] .exnext,
-html[data-theme="a"] .h-chal,html[data-theme="a"] .h-stats div,html[data-theme="a"] .paysum div,html[data-theme="a"] .more{border-radius:var(--r-md)}
-html[data-theme="a"] .exdate{border-radius:var(--r-sm)}
-html[data-theme="a"] .h-row{border-width:1px;border-radius:var(--r-md)}
-html[data-theme="a"] .sp-group{border-radius:var(--r-lg)}
-html[data-theme="a"] dialog{border-radius:24px}
-html[data-theme="a"] .scene{border-radius:var(--r-lg)}
-html[data-theme="a"] .gnav{background:rgba(251,246,230,.9);box-shadow:0 1px 0 var(--line)}
-html[data-theme="a"] .tabbar{border-radius:22px;box-shadow:0 1px 0 rgba(78,48,21,.05),0 12px 28px -16px rgba(78,48,21,.45)}
-html[data-theme="a"] .btn,html[data-theme="a"] dialog button.go,html[data-theme="a"] .fab{box-shadow:0 6px 14px -8px rgba(78,48,21,.5)}
-/* 數字：等寬、粗一點、單位小一號 */
-html[data-theme="a"] .strip .v,html[data-theme="a"] .paysum .v,html[data-theme="a"] .h-stats .v,html[data-theme="a"] .yrhead .big,
-html[data-theme="a"] td.num,html[data-theme="a"] th.num{font-variant-numeric:tabular-nums;letter-spacing:0}
-html[data-theme="a"] .strip .v{font-size:22px;font-weight:700}
-html[data-theme="a"] .strip .k{letter-spacing:.08em}
-
-/* ─────────────────────────────────────────────
-   B｜和紙手帳：米白方格紙、墨色字、朱印與藍染、紙膠帶標題、圓體標題
-   ───────────────────────────────────────────── */
-html[data-theme="b"]{
-  --paper:#F5F0E4; --card:#FFFDF7; --card2:#F3EDDF; --line:#DDD3BE;
-  --ink:#2E2923; --brown:#2A241D; --mut:#6F6658; --mut2:#958B7A;
-  --chang:#3E5F8A; --chang-soft:#E2E8F0;          /* 藍染 */
-  --wife:#C4553F;  --wife-soft:#F6E1DA;           /* 朱 */
-  --green:#5E8C5A; --green-soft:#E4EDDF; --green-ink:#456B42;
-  --sky:#F5F0E4;
-  --dot:1px dashed #D3C8B0;
-  --soft:0 1px 0 #E6DDCA,1px 3px 0 -1px rgba(46,41,35,.06);
-  --serif:"Chiron GoRound TC","jf-openhuninn-2.1","PingFang TC",sans-serif;   /* 標題字（12/21 從明體改成圓體）*/
-  --font-round:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-  --mono:"Fredoka","PingFang TC",ui-rounded,sans-serif;
-}
-html[data-theme="b"] body{
-  background-color:var(--paper);letter-spacing:.03em;
-  background-image:
-    linear-gradient(rgba(120,100,70,.07) 1px,transparent 1px),
-    linear-gradient(90deg,rgba(120,100,70,.07) 1px,transparent 1px);
-  background-size:22px 22px;background-attachment:fixed}
-html[data-theme="b"] .card{border:1px solid var(--line);border-radius:6px;box-shadow:var(--soft);position:relative}
-html[data-theme="b"] .card h3{font-family:var(--serif);font-weight:700;letter-spacing:.12em;color:var(--brown)}
-/* 英文小標＝斜貼的紙膠帶 */
-html[data-theme="b"] .card h3::before{position:absolute;top:-8px;left:14px;flex:none;width:auto;padding:3px 12px;
-  font-size:10px;letter-spacing:.22em;color:#4D4335;transform:rotate(-1.5deg);
-  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--pcol,var(--chang)) 20%,#FFF8E6) 0 6px,color-mix(in srgb,var(--pcol,var(--chang)) 28%,#FFF8E6) 6px 12px);
-  box-shadow:0 1px 1px rgba(0,0,0,.06)}
-html[data-theme="b"] .card{padding-top:24px}
-html[data-theme="b"] .h-title,html[data-theme="b"] .gtitle,html[data-theme="b"] .yrhead .big,html[data-theme="b"] dialog h2,
-html[data-theme="b"] .sp-hd h2,html[data-theme="b"] .t-title{font-family:var(--serif)}
-html[data-theme="b"] .adv,html[data-theme="b"] .qsum,html[data-theme="b"] .exnext,html[data-theme="b"] .more,
-html[data-theme="b"] .h-chal,html[data-theme="b"] .h-stats div,html[data-theme="b"] .paysum div{border-radius:4px;border:1px dashed var(--line)}
-html[data-theme="b"] .exdate{border-radius:4px;border:1px solid var(--line)}
-html[data-theme="b"] .h-row{border-width:1px;border-radius:4px}
-html[data-theme="b"] .scene{border-radius:6px;border:1px solid var(--line)}
-html[data-theme="b"] .sp-group{border-radius:6px;border:1px solid var(--line);box-shadow:none}
-html[data-theme="b"] dialog{border-radius:8px}
-/* 按鈕＝印章：方圓角、朱／藍實色 */
-html[data-theme="b"] .btn,html[data-theme="b"] dialog button.go{border-radius:6px;box-shadow:none;letter-spacing:.12em}
-html[data-theme="b"] .fab{border-radius:14px;box-shadow:2px 3px 0 rgba(46,41,35,.18)}
-html[data-theme="b"] .domain,html[data-theme="b"] .seg,html[data-theme="b"] .gnav .traveler{border-radius:6px}
-html[data-theme="b"] .domain button,html[data-theme="b"] .seg div,html[data-theme="b"] .gnav .traveler div{border-radius:4px}
-html[data-theme="b"] .glinks a{border-radius:4px}
-html[data-theme="b"] .glinks a.on{background:transparent;box-shadow:inset 0 -2px 0 var(--pcol,var(--chang))}
-html[data-theme="b"] .gnav{background:rgba(245,240,228,.93);box-shadow:0 1px 0 var(--line)}
-html[data-theme="b"] .tabbar{border-radius:8px;background:rgba(255,253,247,.96);border:1px solid var(--line);box-shadow:0 6px 18px -12px rgba(46,41,35,.4)}
-html[data-theme="b"] .tabbar button{border-radius:6px}
-html[data-theme="b"] .tabbar button.on{background:transparent;color:var(--pcol,var(--chang))}
-html[data-theme="b"] .tabbar button.on svg{color:var(--pcol,var(--chang))}
-
-html[data-theme="b"] .sp-ic{border-radius:6px}
-html[data-theme="b"] .yrcard::after{color:rgba(62,95,138,.07);font-family:var(--serif)}
-html[data-theme="b"] .gsum b,html[data-theme="b"] .exnext .big,html[data-theme="b"] .tabbar button.on svg{color:var(--pcol,var(--chang))}
-html[data-theme="b"] .strip .v{color:var(--brown)}
-
-/* ─────────────────────────────────────────────
-   C｜清爽 App：iOS 系統灰底、白卡、無陰影、系統藍紫
-   ───────────────────────────────────────────── */
-html[data-theme="c"]{
-  --paper:#F2F2F7; --card:#FFFFFF; --card2:#F2F2F7; --line:#E5E5EA;
-  --ink:#1C1C1E; --brown:#1C1C1E; --mut:#6C6C70; --mut2:#8E8E93;
-  --chang:#0A84FF; --chang-soft:#E5F0FF;
-  --wife:#AF52DE;  --wife-soft:#F4E9FB;
-  --green:#34C759; --green-soft:#E6F7EA; --green-ink:#1F8A3B;
-  --sky:#F2F2F7;
-  --dot:.5px solid #D1D1D6;
-  --soft:none;
-  --font-round:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-  --mono:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang TC",sans-serif;
-}
-html[data-theme="c"] body{letter-spacing:0;font-family:var(--font-round)}
-html[data-theme="c"] .card{border:none;border-radius:14px;box-shadow:none;padding:16px 16px 14px;margin-bottom:14px}
-html[data-theme="c"] .card h3{font-size:17px;font-weight:600;letter-spacing:0;color:var(--ink);margin-bottom:10px}
-html[data-theme="c"] .card h3::before{font-family:var(--font-round);font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--mut2);text-transform:none}
-html[data-theme="c"] .adv,html[data-theme="c"] .qsum,html[data-theme="c"] .exnext,html[data-theme="c"] .more,
-html[data-theme="c"] .h-chal,html[data-theme="c"] .h-stats div,html[data-theme="c"] .paysum div{border-radius:10px}
-html[data-theme="c"] .exdate{border-radius:8px}
-html[data-theme="c"] .h-row{border-width:.5px;border-color:#D1D1D6;border-radius:12px}
-html[data-theme="c"] .scene{border-radius:14px;box-shadow:none}
-html[data-theme="c"] .sp-group{border-radius:12px;box-shadow:none}
-html[data-theme="c"] .sp-ic{border-radius:8px}
-html[data-theme="c"] .sp-ic.y{background:var(--chang);color:#fff}
-html[data-theme="c"] .sp-ic.p{background:var(--wife);color:#fff}
-html[data-theme="c"] .sp-ic.g{background:var(--green);color:#fff}
-html[data-theme="c"] .sp-ic.b{background:#5AC8FA;color:#fff}
-html[data-theme="c"] dialog{border-radius:16px;box-shadow:0 20px 50px -20px rgba(0,0,0,.35)}
-html[data-theme="c"] dialog::backdrop,html[data-theme="c"] .milestone{background:rgba(0,0,0,.3)}
-html[data-theme="c"] .btn,html[data-theme="c"] dialog button.go{border-radius:12px;box-shadow:none;font-weight:600}
-html[data-theme="c"] .fab{box-shadow:0 6px 16px -6px rgba(0,0,0,.3)}
-html[data-theme="c"] .gnav{background:rgba(242,242,247,.85);box-shadow:0 .5px 0 rgba(0,0,0,.15)}
-html[data-theme="c"] .gtitle{font-size:28px;font-weight:700;letter-spacing:0;color:var(--ink)}
-html[data-theme="c"] .glinks a{font-weight:500;letter-spacing:0}
-html[data-theme="c"] .glinks a.on{background:var(--ink);color:#fff;font-weight:600}
-html[data-theme="c"] .domain,html[data-theme="c"] .seg,html[data-theme="c"] .gnav .traveler{border-radius:9px;background:#E3E3E8;padding:2px}
-html[data-theme="c"] .domain button,html[data-theme="c"] .seg div,html[data-theme="c"] .gnav .traveler div{border-radius:7px;letter-spacing:0;font-weight:600}
-html[data-theme="c"] .domain button.on{box-shadow:0 1px 3px rgba(0,0,0,.12)}
-html[data-theme="c"] .tabbar{left:0;right:0;bottom:0;border-radius:0;height:calc(58px + env(safe-area-inset-bottom));
-  padding:4px 6px calc(4px + env(safe-area-inset-bottom));background:rgba(249,249,249,.92);box-shadow:0 -.5px 0 rgba(0,0,0,.18)}
-html[data-theme="c"] .tabbar button{border-radius:10px;font-size:10px;font-weight:500;letter-spacing:0}
-html[data-theme="c"] .tabbar button.on{background:transparent;color:var(--pcol,var(--chang))}
-html[data-theme="c"] .tabbar button.on svg{color:var(--pcol,var(--chang))}
-html[data-theme="c"] .fab{bottom:calc(env(safe-area-inset-bottom) + 72px)}
-html[data-theme="c"] .gsum b,html[data-theme="c"] .exnext .big,html[data-theme="c"] .adv .d b,html[data-theme="c"] .preview b{color:var(--pcol,var(--chang))}
-html[data-theme="c"] .strip .k{font-size:12px;letter-spacing:0;font-weight:500;color:var(--mut2)}
-html[data-theme="c"] .strip .v{font-size:24px;font-weight:700;letter-spacing:-.01em;color:var(--ink)}
-html[data-theme="c"] .strip .v,html[data-theme="c"] .paysum .v,html[data-theme="c"] .h-stats .v,html[data-theme="c"] td.num{font-variant-numeric:tabular-nums}
-html[data-theme="c"] .yrcard::after{display:none}
-html[data-theme="c"] .toast,html[data-theme="c"] #sndMsg{background:rgba(28,28,30,.92);color:#fff}
-
-/* ─── 設定頁：主題選擇的小色票 ─── */
-.sp-theme{display:flex;gap:4px;flex:none}
-.sp-theme i{width:14px;height:14px;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.08)}
-.th-prev{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.th-card{border:2px solid transparent;border-radius:16px;padding:0;background:none;cursor:pointer;text-align:left;font:inherit;color:var(--ink);overflow:hidden}
-.th-card.on{border-color:var(--pcol,var(--chang))}
-.th-card .th-pv{height:92px;padding:10px;display:flex;flex-direction:column;gap:6px}
-.th-card .th-pv .th-bar{height:10px;width:55%;border-radius:3px}
-.th-card .th-pv .th-cd{flex:1;padding:8px;display:flex;flex-direction:column;gap:5px}
-.th-card .th-pv .th-cd i{display:block;height:6px;border-radius:3px}
-.th-card .th-nm{display:block;padding:8px 10px 10px;font-size:13px;font-weight:700;background:var(--card)}
-.th-card .th-nm small{display:block;font-size:11px;font-weight:400;color:var(--mut);margin-top:2px;line-height:1.4}
-
-/* ─────────────────────────────────────────────
-   D｜童話故事書（2026-12-21）：象牙紙＋皇家藍＋燙金、星光閃爍、圓體標題＋Cinzel 英文小標
-   只取「經典童話動畫」的氛圍，不用任何角色、城堡、商標或品牌字體。
-   ───────────────────────────────────────────── */
-html[data-theme="d"]{
-  --paper:#FBF7EE; --card:#FFFFFF; --card2:#F3F0FA; --line:#E4DCF0;
-  --ink:#1F2552; --brown:#1A2160; --mut:#5E6390; --mut2:#8A8EB3;
-  --chang:#2F4FB0; --chang-soft:#E3E9FA;          /* 皇家藍 */
-  --wife:#D9508A;  --wife-soft:#FBE4EF;           /* 玫瑰粉 */
-  --green:#2FA58A; --green-soft:#DDF3EC; --green-ink:#1D7A64;
-  --gold:#C9A24A; --gold2:#F2D98A;
-  --sky:#FBF7EE;
-  --dot:1px solid #ECE5F5;
-  --soft:0 1px 0 rgba(201,162,74,.35),0 14px 30px -18px rgba(31,37,82,.45);
-  --serif:"Cinzel","Chiron GoRound TC",serif;   /* 英文燙金小標 */
-  --d-title:"Chiron GoRound TC","jf-openhuninn-2.1","PingFang TC",sans-serif;   /* 標題字（12/21 從宋體改成圓體）*/
-  --font-round:"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-}
-/* 背景：頂端一片藍紫夜空漸層、灑上小星星，往下融成象牙紙 */
-html[data-theme="d"] body{letter-spacing:.03em;background-color:var(--paper);
-  background-image:
-    radial-gradient(1.4px 1.4px at 12% 4%,#fff 50%,transparent 51%),
-    radial-gradient(1.1px 1.1px at 37% 9%,#fff 50%,transparent 51%),
-    radial-gradient(1.6px 1.6px at 68% 3%,#FFF3C4 50%,transparent 51%),
-    radial-gradient(1px 1px at 84% 11%,#fff 50%,transparent 51%),
-    radial-gradient(1.2px 1.2px at 55% 15%,#fff 50%,transparent 51%),
-    linear-gradient(180deg,#2B2F6E 0,#5B4C9A 140px,#C9B8E8 260px,var(--paper) 420px);
-  background-repeat:no-repeat;background-size:100% 520px,100% 520px,100% 520px,100% 520px,100% 520px,100% 520px}
-html[data-theme="d"] .gnav{background:rgba(43,47,110,.86);box-shadow:0 1px 0 rgba(242,217,138,.35)}
-html[data-theme="d"] .gnav .gtitle,html[data-theme="d"] .gbrand{color:#FFF6DA;font-family:var(--d-title);text-shadow:0 0 12px rgba(242,217,138,.55)}
-html[data-theme="d"] .gnav .gtitle::after{content:" ✦";font-size:.6em;color:var(--gold2);vertical-align:.35em;animation:d-tw 2.6s ease-in-out infinite}
-html[data-theme="d"] .glinks a{color:rgba(255,246,218,.72)}
-html[data-theme="d"] .glinks a.on{background:rgba(255,246,218,.16);color:#FFF6DA;box-shadow:inset 0 0 0 1px rgba(242,217,138,.5)}
-html[data-theme="d"] .gicon{color:rgba(255,246,218,.8)}
-html[data-theme="d"] .gnav .traveler{background:rgba(255,255,255,.14)}
-html[data-theme="d"] .gnav .traveler div{color:rgba(255,246,218,.75)}
-html[data-theme="d"] .gnav .traveler div.on{color:#fff;box-shadow:0 0 12px -2px var(--pcol,var(--chang))}
-/* 卡片：白卡＋細燙金邊、角落一顆星 */
-html[data-theme="d"] .card{border:1px solid rgba(201,162,74,.38);border-radius:22px;box-shadow:var(--soft);position:relative}
-html[data-theme="d"] .card::after{content:"✦";position:absolute;top:12px;right:16px;font-size:12px;color:var(--gold);opacity:.7;pointer-events:none;animation:d-tw 3.4s ease-in-out infinite}
-html[data-theme="d"] .card:nth-child(3n+2)::after{animation-delay:1.1s}
-html[data-theme="d"] .card:nth-child(3n)::after{animation-delay:2.2s}
-html[data-theme="d"] .card h3{font-family:var(--d-title);font-weight:700;letter-spacing:.1em;color:var(--brown)}
-html[data-theme="d"] .card h3::before{font-family:var(--serif);font-size:11px;letter-spacing:.24em;font-weight:700;
-  background:linear-gradient(90deg,#A8822F,#E9C766 45%,#A8822F);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-theme="d"] .h-title,html[data-theme="d"] .yrhead .big,html[data-theme="d"] dialog h2,html[data-theme="d"] .sp-hd h2,html[data-theme="d"] .t-title{font-family:var(--d-title)}
-html[data-theme="d"] .adv,html[data-theme="d"] .qsum,html[data-theme="d"] .exnext,html[data-theme="d"] .more,
-html[data-theme="d"] .h-chal,html[data-theme="d"] .h-stats div,html[data-theme="d"] .paysum div{border-radius:16px}
-html[data-theme="d"] .h-row{border-width:1px;border-radius:16px}
-html[data-theme="d"] .scene{border-radius:22px;border:1px solid rgba(201,162,74,.38)}
-html[data-theme="d"] .sp-group{border-radius:20px;border:1px solid rgba(201,162,74,.3)}
-html[data-theme="d"] dialog{border-radius:24px;border:1px solid rgba(201,162,74,.45)}
-html[data-theme="d"] dialog::backdrop,html[data-theme="d"] .milestone{background:rgba(31,37,82,.5)}
-/* 按鈕：皇家藍＋金色描邊的魔法光暈 */
-html[data-theme="d"] .btn,html[data-theme="d"] dialog button.go{box-shadow:0 0 0 1.5px var(--gold2) inset,0 8px 18px -8px var(--pcol,var(--chang))}
-html[data-theme="d"] .fab{background:radial-gradient(circle at 35% 30%,color-mix(in srgb,var(--pcol,var(--chang)) 70%,#fff),var(--pcol,var(--chang)) 60%);
-  box-shadow:0 0 0 2px var(--gold2),0 0 22px -2px color-mix(in srgb,var(--pcol,var(--chang)) 70%,transparent),0 10px 20px -8px rgba(31,37,82,.6)}
-html[data-theme="d"] .fab::after{content:"";position:absolute;inset:-6px;border-radius:50%;pointer-events:none;
-  background:radial-gradient(1.5px 1.5px at 20% 15%,#FFF3C4 50%,transparent 51%),radial-gradient(1.5px 1.5px at 85% 30%,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 70% 90%,#FFF3C4 50%,transparent 51%);
-  animation:d-tw 2s ease-in-out infinite}
-html[data-theme="d"] .tabbar{background:rgba(43,47,110,.92);box-shadow:0 0 0 1px rgba(242,217,138,.35),0 14px 30px -14px rgba(31,37,82,.7)}
-html[data-theme="d"] .tabbar button{color:rgba(255,246,218,.62)}
-html[data-theme="d"] .tabbar button.on{background:rgba(255,246,218,.14);color:#FFF6DA;box-shadow:inset 0 0 0 1px rgba(242,217,138,.45)}
-html[data-theme="d"] .tabbar button.on svg{color:var(--gold2);filter:drop-shadow(0 0 4px rgba(242,217,138,.8))}
-html[data-theme="d"] .gsum b,html[data-theme="d"] .exnext .big,html[data-theme="d"] .adv .d b,html[data-theme="d"] .preview b{color:var(--pcol,var(--chang))}
-html[data-theme="d"] .strip .v,html[data-theme="d"] .yrhead .big{color:var(--brown)}
-html[data-theme="d"] .yrcard::after{content:"ANNUAL";font-family:var(--serif);color:rgba(201,162,74,.12)}
-html[data-theme="d"] .toast,html[data-theme="d"] #sndMsg{background:#2B2F6E;color:#FFF6DA;box-shadow:0 0 0 1px rgba(242,217,138,.4)}
-@keyframes d-tw{0%,100%{opacity:.25;transform:scale(.85)}50%{opacity:1;transform:scale(1.15)}}
-@media(prefers-reduced-motion:reduce){html[data-theme="d"] *{animation:none!important}}
+/* ═══ 家的旅程 · 手繪暖色（2026-12-27 起唯一的外觀）═══
+   在 index.html 的基本樣式之後載入、覆蓋。<html data-theme="f"> 由每頁 <head> 的 gate.js 固定套上。
+   舊主題（みのわ、A–E）12/27 刪除，要找回看 git 歷史。 */
 
 /* ═══ 設定頁跟著主題（12/21：原本標題列、圖示、圓角寫死みのわ）═══ */
 /* 共通：圖示底色、步驟編號改用主題變數 */
@@ -241,170 +11,82 @@ html[data-theme] .sp-steps li::before{color:color-mix(in srgb,var(--chang) 75%,#
 html[data-theme] .sp-view.cur{box-shadow:-18px 0 30px -26px rgba(0,0,0,.4)}
 html[data-theme] .sp-view[data-v="home"]{box-shadow:none}
 
-/* A｜精修 */
-html[data-theme="a"] .sp-hd{background:rgba(251,246,230,.92)}
-html[data-theme="a"] .sp-group,html[data-theme="a"] .sp-steps{border-radius:var(--r-lg)}
-html[data-theme="a"] .sp-me,html[data-theme="a"] .sp-hero,html[data-theme="a"] .sp-app{border-radius:var(--r-lg)}
-html[data-theme="a"] .sp-ic{border-radius:10px}
-html[data-theme="a"] .sp-ic.b{background:#E4F0F1;color:#3A7783}
-html[data-theme="a"] .sp-hd h2{letter-spacing:.08em}
-
-/* B｜和紙手帳 */
-html[data-theme="b"] .sp,html[data-theme="b"] .sp-view{background-color:var(--paper);
-  background-image:linear-gradient(rgba(120,100,70,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(120,100,70,.07) 1px,transparent 1px);background-size:22px 22px}
-html[data-theme="b"] .sp-hd{background:rgba(245,240,228,.94);box-shadow:0 1px 0 var(--line)}
-html[data-theme="b"] .sp-hd h2{font-family:var(--serif)}
-html[data-theme="b"] .sp-back,html[data-theme="b"] .sp-x{border-radius:6px;box-shadow:none;border:1px solid var(--line)}
-html[data-theme="b"] .sp-group,html[data-theme="b"] .sp-steps,html[data-theme="b"] .sp-me,html[data-theme="b"] .sp-hero,html[data-theme="b"] .sp-app:not(.center){border-radius:6px;border:1px solid var(--line);box-shadow:var(--soft)}
-html[data-theme="b"] .sp-me{border-left:4px solid var(--pcol,var(--chang))}
-html[data-theme="b"] .sp-gl{font-family:var(--serif)}
-html[data-theme="b"] .sp-gl::before{padding:3px 8px;color:#4D4335;transform:rotate(-1.5deg);
-  background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--chang) 18%,#FFF8E6) 0 6px,color-mix(in srgb,var(--chang) 26%,#FFF8E6) 6px 12px)}
-html[data-theme="b"] .sp-ic{border-radius:6px}
-html[data-theme="b"] .sp-ic.b{background:#E5ECE4;color:#4F7350}
-html[data-theme="b"] .sp-seg,html[data-theme="b"] .sp-seg button{border-radius:4px}
-html[data-theme="b"] .sp-btn,html[data-theme="b"] .sp-in{border-radius:6px}
-html[data-theme="b"] .sp-sw{border-radius:6px}
-html[data-theme="b"] .sp-sw i{border-radius:4px}
-html[data-theme="b"] .th-card{border-radius:6px}
-
-/* C｜清爽 App（iOS 設定 app 的樣子） */
-html[data-theme="c"] .sp-hd{background:rgba(242,242,247,.88);box-shadow:0 .5px 0 rgba(0,0,0,.12)}
-html[data-theme="c"] .sp-hd h2{font-size:30px;font-weight:700;letter-spacing:0;color:var(--ink)}
-html[data-theme="c"] .sp-hd.sub h2{font-size:17px;font-weight:600}
-html[data-theme="c"] .sp-back{background:none;box-shadow:none;color:var(--chang);font-weight:400;font-size:17px;letter-spacing:0;padding-left:0}
-html[data-theme="c"] .sp-x{background:#E3E3E8;box-shadow:none;color:var(--mut)}
-html[data-theme="c"] .sp-gl{font-size:13px;font-weight:400;color:var(--mut2);letter-spacing:0;margin:24px 16px 6px}
-html[data-theme="c"] .sp-gl::before{display:none}
-html[data-theme="c"] .sp-group,html[data-theme="c"] .sp-steps{border-radius:12px;box-shadow:none}
-html[data-theme="c"] .sp-me,html[data-theme="c"] .sp-hero,html[data-theme="c"] .sp-app:not(.center){border-radius:12px;box-shadow:none}
-html[data-theme="c"] .sp-me{border-left:none}
-html[data-theme="c"] .sp-row{min-height:48px;padding:8px 16px}
-html[data-theme="c"] .sp-row+.sp-row{border-top:none;background:linear-gradient(#D1D1D6,#D1D1D6) 58px 0/calc(100% - 58px) .5px no-repeat}
-html[data-theme="c"] .sp-row:not(:has(.sp-ic))+.sp-row{background-position:16px 0;background-size:calc(100% - 16px) .5px}
-html[data-theme="c"] .sp-l{font-size:16px;font-weight:400;letter-spacing:0}
-html[data-theme="c"] .sp-l small{font-size:12px;letter-spacing:0}
-html[data-theme="c"] .sp-v{font-size:15px;letter-spacing:0}
-html[data-theme="c"] .sp-v:not(.ok):not(.warn){color:var(--mut2)}
-html[data-theme="c"] .sp-row.nav::after{width:7px;height:7px;border-width:2px;border-color:#C4C4C7}
-html[data-theme="c"] .sp-ic{width:30px;height:30px;border-radius:7px}
-html[data-theme="c"] .sp-ic svg{width:18px;height:18px}
-html[data-theme="c"] .sp-ic.y{background:var(--chang);color:#fff}
-html[data-theme="c"] .sp-ic.p{background:var(--wife);color:#fff}
-html[data-theme="c"] .sp-ic.g{background:var(--green);color:#fff}
-html[data-theme="c"] .sp-ic.b{background:#FF9500;color:#fff}
-html[data-theme="c"] .sp-seg{border-radius:9px;background:#E3E3E8;padding:2px}
-html[data-theme="c"] .sp-seg button{border-radius:7px;letter-spacing:0;font-weight:600}
-html[data-theme="c"] .sp-seg button.on{box-shadow:0 1px 3px rgba(0,0,0,.15)}
-html[data-theme="c"] .sp-btn,html[data-theme="c"] .sp-in{border-radius:12px;letter-spacing:0}
-html[data-theme="c"] .sp-btn.main{box-shadow:none}
-html[data-theme="c"] .sp-sw[aria-checked="true"]{background:#34C759}
-html[data-theme="c"] .sp-note{margin:8px 16px 0;font-size:13px;color:var(--mut2);letter-spacing:0}
-html[data-theme="c"] .sp-foot{letter-spacing:.05em}
-html[data-theme="c"] .th-card{border-radius:12px}
-
-/* D｜童話故事書：夜空標題列、金邊卡片、星星 */
-html[data-theme="d"] .sp,html[data-theme="d"] .sp-view{background-color:var(--paper);
-  background-image:radial-gradient(1.4px 1.4px at 15% 30px,#fff 50%,transparent 51%),radial-gradient(1.2px 1.2px at 48% 60px,#FFF3C4 50%,transparent 51%),
-    radial-gradient(1px 1px at 78% 24px,#fff 50%,transparent 51%),linear-gradient(180deg,#2B2F6E 0,#5B4C9A 120px,#C9B8E8 220px,var(--paper) 360px);
-  background-repeat:no-repeat;background-size:100% 420px}
-html[data-theme="d"] .sp-hd{background:rgba(43,47,110,.9);box-shadow:0 1px 0 rgba(242,217,138,.35)}
-html[data-theme="d"] .sp-hd h2{color:#FFF6DA;font-family:var(--d-title);text-shadow:0 0 12px rgba(242,217,138,.55)}
-html[data-theme="d"] .sp-hd:not(.sub) h2::after{content:" ✦";font-size:.55em;color:var(--gold2);vertical-align:.4em;animation:d-tw 2.6s ease-in-out infinite;display:inline-block}
-html[data-theme="d"] .sp-back,html[data-theme="d"] .sp-x{background:rgba(255,246,218,.14);color:#FFF6DA;box-shadow:inset 0 0 0 1px rgba(242,217,138,.45)}
-html[data-theme="d"] .sp-gl{color:#3A3F80}
-html[data-theme="d"] .sp-gl::before{font-family:"Cinzel",serif;font-weight:700;color:#9A7426}
-html[data-theme="d"] .sp-group,html[data-theme="d"] .sp-steps,html[data-theme="d"] .sp-me,html[data-theme="d"] .sp-hero,html[data-theme="d"] .sp-app:not(.center){
-  border:1px solid rgba(201,162,74,.38);box-shadow:var(--soft)}
-html[data-theme="d"] .sp-me{border-left:5px solid var(--pcol,var(--chang));position:relative}
-html[data-theme="d"] .sp-me::after{content:"✦";position:absolute;top:10px;right:14px;font-size:12px;color:var(--gold);animation:d-tw 3.2s ease-in-out infinite}
-html[data-theme="d"] .sp-ava{box-shadow:0 0 0 2px var(--gold2),0 0 16px -2px var(--pcol,var(--chang))}
-html[data-theme="d"] .sp-me-t b,html[data-theme="d"] .sp-hero b,html[data-theme="d"] .sp-app b{font-family:var(--d-title)}
-html[data-theme="d"] .sp-ic.b{background:#EAE4FA;color:#5B4C9A}
-html[data-theme="d"] .sp-seg button.on{box-shadow:0 0 0 1.5px var(--gold2) inset,0 4px 10px -4px var(--pcol,var(--chang))}
-html[data-theme="d"] .sp-sw[aria-checked="true"]{background:linear-gradient(90deg,var(--chang),#5B4C9A)}
-html[data-theme="d"] .sp-btn.main{background:var(--chang);box-shadow:0 0 0 1.5px var(--gold2) inset,0 8px 16px -8px var(--chang)}
-html[data-theme="d"] .sp-foot{color:var(--gold)}
-html[data-theme="d"] .sp-foot::before,html[data-theme="d"] .sp-foot::after{content:" ✦ ";color:var(--gold2)}
-html[data-theme="d"] .th-card{background:var(--card)}
-
-
 /* ─────────────────────────────────────────────
-   E｜雪鎮極光（2026-12-26 Chang 選定）：極光夜空＋雪地、紫色重點、冰塊重點數字
-   每個分頁一張原創插畫（art/snow/*.svg，貓和車是主角），畫在 body 背景最上面，導覽列往下讓出 --sn 的高度。
+   手繪暖色（2026-12-27）：桃色天空、白色大圓角卡、歪歪的手繪線稿（art/warm/*.svg，由 scripts/art_warm.py 產生）
+   插畫畫在 body 背景最上面，導覽列往下讓出 --sn 的高度。
    ───────────────────────────────────────────── */
-html[data-theme="e"]{
-  --paper:#EAF6FB; --card:#FFFFFF; --card2:#E6F3FA; --line:#C6E1EE;
-  --ink:#14345E; --brown:#123059; --mut:#48688C; --mut2:#5F7D9E;
-  --chang:#5B3FC4; --chang-soft:#E7E1FB;          /* 極光紫 */
-  --wife:#C9386A;  --wife-soft:#FBE1EA;           /* 貓的圍巾 */
-  --green:#1F9E7A; --green-soft:#D9F4EA; --green-ink:#117A5C;
-  --sky:#EAF6FB; --dot:1px solid #D3E8F2;
-  --soft:0 1px 0 #D3E8F2,0 14px 28px -22px rgba(18,53,102,.5);
+html[data-theme="f"]{
+  --paper:#F7F3F1; --card:#FFFFFF; --card2:#FBF1EA; --line:#EADFD8;
+  --ink:#2B2A33; --brown:#2B2A33; --mut:#685C5A; --mut2:#766966;
+  --chang:#2C62A8; --chang-soft:#DFEAF7;          /* 藍：貓的圍巾、屋頂 */
+  --wife:#B9382D;  --wife-soft:#FBE3DE;           /* 紅：車 */
+  --green:#4C8A5C; --green-soft:#E1EFDF; --green-ink:#34693F;
+  --sky:#FFE6D8; --dot:1px solid #EADFD8;
+  --soft:0 10px 26px -20px rgba(120,70,45,.45);
   --serif:"Chiron GoRound TC","PingFang TC",sans-serif;
   --font-round:"Chiron GoRound TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-  --ice:linear-gradient(118deg,rgba(255,255,255,.7) 0 16%,transparent 16.4% 46%,rgba(255,255,255,.5) 46.4% 55%,transparent 55.4%),linear-gradient(150deg,#D6F6FB,#9FDCED 55%,#C2B6F5);
-  --sn:272px; --sc:url(art/snow/home.svg);
+  --ice:#FFE6D8;                                  /* 重點數字的底色 */
+  --sn:272px; --sc:url(art/warm/home.svg);
 }
-html[data-theme="e"] body.mode-health{--sc:url(art/snow/health.svg)}
-html[data-theme="e"] body.mode-travel{--sc:url(art/snow/travel.svg)}
-html[data-theme="e"] body.mode-tcg{--sc:url(art/snow/tcg.svg)}
-html[data-theme="e"] body:not(.mode-health):not(.mode-travel):not(.mode-tcg):not(.mode-home):not(.mode-today){--sc:url(art/snow/fin.svg)}
-html[data-theme="e"] body{letter-spacing:.02em;background:var(--paper) var(--sc) center top/100% var(--sn) no-repeat}
-/* 導覽列：夜空色，插畫從後面透出來 */
-html[data-theme="e"] .gnav{background:rgba(18,53,102,.9);box-shadow:none;margin-bottom:calc(var(--sn) - 66px)}
-html[data-theme="e"] .gnav .gtitle,html[data-theme="e"] .gbrand{color:#fff;font-weight:800;letter-spacing:.06em}
-html[data-theme="e"] .glinks a{color:#CFE6F5}
-html[data-theme="e"] .glinks a.on{background:#fff;color:#123059;box-shadow:none}
-html[data-theme="e"] .gicon{color:#E3F1FA}
-html[data-theme="e"] .gnav .traveler{background:rgba(255,255,255,.16)}
-html[data-theme="e"] .gnav .traveler div{color:#DCEBF7}
-html[data-theme="e"] .gnav .traveler div.on{color:#fff}
-html[data-theme="e"] .domain{background:rgba(255,255,255,.12)}
-html[data-theme="e"] .domain button{color:#DCEBF7}
-html[data-theme="e"] .domain button.on{background:#fff;color:#123059}
-/* 卡片：白雪卡、右上一片雪花；小標不用英文大寫間距 */
-html[data-theme="e"] .card{border-radius:16px;box-shadow:var(--soft);position:relative}
-html[data-theme="e"] .card h3{font-weight:800;letter-spacing:.04em;color:var(--brown)}
-html[data-theme="e"] .card h3::before{letter-spacing:.06em;color:var(--pcol,var(--chang));font-family:var(--serif)}
-html[data-theme="e"] .card:not(.yrcard)::after{content:"";position:absolute;top:0;right:22px;width:46px;height:20px;pointer-events:none;
-  background:#BFE3F0;clip-path:polygon(0 0,100% 0,92% 38%,84% 20%,74% 100%,64% 24%,50% 55%,40% 18%,28% 82%,17% 20%,8% 45%)}
-html[data-theme="e"] .h-title,html[data-theme="e"] .yrhead .big,html[data-theme="e"] dialog h2,html[data-theme="e"] .t-title{font-weight:800}
-/* 重點數字封在冰塊裡 */
-html[data-theme="e"] .scene{border-radius:16px;box-shadow:var(--soft)}
-html[data-theme="e"] .scene .strip,html[data-theme="e"] .cg-hero,html[data-theme="e"] .t-cd:not(.now){background:var(--ice)}
-html[data-theme="e"] .scene .strip *,html[data-theme="e"] .cg-hv small,html[data-theme="e"] .cg-hv span,html[data-theme="e"] .cg-hv b,html[data-theme="e"] .t-cd:not(.now) *{color:#0F2C54}
-html[data-theme="e"] .scene .strip{border-top:6px solid #fff}
-html[data-theme="e"] .t-cd:not(.now){border-radius:0;box-shadow:none;clip-path:polygon(50% 0,93% 25%,93% 75%,50% 100%,7% 75%,7% 25%)}
-html[data-theme="e"] .qbar,html[data-theme="e"] .h-bar,html[data-theme="e"] .pbar{background:#D5EAF4}
-html[data-theme="e"] .qbar i,html[data-theme="e"] .h-bar i,html[data-theme="e"] .pbar i{background:linear-gradient(90deg,#7FD3E8,var(--pcol,var(--chang)))}
-html[data-theme="e"] .h-row.done .h-bar i{background:linear-gradient(90deg,#8FE6CB,var(--green))}
-html[data-theme="e"] .adv,html[data-theme="e"] .qsum,html[data-theme="e"] .exnext,html[data-theme="e"] .more,html[data-theme="e"] .h-chal,
-html[data-theme="e"] .h-stats div,html[data-theme="e"] .paysum div,html[data-theme="e"] .h-row{border-radius:14px}
-html[data-theme="e"] .yrcard::after{color:rgba(91,63,196,.07);letter-spacing:.02em}
-html[data-theme="e"] dialog{border-radius:18px}
-html[data-theme="e"] dialog::backdrop,html[data-theme="e"] .milestone{background:rgba(18,53,102,.55)}
+html[data-theme="f"] body.mode-health{--sc:url(art/warm/health.svg)}
+html[data-theme="f"] body.mode-travel{--sc:url(art/warm/travel.svg)}
+html[data-theme="f"] body.mode-tcg{--sc:url(art/warm/tcg.svg)}
+html[data-theme="f"] body:not(.mode-health):not(.mode-travel):not(.mode-tcg):not(.mode-home):not(.mode-today){--sc:url(art/warm/fin.svg)}
+html[data-theme="f"] body{letter-spacing:.02em;background:var(--paper) var(--sc) center top/100% var(--sn) no-repeat}
+/* 導覽列：接著天空的桃色 */
+html[data-theme="f"] .gnav{background:rgba(255,214,190,.94);box-shadow:none;margin-bottom:calc(var(--sn) - 66px)}
+html[data-theme="f"] .gnav .gtitle,html[data-theme="f"] .gbrand{color:#2B2A33;font-weight:800;letter-spacing:.06em}
+html[data-theme="f"] .glinks a{color:#5A4A45}
+html[data-theme="f"] .glinks a.on{background:#2B2A33;color:#FFFAF6;box-shadow:none}
+html[data-theme="f"] .gicon{color:#2B2A33}
+html[data-theme="f"] .gnav .traveler{background:#FFFAF6}
+html[data-theme="f"] .gnav .traveler div{color:#685C5A}
+html[data-theme="f"] .gnav .traveler div.on{color:#fff}
+html[data-theme="f"] .domain{background:#FFFAF6}
+html[data-theme="f"] .domain button{color:#5A4A45}
+html[data-theme="f"] .domain button.on{background:#2B2A33;color:#FFFAF6}
+/* 卡片：白色大圓角 */
+html[data-theme="f"] .card{border-radius:24px;box-shadow:var(--soft);position:relative}
+html[data-theme="f"] .card h3{font-weight:800;letter-spacing:.04em;color:var(--brown)}
+html[data-theme="f"] .card h3::before{letter-spacing:.06em;color:var(--pcol,var(--chang));font-family:var(--serif)}
+html[data-theme="f"] .h-title,html[data-theme="f"] .yrhead .big,html[data-theme="f"] dialog h2,html[data-theme="f"] .t-title{font-weight:800}
+/* 重點數字：桃色底 */
+html[data-theme="f"] .scene{border-radius:24px;box-shadow:var(--soft)}
+html[data-theme="f"] .scene .strip,html[data-theme="f"] .cg-hero,html[data-theme="f"] .t-cd:not(.now){background:var(--ice)}
+html[data-theme="f"] .scene .strip *,html[data-theme="f"] .cg-hv small,html[data-theme="f"] .cg-hv span,html[data-theme="f"] .cg-hv b,html[data-theme="f"] .t-cd:not(.now) *{color:#2B2A33}
+html[data-theme="f"] .t-cd:not(.now){border-radius:24px;box-shadow:none}
+html[data-theme="f"] .qbar,html[data-theme="f"] .h-bar,html[data-theme="f"] .pbar{background:#F1E4DB}
+html[data-theme="f"] .qbar i,html[data-theme="f"] .h-bar i,html[data-theme="f"] .pbar i{background:var(--pcol,var(--chang))}
+html[data-theme="f"] .h-row.done .h-bar i{background:var(--green)}
+html[data-theme="f"] .adv,html[data-theme="f"] .qsum,html[data-theme="f"] .exnext,html[data-theme="f"] .more,html[data-theme="f"] .h-chal,
+html[data-theme="f"] .h-stats div,html[data-theme="f"] .paysum div,html[data-theme="f"] .h-row{border-radius:20px}
+html[data-theme="f"] .yrcard::after{color:rgba(185,56,45,.06);letter-spacing:.02em}
+html[data-theme="f"] dialog{border-radius:26px}
+html[data-theme="f"] dialog::backdrop,html[data-theme="f"] .milestone{background:rgba(60,38,30,.5)}
 /* 按鈕、分頁列 */
-html[data-theme="e"] .btn,html[data-theme="e"] dialog button.go{border-radius:14px;box-shadow:none}
-html[data-theme="e"] .fab{box-shadow:0 0 0 3px #fff,0 10px 20px -8px rgba(18,53,102,.7)}
-html[data-theme="e"] .tabbar{background:#123566;border-radius:20px;box-shadow:0 -5px 0 -1px #fff,0 14px 28px -14px rgba(18,53,102,.8)}
-html[data-theme="e"] .tabbar button{color:#BCD6EA}
-html[data-theme="e"] .tabbar button.on{background:#fff;color:#123059;border-radius:14px;box-shadow:none}
-html[data-theme="e"] .tabbar button.on svg{color:var(--chang)}
-html[data-theme="e"] .gsum b,html[data-theme="e"] .exnext .big,html[data-theme="e"] .adv .d b,html[data-theme="e"] .preview b{color:var(--pcol,var(--chang))}
-html[data-theme="e"] .toast,html[data-theme="e"] #sndMsg{background:#123566;color:#fff}
+html[data-theme="f"] .btn,html[data-theme="f"] dialog button.go{border-radius:20px;box-shadow:none}
+html[data-theme="f"] .fab{box-shadow:0 0 0 3px #fff,0 10px 20px -8px rgba(120,70,45,.6)}
+html[data-theme="f"] .tabbar{background:#FFFAF6;border-radius:26px;box-shadow:0 8px 26px rgba(120,70,45,.2)}
+html[data-theme="f"] .tabbar button{color:#685C5A}
+html[data-theme="f"] .tabbar button.on{background:#2B2A33;color:#FFFAF6;border-radius:20px;box-shadow:none}
+html[data-theme="f"] .tabbar button.on svg{color:#FFC85A}
+html[data-theme="f"] .gsum b,html[data-theme="f"] .exnext .big,html[data-theme="f"] .adv .d b,html[data-theme="f"] .preview b{color:var(--pcol,var(--chang))}
+html[data-theme="f"] .toast,html[data-theme="f"] #sndMsg{background:#2B2A33;color:#fff}
 /* 設定頁 */
-html[data-theme="e"] .sp,html[data-theme="e"] .sp-view{background-color:var(--paper)}
-html[data-theme="e"] .sp-view[data-v="home"]{background:var(--paper) url(art/snow/home.svg) center top/100% 220px no-repeat}
-html[data-theme="e"] .sp-hd{background:rgba(18,53,102,.9);box-shadow:none}
-html[data-theme="e"] .sp-view[data-v="home"] .sp-hd{margin-bottom:140px}
-html[data-theme="e"] .sp-hd h2{color:#fff;font-weight:800}
-html[data-theme="e"] .sp-back,html[data-theme="e"] .sp-x{background:rgba(255,255,255,.16);color:#fff;box-shadow:none}
-html[data-theme="e"] .sp-group,html[data-theme="e"] .sp-steps,html[data-theme="e"] .sp-me,html[data-theme="e"] .sp-hero,html[data-theme="e"] .sp-app:not(.center){border-radius:16px;box-shadow:var(--soft)}
-html[data-theme="e"] .sp-me{border-left:none;background:var(--ice)}
-html[data-theme="e"] .sp-me-t,html[data-theme="e"] .sp-me-t *{color:#0F2C54}
-html[data-theme="e"] .sp-ic.b{background:#D6F0F8;color:#1F6E92}
-html[data-theme="e"] .sp-btn.main{background:var(--chang);box-shadow:none;border-radius:14px}
-html[data-theme="e"] .sp-sw[aria-checked="true"]{background:var(--chang)}
-html[data-theme="e"] .sp-foot{color:var(--mut)}
-@media(min-width:761px){html[data-theme="e"]{--sn:340px}html[data-theme="e"] .gnav{margin-bottom:calc(var(--sn) - 34px)}html[data-theme="e"] .sp-view[data-v="home"]{background-size:100% 300px}html[data-theme="e"] .sp-view[data-v="home"] .sp-hd{margin-bottom:220px}}
+html[data-theme="f"] .sp,html[data-theme="f"] .sp-view{background-color:var(--paper)}
+html[data-theme="f"] .sp-view[data-v="home"]{background:var(--paper) url(art/warm/home.svg) center top/100% 220px no-repeat}
+html[data-theme="f"] .sp-hd{background:rgba(255,214,190,.94);box-shadow:none}
+html[data-theme="f"] .sp-view[data-v="home"] .sp-hd{margin-bottom:140px}
+html[data-theme="f"] .sp-hd h2{color:#2B2A33;font-weight:800}
+html[data-theme="f"] .sp-back,html[data-theme="f"] .sp-x{background:#FFFAF6;color:#2B2A33;box-shadow:none}
+html[data-theme="f"] .sp-group,html[data-theme="f"] .sp-steps,html[data-theme="f"] .sp-me,html[data-theme="f"] .sp-hero,html[data-theme="f"] .sp-app:not(.center){border-radius:24px;box-shadow:var(--soft)}
+html[data-theme="f"] .sp-me{border-left:none;background:var(--ice)}
+html[data-theme="f"] .sp-me-t,html[data-theme="f"] .sp-me-t *{color:#2B2A33}
+html[data-theme="f"] .sp-ic.b{background:#DFEAF7;color:#2C62A8}
+html[data-theme="f"] .sp-btn.main{background:var(--chang);box-shadow:none;border-radius:20px}
+html[data-theme="f"] .sp-sw[aria-checked="true"]{background:var(--chang)}
+html[data-theme="f"] .sp-foot{color:var(--mut)}
+@media(min-width:761px){html[data-theme="f"]{--sn:340px}html[data-theme="f"] .gnav{margin-bottom:calc(var(--sn) - 34px)}html[data-theme="f"] .sp-view[data-v="home"]{background-size:100% 300px}html[data-theme="f"] .sp-view[data-v="home"] .sp-hd{margin-bottom:220px}}
+html[data-theme="f"] .domain button.on svg{color:#FFC85A}
+/* 「今天」沒有第二排連結，導覽列比較矮，插畫下方多讓一點 */
+@media(max-width:760px){html[data-theme="f"] body.mode-today .gnav{margin-bottom:calc(var(--sn) - 24px)}}

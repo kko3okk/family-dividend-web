@@ -3,7 +3,7 @@
      點磚塊從底部滑出完整卡片（把原本那張卡片暫時搬進滑出視窗，關掉再搬回去，
      所以卡片裡的按鈕、表單、各模組的重繪都照舊運作）。
    - 「今天」分頁（#todayApp）：把各分頁接下來的事排成時間線。
-   樣式在 layout.css；配色全部走主題變數，四個外觀主題共用這套排版。 */
+   樣式在 layout.css；配色全部走 themes.css 的變數。 */
 (function(){
 "use strict";
 const $ = id => document.getElementById(id);
