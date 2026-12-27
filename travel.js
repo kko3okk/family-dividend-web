@@ -123,12 +123,15 @@ function renderNext(list, today){
     </div>
     ${todayPlan ? `<div class="t-today"><span>今天</span>${esc(todayPlan)}</div>` : ""}
     ${links(t)}
+    <div class="tp-now" id="tpNow"></div>
+    <div id="tpDiff"></div>
     <div class="t-facts">
       ${(t.flights || []).map(f => `<div>${IC.plane}<span>${esc(f)}</span></div>`).join("")}
       ${(t.hotels || []).map(h => `<div>${IC.bed}<span>${esc(h)}</span></div>`).join("")}
     </div>
     <div id="tDL"></div>`;
   renderDL();
+  if (window.TravelPlan) window.TravelPlan.next(t);   // 預算、準備進度、跟上次比（travel-plan.js）
 }
 
 function renderLog(list, today){
@@ -282,6 +285,7 @@ async function load(){
 }
 
 async function render(){
+  if (window.TravelPlan) window.TravelPlan.places();
   try {
     const list = await load(), today = todayStr();
     renderCal(list, today); renderNext(list, today); renderLog(list, today);
