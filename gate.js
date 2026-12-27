@@ -89,20 +89,20 @@
   var css = document.createElement("style");
   css.textContent =
     "html.auth-locked body>*:not(#authLock){display:none!important}" +
-    "html.auth-locked,html.auth-locked body{background:#FFFCF6!important;overflow:hidden!important}" +
-    "#authLock{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px 16px;background:#FFFCF6;" +
-    "font:15px/1.6 'Chiron GoRound TC','PingFang TC','Noto Sans TC',system-ui,sans-serif;color:#5D3713}" +
-    "#authLock .box{width:100%;max-width:360px;background:#fff;border-radius:22px;padding:28px 22px 22px;box-shadow:0 18px 40px -22px rgba(93,55,19,.45);text-align:center}" +
-    "#authLock .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#FFF3C4;display:grid;place-items:center;color:#B98A00}" +
-    "#authLock h1{font-size:19px;margin:0 0 4px;letter-spacing:.06em}" +
-    "#authLock p{margin:0 0 16px;font-size:13px;color:#8A6A45}" +
-    "#authLock input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid #EADFC8;border-radius:12px;font:14px ui-monospace,Menlo,monospace;background:#FFFCF6;color:#5D3713;outline:none}" +
-    "#authLock input:focus{border-color:#DEAE0B}" +
-    "#authLock button{margin-top:12px;width:100%;padding:12px;border:none;border-radius:12px;background:#DEAE0B;color:#fff;font:700 15px/1 inherit;letter-spacing:.1em;cursor:pointer}" +
+    "html.auth-locked,html.auth-locked body{background:#F4F3F2!important;overflow:hidden!important}" +
+    "#authLock{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(90vw 420px at 100% 0,#F9CDB6 0,rgba(249,205,182,0) 72%),radial-gradient(80vw 380px at 0 0,#DFE2F4 0,rgba(223,226,244,0) 70%),#F4F3F2;" +
+    "font:15px/1.6 'Inter','PingFang TC','Noto Sans TC',system-ui,sans-serif;color:#1C1C1F}" +
+    "#authLock .box{width:100%;max-width:360px;background:#fff;border-radius:22px;padding:28px 22px 22px;box-shadow:0 4px 30px rgba(80,50,40,.1);text-align:center}" +
+    "#authLock .ic{width:54px;height:54px;margin:0 auto 10px;border-radius:50%;background:#E2EDFB;display:grid;place-items:center;color:#2F74C9}" +
+    "#authLock h1{font-size:20px;font-weight:500;margin:0 0 4px}" +
+    "#authLock p{margin:0 0 16px;font-size:14px;color:#66656B}" +
+    "#authLock input{width:100%;box-sizing:border-box;padding:12px 14px;border:1.5px solid transparent;border-radius:14px;font:16px ui-monospace,Menlo,monospace;background:#F3F1F0;color:#1C1C1F;outline:none}" +
+    "#authLock input:focus{border-color:#2F74C9}" +
+    "#authLock button{margin-top:12px;width:100%;min-height:48px;border:none;border-radius:999px;background:#2F74C9;color:#fff;font-family:inherit;font-size:16px;font-weight:500;cursor:pointer}" +
     "#authLock button:disabled{opacity:.6}" +
     "#authLock .msg{min-height:20px;margin-top:10px;font-size:13px}" +
     "#authLock .msg.err{color:#BE123C}#authLock .msg.ok{color:#0E9F6E}" +
-    "#authLock small{display:block;margin-top:14px;font-size:11.5px;color:#A88B66;line-height:1.55;text-align:left}";
+    "#authLock small{display:block;margin-top:14px;font-size:13px;color:#66656B;line-height:1.55;text-align:left}";
   (document.head || document.documentElement).appendChild(css);
   document.documentElement.classList.add("auth-locked");
 

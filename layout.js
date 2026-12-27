@@ -30,7 +30,8 @@ const SUM = {
     return cut(`${nm ? nm.childNodes[0].textContent : ""} ${n ? n.textContent : ""}`, 26); },
   secPay: c => { const y = txt("payYear"), p = c.querySelectorAll(".payrow.pend").length;
     return (y && y !== "–" ? `今年 ${y}` : "") + (p ? ` · ${p} 筆待確認` : ""); },
-  secTx: () => txt("txLab"),
+  secTx: () => txt("txLab").replace(/月(\d)/, "月 $1"),
+  secSpend: c => { const b = c.querySelector(".sp-big"), d = b && b.previousElementSibling; return b ? `${d ? d.textContent + " " : ""}${b.textContent}` : ""; },
   yrCard: () => "逐年股息",
   secMap: () => { const v = txt("famDiv"); return v && v !== "–" ? `家庭合計 ${v}` : "存股里程碑地圖"; },
   secTPick: c => { const n = c.querySelector(".tp-top strong"), s = c.querySelector(".tp-score"); return n && s ? `${n.textContent} ${s.textContent} 分` : ""; },
@@ -39,7 +40,7 @@ const SUM = {
   secHMoves: () => "動作圖解與每日目標",
 };
 const CONF = {
-  fin:    { tiles: [["secTodo","y"],["secAdv"],["secHold"],["secEx"],["secPay","g"],["yrCard"],["secMap","v",{ en:"JOURNEY", t:"存股旅程地圖" }],["secTx"]] },
+  fin:    { tiles: [["secTodo","y"],["secAdv"],["secHold"],["secEx"],["secPay","g"],["secSpend"],["yrCard"],["secMap","v",{ en:"JOURNEY", t:"存股旅程地圖" }],["secTx"]] },
   health: { hero: "secHToday", tiles: [["secHBody"],["secHCal"],["secHMoves","g"]] },
   mj:     { hero: "secMJNext", tiles: [["secMJPen"],["secMJLog","p"],["secMJGuide"]] },
   home:   { hero: "secHsOver", tiles: [["secHsMap","v"],["secHsTrade"],["secHsList"],["secHsArea"],["secHsLog"]] },
@@ -132,7 +133,7 @@ function build(){
 const sheet = document.createElement("div");
 sheet.className = "ly-sheet"; sheet.id = "lySheet"; sheet.setAttribute("aria-hidden", "true");
 sheet.innerHTML = `<div class="ly-scrim" data-close></div>
-  <div class="ly-panel" role="dialog" aria-modal="true" aria-labelledby="lySheetT">
+  <div class="ly-panel" role="dialog" tabindex="-1" aria-modal="true" aria-labelledby="lySheetT">
     <div class="ly-grab" aria-hidden="true"></div>
     <header class="ly-sh-hd"><span class="ly-sh-tt"><span class="ly-en" id="lySheetEn"></span><b id="lySheetT"></b></span>
       <button type="button" class="ly-x" data-close aria-label="關閉"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M7 7l10 10M17 7 7 17"/></svg></button></header>
@@ -155,7 +156,7 @@ function openCard(id){
   sheet.classList.add("on"); sheet.setAttribute("aria-hidden", "false");
   document.body.classList.add("ly-sheet-open");
   $("lySheetBody").scrollTop = 0;
-  setTimeout(() => { const x = sheet.querySelector(".ly-x"); if (x) x.focus({ preventScroll: true }); }, 30);
+  setTimeout(() => { const x = sheet.querySelector(".ly-panel"); if (x) x.focus({ preventScroll: true }); }, 30);
   // 地圖這類要量寬度的內容，搬進來後通知重排
   try { window.dispatchEvent(new Event("resize")); } catch(e){}
   try { Snd.fx("tap"); } catch(e){}
@@ -277,14 +278,14 @@ async function renderToday(){
     } catch(e){}
 
     evs.sort((a, b) => a.days - b.days || (a.now ? -1 : 0) - (b.now ? -1 : 0));
-    // 一張清單卡：第一件放大，其餘照日期；超過 6 件先收起來
+    // 一張清單卡：第一件放大，其餘照日期；超過 5 件先收起來
     const dt = new Date(), n = evs.filter(e => e.days <= 0 && !e.done).length;
     let h = `<div class="td-c"><div class="td-top"><b>${dt.getMonth() + 1} 月 ${dt.getDate()} 日 星期${WD[dt.getDay()]}</b><span>${n ? `今天 ${n} 件` : "今天沒事"}</span></div>`;
     const list = evs.slice(); if (list[0]) list[0].first = true;
-    const show = tdAll ? list : list.slice(0, 6);
+    const show = tdAll ? list : list.slice(0, 5);
     if (show.length) h += `<ol class="td-list">${show.map(evHTML).join("")}</ol>`;
     else h += `<div class="t-empty">接下來沒有排定的事，好好休息。</div>`;
-    if (list.length > 6) h += `<button type="button" class="td-more">${tdAll ? "收起來" : `還有 ${list.length - 6} 件`}</button>`;
+    if (list.length > 5) h += `<button type="button" class="td-more">${tdAll ? "收起來" : `還有 ${list.length - 5} 件`}</button>`;
     h += "</div>";
     box.innerHTML = h;
   } finally { tdBusy = false; }

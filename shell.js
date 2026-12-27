@@ -37,6 +37,8 @@ top.innerHTML = `<nav class="sh-pill sh-tabs" aria-label="分頁"><button data-m
 const page = document.createElement("div"); page.className = "sh-page"; page.innerHTML = `<h1></h1><button type="button">＋ 記一筆</button>`;
 const nav = $("gnav"); nav.parentNode.insertBefore(top, nav); nav.parentNode.insertBefore(page, nav);
 page.querySelector("button").onclick = () => $("addBtn").click();
+const tip = document.createElement("div"); tip.className = "sh-tip"; tip.setAttribute("role", "status"); B.appendChild(tip); let tipT = null;
+function tell(s){ tip.textContent = s; tip.classList.add("on"); clearTimeout(tipT); tipT = setTimeout(() => tip.classList.remove("on"), 1900); }
 function who(){ return (typeof person !== "undefined" && person) || "chang"; }
 function sync(){
   const m = cur(), mb = top.querySelector('[data-m="mid"]'), show = m === "today" || m === "hub" ? mid() : m;
@@ -51,7 +53,7 @@ function sync(){
 top.addEventListener("click", e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.id === "shSet"){ window.Settings.open(); return; }
-  if (b.id === "shWho"){ const d = document.querySelector(`#traveler [data-p="${who() === "wife" ? "chang" : "wife"}"]`); if (d) d.click(); setTimeout(() => { sync(); hubData(); }, 60); return; }
+  if (b.id === "shWho"){ const d = document.querySelector(`#traveler [data-p="${who() === "wife" ? "chang" : "wife"}"]`); if (d) d.click(); setTimeout(() => { sync(); hubData(); tell(who() === "wife" ? "現在看的是老婆的資料" : "現在看的是 Chang 的資料"); }, 60); return; }
   go(b.dataset.to || b.dataset.m);
 });
 
@@ -132,5 +134,41 @@ let t = null; const later = () => { clearTimeout(t); t = setTimeout(hubData, 200
 new MutationObserver(sync).observe(B, { attributes: true, attributeFilter: ["class"] });
 const navh = () => document.documentElement.style.setProperty("--navh", top.offsetHeight + "px"); navh(); addEventListener("resize", navh); setTimeout(navh, 400);
 window.Shell = { sync, pages: PAGE, mid };
+
+/* ── 手機的「返回」：先關滑出視窗／設定，再回上一頁，不會直接離開網站 ── */
+const want = () => ({ m: cur(), o: B.classList.contains("ly-sheet-open") ? "sheet" : B.classList.contains("set-open") ? "set" : "" });
+let skip = false;
+function track(){
+  if (skip) return;
+  const w = want(), s = history.state && history.state.m ? history.state : null, put = (o, fn) => { try { history[fn](o, ""); } catch(e){} };
+  if (!s) { put(w, "replaceState"); return; }
+  if (s.m === w.m && s.o === w.o) return;
+  if (s.o && !w.o){                                   // 用 ✕ 關掉的：把那一格歷史一起退掉
+    if (s.m === w.m){ skip = true; history.back(); } else put(w, "replaceState");
+    return;
+  }
+  if (s.o && w.o){ put(w, "replaceState"); return; }
+  if (s.m !== w.m) put({ m: w.m, o: "" }, "pushState");
+  if (w.o) put(w, "pushState");
+}
+addEventListener("popstate", e => {
+  const s = e.state;
+  if (skip){ skip = false; track(); return; }
+  if (!s || !s.m) return;
+  skip = true;
+  if (!s.o){ if (B.classList.contains("ly-sheet-open")) window.Layout.close(); if (B.classList.contains("set-open")) window.Settings.close(); }
+  if (s.m !== cur()) window.Health.setMode(s.m, true);
+  skip = false;
+  if (s.o && !want().o) try { history.replaceState(want(), ""); } catch(err){}
+});
+{ const s = history.state; if (s && s.m && PAGE[s.m] && s.m !== cur() && !location.hash) window.Health.setMode(s.m, false);   // 從旅程頁回來，停在原本那一頁
+  try { history.replaceState({ m: cur(), o: "" }, ""); } catch(e){} }
+new MutationObserver(track).observe(B, { attributes: true, attributeFilter: ["class"] });
+
+/* 鍵盤跳出來時，輸入框跟著移到鍵盤上面 */
+if (window.visualViewport){
+  const vv = window.visualViewport, mv = () => { const k = document.activeElement === q ? Math.max(0, innerHeight - vv.height - vv.offsetTop) : 0; ask.style.bottom = k > 60 ? k + 10 + "px" : ""; };
+  vv.addEventListener("resize", mv); vv.addEventListener("scroll", mv); q.addEventListener("blur", () => setTimeout(mv, 80)); q.addEventListener("focus", () => setTimeout(mv, 250));
+}
 sync(); hubData();
 })();

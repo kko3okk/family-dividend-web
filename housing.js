@@ -9,7 +9,7 @@ const wan = n => Math.round(num(n)).toLocaleString("zh-Hant");
 const OWNER = "kko3okk", REPO = "family-dividend-data", FILE = "housing.json";
 const tk = () => { try { return localStorage.getItem("gh_token") || ""; } catch(e){ return ""; } };
 const dec = s => new TextDecoder().decode(Uint8Array.from(atob(s.replace(/\n/g, "")), c => c.charCodeAt(0)));
-const COL = ["#C0623B", "#4A80B8", "#5B9A6B", "#C98418", "#8A6FC4"];
+const COL = ["#C4573A", "#2F74C9", "#3F8F55", "#B8780A", "#7A55C7"];
 
 let D = null, loading = null, hide = new Set(), pick = null;
 
@@ -111,7 +111,7 @@ function renderArea(){
   const vals = zs.flatMap(z => A[z].map(r => r.med)), y0 = Math.floor(Math.min(...vals) / 200) * 200, y1 = Math.ceil(Math.max(...vals) / 200) * 200;
   const X = v => L + (v - x0) / Math.max(1, x1 - x0) * (W - L - R), Y = v => T + (1 - (v - y0) / (y1 - y0)) * (H - T - B);
   const yt = []; for (let v = y0; v <= y1; v += 400) yt.push(v);
-  const ZC = { "沙鹿區": "#C0623B", "龍井區": "#4A80B8", "西屯區": "#8A6FC4" };
+  const ZC = { "沙鹿區": "#C4573A", "龍井區": "#2F74C9", "西屯區": "#7A55C7" };
   $("hsAreaBox").innerHTML = `
     <svg class="hs-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="沙鹿、龍井、西屯新三房含車位成交總價中位數，每季">
       ${yt.map(v => `<line x1="${L}" x2="${W - R}" y1="${Y(v)}" y2="${Y(v)}" class="g"/><text x="${L - 6}" y="${Y(v) + 4}" class="ya">${wan(v)}</text>`).join("")}
