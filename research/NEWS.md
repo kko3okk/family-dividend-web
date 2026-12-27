@@ -1,6 +1,6 @@
 # 每日新聞追蹤（自動）
 
-**更新：2026-12-27 07:43　涵蓋：近 2 日**
+**更新：2026-12-28 07:57　涵蓋：近 2 日**
 
 標題與連結來自 Google News RSS，僅供索引；判讀段落由 Claude API 依標題產生，**只看標題、未讀全文**，重大事項請點原文確認。
 
@@ -13,18 +13,19 @@
 ### 800V電源鏈
 
 **NVIDIA 800V 夥伴名單是否新增台廠**　（搜尋：NVIDIA 800V 合作夥伴 台廠）
-- 12/25 [整理包／黃仁勳概念股笑了！輝達季度財報超預期 完整台廠供應鏈名單、潛在受惠股一次看 - 經濟日報](https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQUlViSHpPeDVlY29yaHFNNE5NcVlUQnE3ZThTcXRGNHgxYTVPOVVTRDlaTDV6Zml5WEwxVHNSeGFDcnVHUHhRSW15SzNpU0dYVDU3dThWNEVCbkZI?oc=5)
+- 近兩日無相關新聞
 
 **漢磊 8吋 SiC 驗證**　（搜尋：漢磊 SiC 驗證）
 - 近兩日無相關新聞
 
 **台達電 800V 電源櫃出貨**　（搜尋：台達電 800V）
+- 12/26 [台達電如何提升資料中心效率？ - CMoney](https://news.google.com/rss/articles/CBMie0FVX3lxTE1lS2ZhTmhXWmpQbG50N1lLZGVYbllIREdXekx4R0pBUktDYW4zeG9xajhidkttOWROS0lpbG5zNWRob0pnd3hhY3FxUUd6bGVfZnhyM19tNDhSSC11eWVjZ2ZLNmx5eWhlUEFJSERYYnVPUV9mUm5jay01QQ?oc=5)
 - 12/26 [台達電 2308：2028 年 EPS 共識太樂觀，但市場也看得太悲觀 - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTE5SdEFXeGFKLUxjeHNjMmhNdmM3akVyRVdRVldVdVh2cXVtZnZOOGdzbThXX1UwNGxla2ZyRXFLUWlEbjJpc01CSXJxQXZTVkVDM1NkU2ZldnJpU1ZsX2fSAWNBVV95cUxOMGFCS0pBSnRQZnNnYUNqaldvSmxla1BEd1l4Nm1GLTFheU85Tk1JOGF6UkYxUEtEenBTNVZxbnVSUTY5OV9CQndhdk96NXJXMUZYcVNqNG9WajJudnUxVnYwRnM?oc=5)
-- 12/25 [整理包／黃仁勳概念股笑了！輝達季度財報超預期 完整台廠供應鏈名單、潛在受惠股一次看 - 經濟日報](https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQUlViSHpPeDVlY29yaHFNNE5NcVlUQnE3ZThTcXRGNHgxYTVPOVVTRDlaTDV6Zml5WEwxVHNSeGFDcnVHUHhRSW15SzNpU0dYVDU3dThWNEVCbkZI?oc=5)
-- 12/25 [打入美系客戶800V平台車款供應鏈！「精密零組件廠」手握6年、30億元長單明年AI相關產品逐步放量 - FTNN 新聞網](https://news.google.com/rss/articles/CBMiS0FVX3lxTE1WWGVkUDFuSEVEbjlNOFlUSmV2c3gyQUhPRDJ1LVhwZFZmdnVWUXl1WjAycVF6WEVYRVZBeGcxLURiaWJqY3A1SDZfUQ?oc=5)
+- 12/28 [光寶科、台達電 搶攻HVDC商機 - 中時新聞網](https://news.google.com/rss/articles/CBMia0FVX3lxTE5KdlJ5RVZjb1J5UDd5MEhaLUY0Njk5U2ZJaFktT1YxZ3VoaGNCaEVmMURJNVFhRHYxNFhYV3llY085SXZCQmRVUkRXc3VxM2RkR25oM1VvRURHMmtHX2pnNmNXalNyYTMzUEEw?oc=5)
 
 **光寶科 Vera Rubin 驗證**　（搜尋：光寶科 800V Power Rack）
-- 12/25 [整理包／黃仁勳概念股笑了！輝達季度財報超預期 完整台廠供應鏈名單、潛在受惠股一次看 - 經濟日報](https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQUlViSHpPeDVlY29yaHFNNE5NcVlUQnE3ZThTcXRGNHgxYTVPOVVTRDlaTDV6Zml5WEwxVHNSeGFDcnVHUHhRSW15SzNpU0dYVDU3dThWNEVCbkZI?oc=5)
+- 12/27 [光寶科 全年AI貢獻拉升至3成 - 自由時報](https://news.google.com/rss/articles/CBMiWEFVX3lxTE9IRkNWS0k3LTI0RkgydE8wZERERFRNbzNZLTQxVlMyeXpzdUtFQmZPbkdvbGlmdGwwS0FZajkwcnNEdWowTzc1ZUxGYS10eEtQbkZDR2ktQ2I?oc=5)
+- 12/28 [光寶科、台達電 搶攻HVDC商機 - 中時新聞網](https://news.google.com/rss/articles/CBMia0FVX3lxTE5KdlJ5RVZjb1J5UDd5MEhaLUY0Njk5U2ZJaFktT1YxZ3VoaGNCaEVmMURJNVFhRHYxNFhYV3llY085SXZCQmRVUkRXc3VxM2RkR25oM1VvRURHMmtHX2pnNmNXalNyYTMzUEEw?oc=5)
 
 **800V HVDC 採用時程**　（搜尋：800V HVDC 資料中心 時程）
 - 近兩日無相關新聞
@@ -42,78 +43,77 @@
 - 近兩日無相關新聞
 
 **ABF 載板報價與擴產**　（搜尋：ABF 載板 漲價 欣興 南電 景碩）
-- 12/26 [高階載板大缺貨！輝達攜手景碩、博通新加坡廠提前開幕 4台廠加速擴產 - FTNN 新聞網](https://news.google.com/rss/articles/CBMiS0FVX3lxTE9xQTQzRzFlUTFjOGhnVlozdmN3S3FrSm91clhaMUZJd1FTbWtkT2lUQ19jYmhoaU9WNkVuMTcyREs2RDVLRnRGLVd5QQ?oc=5)
-- 12/25 [Ibiden 喊載板訂單滿到2035年 欣興景碩等積極擴產搶市 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBtUzczOERheGN0Nk9CSmdaaTlkN1V2dXZRYTRtbnVRVmh5SzFlYVFTTE13NlBTZWl6LTVuM095X3dlU0FMZjBKLTFiWW11MUpvR0ZyLTRlcmh3UdIBX0FVX3lxTE00RjdyR2puS0ZWV0VfRFZNdVYzaTI5SkFPeTRadlVfcFJHeUh5SlI1bWhKWkhtaGhzVUZiVlJVSFBXUHJ2QmV6YTJWay1MUDVRcmNOdXBjQzRfUjFna1pz?oc=5)
-- 12/25 [股本大小代表什麼？台積電約有 2,593 萬張股票，股本大就比較有錢嗎｜薑還是老的辣 基本面篇 EP04 - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTE5XVHJrc045ZXhrc2VmalA1UTdwYXE4bWJ5VDBETWZSajRNY2hXUlJxZkVJLXJWRmlJWnp1NXI4ZWJZZ2J2dmdQQzNzUGRPTE8xVi0zVnVlVEluSktMT3fSAWNBVV95cUxORzZnTjNneG1VWUJac21mME1xanViV1hUbG1Qa0Q2MTM4RUlVM2psOTJaMDBLeHQ3eHFiaTh3WmhRY1BWZzFqRks0MEZZZW5wdGVEdThySE01ZVY5OVRza0UwcDg?oc=5)
+- 12/27 [明年買欣興還是南亞科？估值殺過頭現轉機！專家示警2027下半年防下殺：內行人早選「它」 - 上市櫃 - 旺得富理財網](https://news.google.com/rss/articles/CBMiakFVX3lxTFBjRVJBMk5IRnNsb0dqempVZmdSMGh1ZVNiVFNMX2xUVTNiSVpiVENXQjJXaWtOYWFzN0o1RWczM1g0c2NaTDBmNXRmVkdjak91dk1CTl80NmxIenRPWmhxVXNlc3h2SDQ2elE?oc=5)
+- 12/27 [記憶體、ABF載板是退燒還是利多出盡？專家曝內行人2027首選「它」：本益比有50%至100%以上差距 - FTNN 新聞網](https://news.google.com/rss/articles/CBMiS0FVX3lxTFBsSVlVOXl4bV9iMGd0dW55cm9RdW9tbndVQUE2UkdiZEdzZ3JURXBfSTVYVVdiUk8yZUQtSWVNNlFkanBWR0VRY2RfOA?oc=5)
+- 12/26 [6274 台燿- 景碩、南電、台燿外資砍價2成官法人逆風挺它明年賺8.3個股本- 股市爆料同學會 - CMoney](https://news.google.com/rss/articles/CBMiWEFVX3lxTE5nMm1LREt4LW9Nd3VRWDFaUEJTeU5GUmJSR29FaFYzeTEzY1JHdFkyNmFaUXBwZUtxaUpCX3ZZRHRINDdDcl9LWVlJc0VHdmhQREFETUoya0U?oc=5)
 - 12/26 [輝達、英特爾、超微搶載板！日本大廠產能幾乎被訂光 欣興、景碩明年開新產能 - FTNN 新聞網](https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ldTFtM3dsbENWUlZRWDF4NG5aMWREYXluMk9BOEd6d2FTSEtNMHN5QlNLRnhaWVFLLTN3NEhlZ1AxX3pacTFmUkJqNA?oc=5)
 - 12/26 [美銀下修台燿、景碩、南電目標價 仍喊買進 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE9ycU1MTDFta0NpWGJQQTlZTkZITlNUaExuOS1QYzA1OGk3TlpPWlJLTlJaZDFMeC1wMl85TlZuS2tJVFI3Sjd6dlVzU0VqYm0wV2lKaDNCc2h6UdIBX0FVX3lxTE5vb2F6SkRiWHpkdWVqNUdIWUdrZS0tR3FXbE1fcWtteURWOWFPMTFLaHZ5NjhpWVpnem1hczdSY3UzMUJIWDNlajlkQWM4VTNkU3BnRENVTS1KOVhVVEtr?oc=5)
-- 12/26 [日載板龍頭喊訂單滿到2035 擴產不及 欣興、景碩等迎轉單 - 經濟日報](https://news.google.com/rss/articles/CBMid0FVX3lxTE13MDdOZUNPVGozYlZNM0t4T0xCMm93bkxtSkhsa1ZXZzZQVmszQjdYZ2VlWENMbUZ0czlQamptYzhZZU5mbnhsUlotY2Y5ZHhmN3o1M3ZROUJ4WFNUT1ZqbEhFYktHOE5nTHNYaUg1alBWeHA2enJB0gFfQVVfeXFMT1hBQXR5T19WYy00ajdTWlhKQUJzdEoyWTZtODcwVjhsWV9uN0M0QWgtUWd4TXRCckhqX1ZpLUh2eGpRa0lJYnlhYXc1a1oyaWlKdXJ2QUpDNU1DTFdpLUk?oc=5)
+- 12/27 [3037 欣興- 股市最新爆料，掌握股友們對眾個股股價、技術分析、新聞的第一手... - 股市爆料同學會 - CMoney](https://news.google.com/rss/articles/CBMiWEFVX3lxTE95WFBOTGZFOWVxU2U2WHV4a1NRcmpJZDJnaV93eXBSMEg5RDRYaEZQdEZuYy1BNnQ3TzFXSnAzSlFJMUZ6ZUxzQ1h0eGNKbGVxMWNJZnZWbDc?oc=5)
 
 
 ### 第9條觸發
 
 **DRAM 大廠漲價**　（搜尋：三星 SK海力士 美光 漲價 DRAM 合約價）
 - 12/27 [NAND暴跌59%！ - 鉅亨號](https://news.google.com/rss/articles/CBMiSEFVX3lxTFBYSUpDd2Y4cGczWW1wRnpWUnNDbmhCbTFhdlY5bFkxMVJUYkdjNnJ4THplSDQ0MFVfU2toQS02M05FQWRIWXVRYQ?oc=5)
-- 12/25 [合約定價策略、量價齊揚成優勢！三星明年有望重返HBM市佔第一 - TVBS新聞](https://news.google.com/rss/articles/CBMiT0FVX3lxTE9ROVpUUWgxT1ZlRmxvdkU3bmVmaUc3MXppbnJ3NkdySkMya3BfZmVWM2RmNk9hWE00dXFRR2ZFTGMzQXF0azBfV0gwZEpNdjA?oc=5)
-- 12/25 [記憶體價格反轉？NAND Flash高點崩跌59%、DDR5跌了18% - 鉅亨網](https://news.google.com/rss/articles/CBMiT0FVX3lxTE8zYXZZRE50V1dDdVR2Y0ZMSzY3d0R4bk1XdWFyYll2OXU4ZmYwd25aUDVVU0t2QjVDNGRzOWg5dU1YWndHb1V0M1kzMklFek0?oc=5)
-- 12/26 [威剛狂掃貨! 陳立白：明年DRAM需求仍驚人| 科技 - 非凡新聞台](https://news.google.com/rss/articles/CBMiXEFVX3lxTE5PLTEyZmxxRWNraWxINzhsUnpGaDNIT3ZLY1dSZlRoZ0gzZ2tNQ3pXOEM4aVI3U1l2MmFyVUZlelJSTEZtNDdyOTVQNE9jVlRVSFotX3ZnUmJyejkz?oc=5)
+- 12/27 [記憶體巨頭SK海力士赴美上市在即，你需要了解的一些關鍵資訊 - TradingKey](https://news.google.com/rss/articles/CBMivAFBVV95cUxNdGcwZEUwbFIwbFVWTXZ3ampvMUZuX205NzN2RnNIUzg0QmhMZGlfb3AzenRPa3dUSmdmTUIzZHBHM2NCWUFOeXNtX19wSXRXbE9HMDBfTkcxSDNjb29qakJlT1BIN1Zhem9kbDVwcm1lRWg3NXNhUWFQbkdDc1luWlYxdURvc1pUWi1qZW5Ib1lqYTl4c2pBWlJiX3RZYUE1NldJT1l5NC1GQS1oM2VHWjhtUEFUWXUzLVNOcA?oc=5)
+- 12/26 [威剛狂掃貨! 陳立白：明年DRAM需求仍驚人| 科技 - 非凡新聞台](https://news.google.com/rss/articles/CBMiW0FVX3lxTFBXVkd6Zlp4TWY1N2tHY3g0S09janU5UFVmQ3VyNXNMaVpzNXBBbUpUXzdObEhqekFLQUR2T0hacFF0OXV0Qk9uVG9kSXhQeVh5WmtGSGdiMjljVk0?oc=5)
 - 12/26 [AI巨頭搶記憶體搶到2033年！三星、SK海力士供貨合約延至7年美光手握1720億美元待履約訂單 - FTNN 新聞網](https://news.google.com/rss/articles/CBMiS0FVX3lxTFBHQjdyQUhfdFdMMUxvX3ZOckxPODB1RkdYNkI1WmFSQXUwOWdfc2dwQjNTdkRIVmsyZHhFSmYwZWRpX0N3OGRvQ0dicw?oc=5)
-- 12/26 [確保記憶體供應穩定 AI公司尋求簽署7至10年長約 - 自由時報](https://news.google.com/rss/articles/CBMiWEFVX3lxTE1SbllNdGRiWTlGY3lCaGQwZ1JRaTFTT3ZXaGh4X084RHFXMGVwWllvZUJmT0R0T0JaMlNLVVQwaWpsM0NBTmo1U2ZHamQ0UTNNUkMxVVNFZWM?oc=5)
+- 12/26 [DDR5現貨跌破合約價！輝達逼記憶體三大廠讓步，台積電悄然站上DRAM核心？ - TNL The News Lens 關鍵評論網](https://news.google.com/rss/articles/CBMiVEFVX3lxTFBqdFZ0MHhhN1R3MVNral9hcFhDMVphS1RYMGk4V2R6MGxYT1RpY1k4eElOZlhfZkhVRU5FeUY3Qm1tWnNZM21MektaR3E5UEdndXRpVw?oc=5)
+- 12/26 [SSD 價格鬆動、DRAM 仍搶貨！記憶體股逆勢走強 宜鼎觸漲停、群聯戰月線 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBIa1g3VUlCdDdVRjRyTGpWRTh4emFnVkxJOFRxTmxHekRZa2pMUExlSU5YRm80REZ1LVh2THAxaGhpNEpfclpLcUFvakhMaGxrMDRpTkVEUVhRUdIBX0FVX3lxTE1Ca3VUUXRvX011Z2ZFWnJGN2RSQUZrQ05SeU5zZGRMNDNaZU9vcG1sTzE3ZmpJSzVsT0ZIRzh1NU1weWJVWlB0NmFUdWtvVHBYTUxVb0p0Z05IdUlLTFQ0?oc=5)
 
 **MLCC 大廠漲價**　（搜尋：村田 三星電機 國巨 MLCC 漲價）
 - 近兩日無相關新聞
 
 **功率元件與 SiC 漲價**　（搜尋：英飛凌 安森美 意法 功率半導體 漲價）
-- 近兩日無相關新聞
+- 12/27 [第四輪模擬晶片漲價，客戶開始說“不”了 - 鉅亨號](https://news.google.com/rss/articles/CBMiSEFVX3lxTE5fNGtwcHJ3WkI2c0RCekx4VjY3Mm9WWTZ0cWU3N0tVanNRbVJUa29hWUs3SUMzRnNmekFnZ1lyUWtIRmU5QUJ2SA?oc=5)
+- 12/26 [AI、車用需求仍強 法人喊買三檔導線架股 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE1INjlTcUZORHFyaldpc3V4VjM2aDRYZ0NrNWd6QzdtYVUzVDF6TFdDMEt2bm9wemppVFBydG1WaUdldU4yRGQ3czU3SEdQUndBQUNTeFN4TXRXZ9IBX0FVX3lxTFBWQk1nVllLRWlfOGdfQ1RMUUlpbXZUX3VnYkdjUV8tS3h0RkhRU0NEUDZCSEw3bTdSWWdXLVJEcm5OMTVLaHduX1Q0eWs5QXc3VEhRdmJnVEhreTJ3T1VR?oc=5)
 
 **成熟製程代工漲價**　（搜尋：聯電 力積電 世界先進 漲價 成熟製程）
-- 近兩日無相關新聞
+- 12/27 [【2027半導體展望】台鏈產值上看11.8兆 IC設計、晶圓代工、封測、記憶體全解析| 財經 - 太報 TaiSounds](https://news.google.com/rss/articles/CBMiXEFVX3lxTE9jZWFGR2RNYnp2SEcycnN2YlRycWF2dzduWHNvc0dRVlJYaDFHeE90al83b2dQd0F3eHVYcnBRdnJidmZ3cnhkdmljdjFJUlNXWEhpRWNIRDFaZzVh?oc=5)
 
 **貨櫃運價 SCFI**　（搜尋：SCFI 運價指數 貨櫃）
 - 12/26 [航海王迎聖誕利多！SCFI運價連5漲逼近3900點 船公司醞釀元旦再漲價 - Yahoo股市](https://news.google.com/rss/articles/CBMilgNBVV95cUxNMC14clptc2Y0LU82RWlKa01CTGdCUjN0bURjb1VobUg4a2pGM1lhQ1BNNHg3YmNKVER2RDdtXzlUSWptbFdhdEJFeEJsby13V3dlc2hBc0FsWlNiTzNNYWY1NEhDTF9fU1R0ek5HcFdaRnVQNC1tYlI5Tkd4TjU2amNDLVB0a3VJM09aWkU0Y3RvN0M4ZUlTV2NpVmR6bHVWQ1BYblYyYUxLZk9tWjhsd0Y1OU5ZUmNtOW9uSVMyZ1lHTHo1T1FiTFEwTXNxcXo4eFcyUHJ1UlBacFlXcThBN3VQMlRENUxjMUJ0MVJmdXlKbVQteFlUTUs1MFJGNmd0RFQ5Y0pWeE11MEdJUU1lSWR3Nm9tYlFKZGhJS09tcmhoU2ZxYy1EejYtSVF4OGpCUDdxSU82YVNsZENNbFJidTVVTXZQZnRrUmRFaHg5QTZ3a3BxZ1l0MjhLM0l6WEVkakNidWZGNkwtdVJrT2ZnWjhzX1JyUTRGSmRzVFNOSFp5SzdJRnZOMW5fSlZKRVpFUUt1bVhR?oc=5)
-- 12/25 [航運股為何大漲？散裝運價、貨櫃長約價明年雙雙看升 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE13WU5sVW9qMWRieWFad2M0dzhMQ0JraUNsRGlmMXhabmNEZk1iVUFIOXlhaVd2VE9NeDBZMXBrM21tVXBPNDFXcTg3eUdUaGxQU0hPSUNJRVdrQdIBX0FVX3lxTFA1dmx4TVcxaHQ2VUtQay1KaElIeXMtRTRYNE1DQ0lSNDBfamVXMFpHR1lGeEhlV3dKdWduTGY1a1pkYV9oNXJVb21EUHhoY0hsM1lkVTdhVVNiLUJVOE1z?oc=5)
-- 12/25 [SCFI聖誕行情連五紅中美貿易戰休兵延長歐美線運價漲勢收斂- 產業 - 工商時報](https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XbDdfRWZ0RTdvWEJRdmU0UHFZX3Zma0tzTWhET3Z0el9ycUI3SEhYOEtKdERPbk9lSmRQQXUySUJKazkzbnpYTmhvVEw2UGVIWWhXTUdLZ201cENXSldZ?oc=5)
-- 12/25 [運價依艙位多寡機動調整、元月歐美線擬漲千美元 SCFI小漲1.79% - ETtoday財經雲](https://news.google.com/rss/articles/CBMiUkFVX3lxTE1NYU0xdGZvdnR6RUZ1V2MxQ0w5X0JPZWNjT2lEWUlZbHZaQ2tJZEVvaDNBU0szTmcxNEZkeURJaFl3cHN6a3Y1NUN2WVJMSXNYS3c?oc=5)
-- 12/26 [《產業》SCFI連五紅 歐美線運價漲勢收斂 - 富聯網](https://news.google.com/rss/articles/CBMiiAFBVV95cUxObkl5aVl6UUxPUDdvckpvaWpRQ1ptVVlROUg5Tkp5dlM1STYtckFYNEI5Nl96Y3pjNURlZHRCZWp1cXpuYmduSVVaVU1fd2tRX09vWVc3NUtvQ3Q1U2ZRLWF5TFpQem52cTRYcTNQdVZYVWxFa2NUdDJYd3FscG1TcV9rRkhlZmE2?oc=5)
-- 12/26 [SCFI連五紅歐美線運價漲勢收斂- 財經要聞- 工商時報 - 中時新聞網](https://news.google.com/rss/articles/CBMia0FVX3lxTE1hMDZ3dE82ajNpa3V4UEFiSFhXOHp4My14a1V0Sjh0aTVXTTlrQ1JEMnhnRTgtekxTTFZzR0VBb3J5Y1I2SWNpbjdjM0laNmNOSGtTZEdRSWxpSkd1dVYyNHM3MFg2N2JMRVZn?oc=5)
+- 12/27 [耶誕行情！SCFI連5紅　貨櫃三雄迎順風看旺年底 | 財經 | CTWANT - CTWANT](https://news.google.com/rss/articles/CBMiT0FVX3lxTFBTc3FNOXZRVE1Hd19xN09CQ25rdXBWRjVIVFN2NGtGcHowMFpfVFR3QjJtcmZZdWxmUmhDOWEtZXZxb0hHOUx4SUxzLUlXb1HSAVRBVV95cUxPRF85dC1tdHFFQVNQSlI4NHpvTGdON3VQTDg4Z0JJaHBvSXo5bFVkUnBjNDhqXy1NUGhuRFp1T0JobXVURlN6cFc5VHJzZGF6WGw4Vlo?oc=5)
+- 12/26 [航運股為何大漲？散裝運價、貨櫃長約價明年雙雙看升 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE13WU5sVW9qMWRieWFad2M0dzhMQ0JraUNsRGlmMXhabmNEZk1iVUFIOXlhaVd2VE9NeDBZMXBrM21tVXBPNDFXcTg3eUdUaGxQU0hPSUNJRVdrQdIBX0FVX3lxTFA1dmx4TVcxaHQ2VUtQay1KaElIeXMtRTRYNE1DQ0lSNDBfamVXMFpHR1lGeEhlV3dKdWduTGY1a1pkYV9oNXJVb21EUHhoY0hsM1lkVTdhVVNiLUJVOE1z?oc=5)
+- 12/26 [貨櫃歐美線長約價看漲 帶旺長榮、陽明、萬海業績 - 經濟日報](https://news.google.com/rss/articles/CBMiW0FVX3lxTE5QeEpucy0tZ05vMXUzNUZ6ckJ6NU4xWG81SEFuZ2c0blNRc0lPRlRiemFVNnRmcTFHVjhtSnNCeUM3c2wtWTJOdmpLemxHQU5VM3BVMWp6d2FMWDDSAWBBVV95cUxPcjNVZ0N3YUZQUExSQjZhTG9UdEFpdDYwQjlTaXBMS0ttNEY2ZWNzQWR6amhQRDVmT0pJX2EzSkpneUdpTFZZcEZILUxXSjlsSTNPMjZRUWY2MmVwMWdMdDk?oc=5)
+- 12/26 [《產業》SCFI連五紅 歐美線運價漲勢收斂 - 富聯網](https://news.google.com/rss/articles/CBMiiAFBVV95cUxQb3F5bmdoWTUtZ3dqTUxUdkE1Q1BDWENyVWQ5eGo0ZDdSdWptWVhjVlkwVDR2WVdDa2x3UlJOaEFnOXpUY0NMRmdvVUo0WFZKQmZYeVphNVd2WDNjUE5tUFF3Wlc0ejUxNU8xa3U0VVBRd29FOVhtR2FPbzljX1U3QThTOXdTNmVC?oc=5)
+- 12/26 [2603 長榮 - SCFI聖誕行情連五紅中美貿易戰休兵延長歐美線運價漲勢收斂- 股市爆料同學會 - CMoney](https://news.google.com/rss/articles/CBMiWEFVX3lxTE8wZTM2NUdMallvcXJoVXVqaGNqTmpsN25JNXU4blJrRVJBTnBXbkVXX3pQcTdNVm8xSkRXX2xvT1FmWm1tT1diQ1Z0U0tpT3h0VTJFWHBtdTE?oc=5)
 
 
 ### 瓶頸監控
 
 **T-glass 供給**　（搜尋：T-glass 玻纖布 擴產）
-- 12/26 [大家愛買的南亞 平安夜收紅後市曝 - 鏡週刊Mirror Media](https://news.google.com/rss/articles/CBMiXEFVX3lxTE0zLVF0WWt4OG8yWTZMUlFwZm9VVWd6MUFlMG83UjlHNFdjZTlvYzNySEFOTjh2UlRENTItVWNsOU04d3hXNzh1SUd6OUVkRS1LdXNlbU91dExibHBL?oc=5)
-- 12/27 [PCB行業報佳音 市場聚焦11強 - Yahoo新聞](https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdGVaOHRrc1VMdzl1akRhS242emVHODlKV0otYm9yUnBPbTJ1YUlVWWlDNmV1b1lzLXQ0QnBDb0dYTmw5Mjc2ejZpWEVvd2IySWpZNnU3bHhRQUM4MXk4WGFiRXMyaFJEZ2VyQzZrNDV5d051aExUSjludUh1WkczQ2ZJWW9ibWRlM3lLU00yUXBNMGVNTno1d3J3dHNOSTFISGMwWlZWajlubmUzX2hLY0tCSTRHZk5VeUE5LVVmQm1zQkxMNTVCLWptaG54SHhxVXg4?oc=5)
-- 12/25 [每週五分鐘看懂一個產業｜中壓開關設備交期9到15個月，GPU到了卻送不了電？ - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTFA2NldVVHVId3ZDT0w5emxHN2JUT2trN3VwYzhoYzlHR0pXWTY5T1plNmJwNDF5Z3I1dXN2ak9YRW9tRnFqaS1VbXZ6UkdFVDJnM0R5enZJZE9sTTB5cWfSAWNBVV95cUxNUmxFdjNNNGw1dTIxZEF4cGdNWXl2SnZqNkMzNGoyMWlVNEVlcWROM2g5MVh3Ri1vc2hTa0E4RW9FcTE2dmhpckxvZXpMa1IyYzdWM2wwSV9uVF9vazBMUkphbm8?oc=5)
+- 12/27 [明年買欣興還是南亞科？估值殺過頭現轉機！專家示警2027下半年防下殺：內行人早選「它」 - 上市櫃 - 旺得富理財網](https://news.google.com/rss/articles/CBMiakFVX3lxTFBjRVJBMk5IRnNsb0dqempVZmdSMGh1ZVNiVFNMX2xUVTNiSVpiVENXQjJXaWtOYWFzN0o1RWczM1g0c2NaTDBmNXRmVkdjak91dk1CTl80NmxIenRPWmhxVXNlc3h2SDQ2elE?oc=5)
+- 12/26 [大家愛買的南亞 平安夜收紅後市曝 - 三立新聞](https://news.google.com/rss/articles/CBMiS0FVX3lxTE5TeG1NcVNsdlMzQXVSR2J5NFI1RUk5VmQ4RkFYWEhENkV2WFM2VzdlMWlISXg0MnE0d0NUTkI5dW84NXcySDhJZllPOA?oc=5)
+- 12/27 [PCB行業報佳音 市場聚焦11強 - 鏡週刊Mirror Media](https://news.google.com/rss/articles/CBMiXEFVX3lxTFBmdW9XMUlsMldDZGJZVll4ZDRwUkZVZVpDVExJdVdTcWVFYzJhYWVSVVhxM19UWlNkVXRuUmxsMHFDNDVjWUdNTFlrUUtKX0s5Y0g2bnJXMzBsbnNt?oc=5)
 
 **DDR4 現貨價**　（搜尋：DDR4 現貨價）
 - 12/27 [NAND暴跌59%！ - 鉅亨號](https://news.google.com/rss/articles/CBMiSEFVX3lxTFBYSUpDd2Y4cGczWW1wRnpWUnNDbmhCbTFhdlY5bFkxMVJUYkdjNnJ4THplSDQ0MFVfU2toQS02M05FQWRIWXVRYQ?oc=5)
-- 12/25 [機構：記憶體現貨價格自高點明顯回落，NAND Flash近兩個月近乎腰斬 - TradingView](https://news.google.com/rss/articles/CBMiakFVX3lxTE5jQ3lFWFkyRkxXVzBwV19TY1ZET2Q2dWhZODZ2ZnhXMUZOU2EwNmZuNFVUaGZLQzR0U0xscUxrdWZ0MllHRm1WQUlSbVUtbTRsaE9uOExEZE1WTGRuSWRpX0Vic05iUHZoN3c?oc=5)
-- 12/25 [記憶體價格反轉？NAND Flash高點崩跌59%、DDR5跌了18% - 鉅亨網](https://news.google.com/rss/articles/CBMiT0FVX3lxTE8zYXZZRE50V1dDdVR2Y0ZMSzY3d0R4bk1XdWFyYll2OXU4ZmYwd25aUDVVU0t2QjVDNGRzOWg5dU1YWndHb1V0M1kzMklFek0?oc=5)
-- 12/25 [集邦諮詢指記憶體現貨價自高點回落 NAND閃存近兩月近乎腰斬 - 觀點網](https://news.google.com/rss/articles/CBMiZEFVX3lxTFBKYkRyUjVOTHNqWkNSWDV1QmxNNVB0NFZQTF92ZzVwTU5VcGxGazkzOXVxMnpqczJUWTR4ZmNWX0FZdHl6ZmVwVThuZ1c5NzJXNkJXZ1pWQWkxdzNGQ1RSRW5nd0g?oc=5)
-- 12/25 [記憶體現貨價回落 NAND Flash較3至4月高點跌59%、兩個月近腰斬 - VOCO News](https://news.google.com/rss/articles/CBMid0FVX3lxTFBBUTRmNlV2djNMWTlZd21BWl9la0dJUWdoT25xT2JmNDVXd0d3aTZUdXhORmdMS2p1M1RhNGtzenZnMERtUFZCVUxCM19WaFJzX0ZnZy05MVlTdzBsZ25EX1dnSlVIRV95ZlRkYVB0R3JnekNmUEZZ?oc=5)
+- 12/27 [記憶體價格迎血崩？集邦研調搖頭「DDR5跌12%、NAND Flash尋底」：買賣方缺乏共識 - Yahoo股市](https://news.google.com/rss/articles/CBMiwAJBVV95cUxQc1Y5QkVjb1FRb3hmLXRITU9jSy1oRFBHR3J6cFV6SXJ4d2NMMkNMN3BJYzhzY1JRZ2llS0RNaWt0aTBDNXBYTlA2ak9VOXQtaEd3V0UzRmFNTUFVUW80QktucllOVW5LbDF6LVROcVlZNHlaQU5STTdDYTNCSG9Ob3lNakh4ZS16VWEwdFNPbnY0NjRfLWNidlJ3TnVENklsNWNuQjdzOGw5Qi1XN25hOWhoMFNwUHNyRWJaWW5PZnQ0QXptTzJUcmowWDNGSjMzV01OdG9XajB6Ump1cEN3MXZIdFB1bWxXMmNrU0pQcXVfMXNJOWN4TFQ2QXBsbU9IREI2bFBSeW1qVF9SQ3ZmUl9xRjFnNWFZRGNxTGZaOXRaaUJPYkNBVVRZUzNST21zVnFmRVNuMGJWcFFTRWNTVg?oc=5)
+- 12/26 [記憶體價格雪崩？DDR5單月暴跌16％ DRAM賣壓爆發、NAND也在尋底- 產業 - 工商時報](https://news.google.com/rss/articles/CBMiX0FVX3lxTFBacmhIY1BtUWJiVWVJcEdFY2tFcFBmQ203QzlhQ3FUcXh0dmxmTlRIMUdKUU1VQ3duMGtWUDdkUFFHelNzbzBuajBlNFhBdzZrbm9QeUNBeUtWcnZ2UFdr?oc=5)
+- 12/27 [快檢查！記憶體市場分歧 台廠14檔誰會旺？ - 三立新聞](https://news.google.com/rss/articles/CBMiS0FVX3lxTE1HSVlidWgtRklNbloyMUZlQ1FadTA0ZXpiZHgyYXBtclRJWGJ6U2QtS1JQMEpqcUVkck5STHJfeWtMR2pKV0dLQ1NhRQ?oc=5)
+- 12/26 [記憶體跌價 仍未回到去年低點 電腦還是偏貴 - 世界新聞網](https://news.google.com/rss/articles/CBMif0FVX3lxTFBfcVRPc1Awdm52OWRZTlhuZHdNWkROWG5jTmQ2UUxPaFNHZzlWdHVySHB4T29VdThTd1VUSnI0ZWpZbWJ6U2lrTURwNjRQTTJmWUpTRTFLeDcySmR0UFhFTmNiS0VybGZ4X0VjX193Ui04UEtfOXlNa1h1TDhleVHSAWdBVV95cUxQWk5yWUFXMW15SHhEMmxmUjJSV2NWSFdIMmV5YXZ4dGdJRDJNcVNBaDRfWnktWEY0OGhyMVJOaFpwRFFSYlYtQ1ptSEY3ekJoWnJIS0h0U3JScnRyVXZuM01WT3VDOG9Z?oc=5)
+- 12/26 [記憶體見頂論、全球緊縮、AI反作用力，2027年韓國經濟面臨「三重苦」 - BigGo 財經](https://news.google.com/rss/articles/CBMiekFVX3lxTFBFLV9VWXJsajBwVWtEMFg5NjJha09yZmFta3lwaUZWVUdFeG9ZMkxiSmJsYTdTUUN4Y2RVSU5LRUtocmVtMnF5QUFsUFk5amp6VXNuR1dRSmNRY0VTem5nR2I2dFVkall1SzhQZThidHZra1FKbHpRQ1dB?oc=5)
 
 **InP 雷射缺貨**　（搜尋：InP 磷化銦 雷射 缺貨）
-- 12/25 [美中AI角力台廠挨打？外資示警中國擬限制「光通訊關鍵材料」 聯亞、波若威、華星光恐遭波及 - Yahoo股市](https://news.google.com/rss/articles/CBMivwNBVV95cUxQSEU3UjhQZjhDajZ5em5qUmNObDUyZFFrSHk5UVVINHRzcDVtWVBGR3BHVnBFMV9NZVlvcFRMWWhoaWNXS1JScWs5U1dzUHFmek11dTJoVFo4OWZMc0ZMNkVCenFGTjhrSFBZa2ZKTTdFb19McDJJcUgxWnVRWE9zcTlpNU16RlFjSnpfQXh1YjZ0ZE5ydWxady1WblVab19MM19BVVBpOFNSZEY4RU5GZWNaZDlUUFo1Sm91VDN0cVAteFVoY2Q5YlNBdEZJMERGYWpvQWZWZ1ctbDBETDRHMFFScVhYeHFYNWtRVC1tYzdGQmVJaHVsd21LSC03ZWNuaHBHMGZYMDd0alpUdXo1c3BvZ0JxZ2l0Uk5BUmtvQmlfY3J2S2ZOc01JcnNqWXF4Um9FOXZYajFOV3hyTEw1MmNRTHFOZnkyZjJVMG9BX2theTN3OElJUDlQajg5U2I0ZmthYmhXY1JETC1lWi1vWHNKaUtFOElPWk1JbVpxb1NmYm1iOUdhdlZXa3hYSzdQS2Mwenc5UUVvbDdDcGxNZ0FqdWRHeHdnaXFocmU0b2pHY0E2VHdLTFJnUmZhS1E?oc=5)
-- 12/25 [光模組卡在一顆大家都想拿掉的晶片 - vocus.cc](https://news.google.com/rss/articles/CBMiY0FVX3lxTE56LW1FV0kya21YcVhwWUluR1ZacEQwUXVSNWVUeU5hYWxPNDBXWWo1NVA1allLQVU5MWxkTDF3R3E0S1dXQW1jdEY0SVl3TEsweFY4N1h3VWwwZkFqZE9QQTRtQdIBY0FVX3lxTE56LW1FV0kya21YcVhwWUluR1ZacEQwUXVSNWVUeU5hYWxPNDBXWWo1NVA1allLQVU5MWxkTDF3R3E0S1dXQW1jdEY0SVl3TEsweFY4N1h3VWwwZkFqZE9QQTRtQQ?oc=5)
-- 12/25 [【陳榮祥專欄】晶片法案簽署引爆「稀土＋磷化銦」反制！美日歐供應鏈佈局全解析：是墊高成本還是致命短缺？ - Yahoo新聞](https://news.google.com/rss/articles/CBMiyAJBVV95cUxPb19OdnRldUMzMFZfNVM3Yko4SWpFYk00eUNDUmRXenlkRUlvM3o0a0FaOU1md01oNjBCU21IcFh4TTRfbTJPM3A0V2FDdXE5bUx0YndCVUFMUDg2WHBEckJCMG0yeVZXS0d6d29rNDNRRGdLcjZOSHM1ZWVkTUpnN1ZJYWktdVBvNDcxMXN0S0JjMklNNTJFZGhHNWxYY3lzeGtxYzdadnhZT240M0x3YjJ1TWQzTGh1VDZjZFBVSi1INXl1b3gxYmhVTFBpc29tUkVyVDZFOWxyYl9NVkV1WjdXcjR5SHJyOFZOaHdsOWo4dVhkeUhOdkhaVDh6aXBrTlR1ZHFEY0RNbC1XTGRJSkFxVnB4ZzZOQ3dWOXpqWE5qZ0xwZEVIenNxOWREamhzYm1zemk0QWdndGtLbzZHcDkzbzlUSENz?oc=5)
+- 近兩日無相關新聞
 
 **光通訊交期與 DSP 價格**　（搜尋：光通訊 交期 DSP 漲價 光模組）
-- 12/25 [光模組卡在一顆大家都想拿掉的晶片 - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTE1GQl9DOXVmQWFKT2pNNVFzWHRYcGFlLXVDa2ZQVW9kVGJSN3lvbkNkSEtjRHQ4cUV6aTBVcjFSX1paT2Rlbk9nUmlURjJiaE96dTZFWWZ5RjVPbWxHVXfSAWNBVV95cUxOei1tRVdJMmttWHFYcFlJbkdWWnBEMFF1UjVlVHlOYWFsTzQwV1lqNTVQNWpZS0FVOTFsZEwxd0dxNEtXV0FtY3RGNElZd0xLMHhWODdYd1VsMGZBamRPUEE0bUE?oc=5)
+- 近兩日無相關新聞
 
 **1.6T 導入時程**　（搜尋：1.6T 光模組 量產 2027）
-- 12/25 [光模組卡在一顆大家都想拿掉的晶片 - vocus.cc](https://news.google.com/rss/articles/CBMiY0FVX3lxTE56LW1FV0kya21YcVhwWUluR1ZacEQwUXVSNWVUeU5hYWxPNDBXWWo1NVA1allLQVU5MWxkTDF3R3E0S1dXQW1jdEY0SVl3TEsweFY4N1h3VWwwZkFqZE9QQTRtQdIBY0FVX3lxTE56LW1FV0kya21YcVhwWUluR1ZacEQwUXVSNWVUeU5hYWxPNDBXWWo1NVA1allLQVU5MWxkTDF3R3E0S1dXQW1jdEY0SVl3TEsweFY4N1h3VWwwZkFqZE9QQTRtQQ?oc=5)
-- 12/27 [PCB行業報佳音 市場聚焦11強 - Yahoo新聞](https://news.google.com/rss/articles/CBMi0wFBVV95cUxNdGVaOHRrc1VMdzl1akRhS242emVHODlKV0otYm9yUnBPbTJ1YUlVWWlDNmV1b1lzLXQ0QnBDb0dYTmw5Mjc2ejZpWEVvd2IySWpZNnU3bHhRQUM4MXk4WGFiRXMyaFJEZ2VyQzZrNDV5d051aExUSjludUh1WkczQ2ZJWW9ibWRlM3lLU00yUXBNMGVNTno1d3J3dHNOSTFISGMwWlZWajlubmUzX2hLY0tCSTRHZk5VeUE5LVVmQm1zQkxMNTVCLWptaG54SHhxVXg4?oc=5)
-- 12/25 [砸逾800億擴產 臻鼎迎爆發年？ - 四季線上4gTV](https://news.google.com/rss/articles/CBMiV0FVX3lxTE9XemxsWFhxSC01RVh6TWJDdTFJbFpMNjJHQTI1NXp3N2N4VmFOMnFwQ0pkVlVVQjF0TUtFcHVtYnQzazhKWVRQN3BYSjZKRmtXQVF3ZllEUQ?oc=5)
-- 12/25 [《大陸產業》反駁砍單 中際旭創2027續擴產 - 富聯網](https://news.google.com/rss/articles/CBMikgFBVV95cUxPWDJTLXB0Vy1iY2RsdEY0SWFFN3dXOFh5Q0U2ODFaZEIyUll1bTBPSFJxc0M1anNub1Q4Rm13Sll3Z2VsdWI5dnRURkQyOFgxOWxIQjZnLXFObUs2TWd6bk9EZWtCVldyLVJVWG0zam9zYWRRSExjenh3Ry1OdEpEb25NU3Uwd1VCOEFjSU9zY1d1dw?oc=5)
-- 12/25 [從用電改用光！台積電COUPE矽光子白話拆解：2027真能接棒CoWoS嗎？ - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rZEVZZTlaVnY2QzgzVTBLWGwyWjNDTW11U19QdG1qUDdhdktIaGxibFpwVEg2YkI4MlV2ODk0UVN5MERJM2R5WllocXpYVlpmMTIyQlBVQnNjaTIxcXfSAWNBVV95cUxPbWFXVDA4Y2lxcWNtNFMtWFZKNVBUNDhfcVFsNWROc1JzQVhMQzF0TDVMM0FVeHlfYjlsOFVuWUVwdnRiblpjekdqOE1SMUZoVG80M1h2eTlpMG5pcWtuWWxIMDA?oc=5)
+- 12/27 [光模組升1.6T 石英元件5強受矚目 - 鏡週刊Mirror Media](https://news.google.com/rss/articles/CBMiXkFVX3lxTE5fUnZmamNfRUZkU21oOU1yS3ZWZ21uWnFtTGFvY19MRGJWTjhhQXdRTF93dE96QmdFc09hMGpPSXVLNlcxQXM5SVRqODJvX2tMMHd2RWFmMVJHRUxJbkE?oc=5)
+- 12/27 [矽光子／中國首條8吋專業代工產線完成建置 星鑰光子規劃年產6萬片晶圓 - 優分析 UAnalyze](https://news.google.com/rss/articles/CBMiVkFVX3lxTFAxV1kxc2pKQUREckRMZzZJVkdnZXFhenl4d1NnRDhBV0N0cGdaLWN2dExKLTZ4ZUtvd2JfYXI0dnZtSmo1Sm85Mm9IVGhaT0RrZ3F0WFdn?oc=5)
+- 12/28 [台積COUPE架構撐族群　台廠光學20強 - 三立新聞](https://news.google.com/rss/articles/CBMiSEFVX3lxTE9Rb2ZNTjRwNmFPWEdneGJrZ0JrODNYQlBCQ0hRbXU0VW9xUDYxV1duSnJOZFNnclpubEVRbTFId3ZVdDRnWERSTtIBTEFVX3lxTE9VTVI2YS1zdzBxOWVSVXBiMlNJTkJ2bmlGZG4wUVNvUG5wa0taMUZ6QWFnRThTQ0RVUTU4LUE0eFRxcW04YWRUbkpZaE4?oc=5)
+- 12/27 [PCB行業報佳音 市場聚焦11強 - 鏡週刊Mirror Media](https://news.google.com/rss/articles/CBMiXEFVX3lxTFBmdW9XMUlsMldDZGJZVll4ZDRwUkZVZVpDVExJdVdTcWVFYzJhYWVSVVhxM19UWlNkVXRuUmxsMHFDNDVjWUdNTFlrUUtKX0s5Y0g2bnJXMzBsbnNt?oc=5)
 
 **CoWoS 產能**　（搜尋：CoWoS 產能 台積電）
-- 12/27 [AI需求推升一極集中！台積電2026年第三季全球純晶圓代工市占衝上75%，單季營收達467億美元 - mashdigi.com](https://news.google.com/rss/articles/CBMiW0FVX3lxTE5paEN0dFRQUWNkV2tfWk9idkZ5dW1oUU9ybHpkNlRuOU1LQVNMcldUaGc2MTU5aDlVRVFKVW9pbFhBbVlyWWd2T0hzc1ZjTmg1NlBKeldQYnBQa1k?oc=5)
-- 12/25 [整理包／台積電供應鏈全解析！護國神山受惠股...先進製程 CoWoS、CoPoS 十大產業鏈一次看 - 經濟日報](https://news.google.com/rss/articles/CBMiXEFVX3lxTE9ZLVp5RjlPenFrcTRSSnFmem04R1h0SVZPSzhaVjdZVkJ1UG5WMWl5Tm5Gc2J6Wjlia0g0R3NQa2JkekdsUnRudWNwQWtHcGRpaDNleE5iNEJNc3o4?oc=5)
-- 12/26 [全球晶圓代工市場大漲36%，台積電獨佔75%份額 - 鉅亨號](https://news.google.com/rss/articles/CBMiSEFVX3lxTE1jLTNuM1pFcEpPUnVvVjdJVG9IMmZjMTlQNXpoNVRtbGRfU3lGMXJnQXA0bGdCWnM5WHFWeS1fLXNuR2RDTnd3Tw?oc=5)
-- 12/25 [AI需求推升台積電產能利用率至97%，2/3/5奈米產線幾無空餘，2027年先進製程擬漲價5%至10% - BigGo 財經](https://news.google.com/rss/articles/CBMiekFVX3lxTE9NSDhKX0dBZFNVNTh4U2dvUG13R3RSckhkeS1lcFJhNHN2cXV4eW5SbXhyczZQcDA4LWpJV2dKZ3hhQTRwTzJNSlhxeW1LWTNNWUJNZ1Z5UnRlZkZ6Um5pSnZ0Szl1T0o2VzRoU19tYk5PYWEyQkxFbzNR?oc=5)
-- 12/26 [跟著台積電吃香喝辣！「這大廠」前三季EPS賺60.42元 訂單能見度衝2029 - 三立新聞](https://news.google.com/rss/articles/CBMiS0FVX3lxTE14ejlpNzhJT1VnNFBQMm1Ub2FhODJ2d3pERnJoUzJIcURPZ0VhX1lFMUFKS0dDM0xGVjdWTEtFV0lxalM1amtFYTVDQQ?oc=5)
-- 12/25 [從用電改用光！台積電COUPE矽光子白話拆解：2027真能接棒CoWoS嗎？ - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTE9rZEVZZTlaVnY2QzgzVTBLWGwyWjNDTW11U19QdG1qUDdhdktIaGxibFpwVEg2YkI4MlV2ODk0UVN5MERJM2R5WllocXpYVlpmMTIyQlBVQnNjaTIxcXfSAWNBVV95cUxPbWFXVDA4Y2lxcWNtNFMtWFZKNVBUNDhfcVFsNWROc1JzQVhMQzF0TDVMM0FVeHlfYjlsOFVuWUVwdnRiblpjekdqOE1SMUZoVG80M1h2eTlpMG5pcWtuWWxIMDA?oc=5)
+- 12/26 [整理包／台積電供應鏈全解析！護國神山受惠股...先進製程 CoWoS、CoPoS 十大產業鏈一次看 - 經濟日報](https://news.google.com/rss/articles/CBMiXEFVX3lxTE9ZLVp5RjlPenFrcTRSSnFmem04R1h0SVZPSzhaVjdZVkJ1UG5WMWl5Tm5Gc2J6Wjlia0g0R3NQa2JkekdsUnRudWNwQWtHcGRpaDNleE5iNEJNc3o4?oc=5)
+- 12/28 [〈熱門股〉切入碳化矽加速轉型見成效+集團作帳行情 台化股價周漲4.16% - Yahoo 財經](https://news.google.com/rss/articles/CBMiqwNBVV95cUxNejBzdWc4clBnSzdnQldyTDc0THFPbVJGUWs1dGFlUWRSOXYtQ01JcURPeVFzU2lkOUJyS1RqZFpoSmd2TTdoNWV0WjBTU2pfejNNWXVrQTFyOHdVcnNpeU5rUlMxcnJNWURDdVpuTU1IeEJRVENrcUpTWUlCUFpnQjZ5VnZDVWZwSEc1T21Ld2U5amtoUzY3MkdjeDB1VG5HbjBJV19BenNJTWF1RFRLYnRoS1hJZVJCNVRmelFaWnMydU5rV0lhYUZJUXhZVzNFY1gwdUk2SEFDejZ1ZGcwUk9HSFhzb3ZFV0RjOWdvekUyVVZEbjVRXzAxRDVkdy1EVVNJdmpWbWU2cVc1WjB5di1vZjR2dzJiSURjUVRYWVE3Y1BMMnh2ZVJxX0JhUXZZUDBJQk44czBIT1VpMDNxV1d1cHJJNm5sUnJLNkxzWXJueXNXZkNlaUl1dzlJWXIyTFhhWUdzSVowMWJEVlVqamdrV25TU3NNNUZBc2QtbU1TSl94SDd5VWdHTW9uVGxlc1ZGOEJFQ3U3MFdQWUN4Y2F2b1lHOG5idzdj?oc=5)
+- 12/27 [2027大預測》半導體2大警鈴響了！產業瘋狂洗牌記憶體恐慘崩- 上市櫃 - 旺得富理財網](https://news.google.com/rss/articles/CBMiakFVX3lxTE1CV0RNaVAtSVFZSFVxYnVPR2dKc3I0OXBSMTJOMXZpM1VJMmVFMzBvRWVsMmVqLU9Tand4UzRxOE0zQjBkLWwwTDYtUURGRW4yNVhQdkpaMUZ2UFhPTHhTZy01RkUzTW9XU0E?oc=5)
+- 12/28 [AI推論帶動明年ASIC出貨量超越GPU？瑞穗：博通將成最大贏家 - 鉅亨網](https://news.google.com/rss/articles/CBMiT0FVX3lxTE9JRnloT3ZiVzRyeGJzTHVhdjhlZWd6VDlPbTBab2MtOENDZEpsR2otc01UWEFYN3VzWllzWmV3N1V5MXVZNkpOWDFFOVExYWc?oc=5)
+- 12/27 [AI訂單塞爆先進製程 台積電產能利用率衝97%、傳明年Q1漲價5至10% - BigGo 財經](https://news.google.com/rss/articles/CBMiekFVX3lxTE93MHJxYWVjTW8yaXpFNFRZbDUwS3JOX2JsRVplSW42NUY5WEdHcDE1OExERjNfWVNPcGxEanRmcmhTeUU4eURrV3YxdVdRcEtOemQyeFRLa04wTFdUUGNEWnpLQjNEc2xEZHRrM2ROM09zT0VETkhCWld3?oc=5)
+- 12/27 [台積電(2330)3奈米與先進封裝滿載，出口管制會拖慢拉貨嗎？-林彥廷看盤室 - CMoney投資網誌](https://news.google.com/rss/articles/CBMigwFBVV95cUxPVi1SVC1FeWswUldJd2RDcUN1RTdIcFduY2RraTlRZFh6U0x3X2k4a3NNa2oyZ2pYSjJFOXZ1SnQ2MEVjZlFLLUpMdS1rM1pJaE1TZmlXcWh0d3p0MGxlRExPRDRDbjUyeDJzY3l2SEJETm9QWnBOeXNfMkNhVUpkcDc3cw?oc=5)
 
 **CPU 伺服器與 DDR5 需求**　（搜尋：AI CPU 伺服器 需求 DDR5 RDIMM 報價）
 - 近兩日無相關新聞
@@ -131,12 +131,12 @@
 ### 太空
 
 **SpaceX 對台下單**　（搜尋：SpaceX 台廠 昇達科 華通）
-- 12/26 [華通領軍回神 SpaceX供應鏈28強 - Yahoo新聞](https://news.google.com/rss/articles/CBMi1wFBVV95cUxNSUhTODBmUVI1UGNvQU11Q1NCeERWcnU1cjRDSXdUdk9KRFlVVHlqZDh3QjFhU25KTldYWE5GUE0zQm9rRTNfU20xczB6eVlDWWpOdXlreTJ1VWtmeHBJeng0WDNBbWV1aWk3aVhmMXNyUS0yVTJFMUcwOU40aHJ5RzlxVk8wRzRTcmJrT2VyMnJpcm5hRFppWWc3STN3eWVudUp6czZIUDU4NURmT3FXMUhvMlRFSlp6TWlfMWh5U2FocWlHdDdzVUVDWlBnUkhDelUxYTA1WQ?oc=5)
-- 12/25 [量子金鑰分發躍明日之星 華通、昇達科獲經部欽點 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5CNU1YN2F4QjhkXzRNVlFqLVU5YWtYdi1xN1o3UWdaMC1XSWFyUUlOdjF4TnN3WktwaUNUdHBaXy1fWVJNNWg0YUNVQ3o1eWI4dGcxZG5sNDFoZ9IBX0FVX3lxTE1fbVBRRERBb0ZHWTh0NUN4ZTZsczZXNDZwWHJ3SldJZFptckVmbzhrZ3pxemJacV94dWpHQS02T3VrX1ZaU2xnV3ZQXzhicjR5WFVLalpNUmJJYzFSLVhv?oc=5)
-- 12/25 [SpaceX（SPCX）AI 衛星 2027 年發射，台灣供應鏈何時有訂單？七家台廠進度解析 - 口袋證券](https://news.google.com/rss/articles/CBMiZkFVX3lxTE5MbzVVaERxS1JvM1hieDctc2UzOFBQaGpwY0MzbXVic0pFX1R4Z0xPYmVJb0NqYVhLcEFmcFZuLUczVHJwbU5VbEVGSk42VzNjMEkxN2l2YWdNazAxbXZUT1lRQXpDZw?oc=5)
+- 12/26 [SpaceX 星艦寫新頁 朝火箭重複使用邁大步 昇達科、華通等出貨將爆發 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBGc1l3dFJ1bm01MTQyMmVDa0JYblJqUHFfWEptOU9BQWJmVVNHclRVUDZkN0IzRmVHUkFzd3IzNGtON0FzMTZOYnhnWnRuQzFhUTFySTdsRGNnZ9IBX0FVX3lxTFBBZWpyWlNfVUNyUmdZQ19tNHM3UWNqQWNrMElDb0NWQ1kyTHZFbGp1Mmt0YkpmSmV0STBMNTdkQXFTcUdCR3dXZ01qNEx4QVdra2xXTXN1MlBLcGRqZWNZ?oc=5)
+- 12/27 [下一個戰場在太空！SpaceX衛星部署量估破萬顆 華通、奇鋐等6檔台廠新商機曝光 - FTNN 新聞網](https://news.google.com/rss/articles/CBMiS0FVX3lxTE5hZEF4c1UwbUNWa3ktQW9jT3F1OEFodTM1QjliMERrXzZGZXRlMFZXZlJKMzhDdldtOEJzN1VZeWMydWVlVkNPQVNVSQ?oc=5)
+- 12/26 [3491 昇達科 - 昇達科客戶SpaceX 剛剛重新開放了星艦私人太空人繞月球飛... - 股市爆料同學會 - CMoney](https://news.google.com/rss/articles/CBMiWEFVX3lxTE9GZG1xN2dzbjlkMWoxYVprcl9nWVZmRFNscXJCNmJZZVg2dkRiR3FUSTU1NUNhc3pSLVN0NEVfOFV4NV9xUHdHSHlNTjRCbFloNlpRWW41bHo?oc=5)
+- 12/26 [量子金鑰分發躍明日之星 華通、昇達科獲經部欽點 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5CNU1YN2F4QjhkXzRNVlFqLVU5YWtYdi1xN1o3UWdaMC1XSWFyUUlOdjF4TnN3WktwaUNUdHBaXy1fWVJNNWg0YUNVQ3o1eWI4dGcxZG5sNDFoZ9IBX0FVX3lxTE1fbVBRRERBb0ZHWTh0NUN4ZTZsczZXNDZwWHJ3SldJZFptckVmbzhrZ3pxemJacV94dWpHQS02T3VrX1ZaU2xnV3ZQXzhicjR5WFVLalpNUmJJYzFSLVhv?oc=5)
+- 12/28 [主權衛星題材挹注新動能 華通、昇達科認購夯 - UDN](https://news.google.com/rss/articles/CBMiUEFVX3lxTE83RVdncGhmbEl3NnUyb3ZQTzFfcTdfV3lsN2hJRG5GcDBtdWVqaVgxY2cxNS1BeEZpSGlVT2Z3Z2ZYeURVNzc1MWZhUWE4c1lJ0gFWQVVfeXFMTTBVQ3dqU0JEenB1Tk03bHJfRWJ4TmFpSUt5YzVFcGs0Wi1BbXR0bEpTZXpidVZLZERoMEhqYlRLVGVaNzJTNmYwX2l3YzMxVEJYcXItcGc?oc=5)
 - 12/26 [星鏈頻寬衝到100Tbps，昇達科客戶需求升溫，你現在是加碼... - 股市爆料同學會 - CMoney](https://news.google.com/rss/articles/CBMie0FVX3lxTE1DaWRHeFAyaEVsaXhsTjBVVmd4RFpKNFI2LWd4S2dBdE1XdzI1VDZWM2tEZ2NqYlFXZGhuZlRjdHpKS29KQTN5emFrVnlJTnFVRzYtUmtZM3FHRXFQSUNCVGk4d1lqb01OcE5YY294X3E0azg4eEdtN2FXSQ?oc=5)
-- 12/26 [SpaceX財報紅火　帶旺台廠類股28強 - 三立新聞](https://news.google.com/rss/articles/CBMiSEFVX3lxTE9CUDNUN1cxWGpjcHRNSzZERW9hU3U2dTJqRjFYRXhTWFduY2ctMEFsdWpXOUdDcTB6RUZOUWJ4OFN5OWcxQy1KY9IBTEFVX3lxTE5TNHlEaE9nSFZjdHVWWkE4YWFibG8xcnFIU0VvcGNQVjNIY0tlalBoQzl5Vk01X2xJWUhuSmg3YzhoQXVzLVhGZG9WV1g?oc=5)
-- 12/25 [SpaceX 拚當AI基建最大推手 占比上看37%！華爾街點名五檔受惠股 - 經濟日報](https://news.google.com/rss/articles/CBMiXEFVX3lxTE1FVFJqcUxYTXJQNnpyNlZURXFzS0RGbFpxNzllYnJUZ2ptb0FGT1FpM1ZwTzdraGg4SWRPdUlnRDkwcWlmdzJNd3FJRDFicmg0MDlXSVZ4dDRySkJx0gFiQVVfeXFMUHlLQlB0ZGpsRUNWeDZZOU9lVVVjZzJ3OWZrMnhBTjkyVlI5Q1NGNGtEcWhRVWVOUlFrWTBrQ180dUVjRXJWbEZzQ1BuODhSblBESTYzcDFGNi1ETUNvbGt5bWc?oc=5)
 
 
 ### 瓶頸監控
@@ -160,15 +160,16 @@
 ### 瓶頸監控
 
 **測試／探針卡族群接棒**　（搜尋：測試 探針卡 AI伺服器 訂單 營收）
-- 12/25 [整理包／黃仁勳概念股笑了！輝達季度財報超預期 完整台廠供應鏈名單、潛在受惠股一次看 - 經濟日報](https://news.google.com/rss/articles/CBMiXEFVX3lxTFBQUlViSHpPeDVlY29yaHFNNE5NcVlUQnE3ZThTcXRGNHgxYTVPOVVTRDlaTDV6Zml5WEwxVHNSeGFDcnVHUHhRSW15SzNpU0dYVDU3dThWNEVCbkZI?oc=5)
-- 12/25 [影音／AI搶光高階產能！ 台商PCB產值首破兆元 排擠效應憂衝擊家電 - TVBS新聞](https://news.google.com/rss/articles/CBMiT0FVX3lxTE1XX1JMX0V6NlpKR3kzMDVZdm93V0FfX1FjcllpSlhBNGZhdHRhWEtKSzVVbldjamJWOWwzZzBaTGFJbDdCWFl4RmVxZnZ4MjQ?oc=5)
+- 12/27 [AI晶片測試需求強勁、探針卡業務年增近5成！「半導體測試介面廠」法人估明年EPS衝82.8元營收、獲利有望雙創新高 - Yahoo股市](https://news.google.com/rss/articles/CBMi7ANBVV95cUxQeW9XNUR2b0RHWDVNalp5X2NOaG9PQ0pIclNPRTlVdkZ0azluNm40ZzhQZWpxLTlZNXBwTXJGWEJ3UGxURWpYdXNPRG90THVPYTNWRjlYWm1jeHhZR09QOEJ2djI3YnR1a2RUSkVxdGIxVEs0ZlZRYXB4QlF2clk0ZFlzVkk3Zy1veVpkejh6cjZTX1ljMmFUVkplZHBHa2dkZVZidnpWVW5oMC1sYXZaOVpaRThnSVVRZml3WWg4MkpFT0xOU0hCc0JHVGdjVkFEZm9TLS11VkY4a0lLTnplbVFFZm9CekdndThFVG5VS284eVhET01XZmRleXdxQWppUzNQaW5qTWhoUGhkQ1hpMmpBUnh5WS1yZDdvMUc2LUtaQ3FpT0lYNEZTRE9zMEt6MTJsTXlmdkpHQTJQLU95bU1XbFhSMWd0ZGoyQl9McDAwVG56OE9GN19CTXVFaGxkOFIyRXFqRjUyT0QzcjdoT002b3dtY3ZNbENucnZPeGo1NHZCUHpoUjFkai1qWW1WQ1E5ejFvZldndE5zdld1S2lYQlR5bkJXYmJxdjRhSkVYOGhIbjZmbllxSVdFVDU5SFlxcnBUR3MwWUdfdk1IdDJEMXAyMkFBd3VCY3ZMRHdvMkc0d2FabFJSSG0?oc=5)
+- 12/27 [AI半導體供應鏈續擴產，高利率會拖慢雲端投資嗎？-林彥廷看盤室 - CMoney投資網誌](https://news.google.com/rss/articles/CBMigwFBVV95cUxNQy1EMUwwWm1aTlZFV2ZLbkdDNXBvUWtvR043WDdwbXVvZzlUcF9MM2Z2MXNhVUZ2akliX3FaS3ZpODFqOVlyQnp5WnF3cEt3U0U3bG1GWEJNYXd4VExJUUY2eVZhZm9UYmExa1JzVVlLaFI1UVpnVVJjZGFiTVVHdVhHVQ?oc=5)
 - 12/26 [華通(2313)與華邦電(2344)同列前段班，電子族群的活... - 股市爆料同學會 - CMoney](https://news.google.com/rss/articles/CBMie0FVX3lxTE1zTTFVT1FvSDNmelQzN3FCYm1LZHRHSDhENm9oOU1nM0RqRm0wcUxjMG9QVjNGckVkRS1vckRhb3IxUFlPSmFRblplMjA5R3pKQ3RLcGVlQUo0T1lLLTFCQzNBcjZyZUpveUZnT0RwanBOdkZEY2pub1ZGTQ?oc=5)
+- 12/26 [前三季EPS大賺18元！「廠務工程大廠」在手訂單飆1709億元創高 半導體業務暢旺達8成 - Yahoo股市](https://news.google.com/rss/articles/CBMi1ANBVV95cUxQclBaYndwSE1LbXR4TUFOdXpZYVpjc1R3dGw0MFZMekRfSGdQNHpJLVdFTTZwOXhRcklsbWhpX21EM1NscVhXUFdTd0xHRXpudzVrLWc3MzVjWktkR3NVaEhTcERPdl82NHBON1RONkN6WGU0R29DY3JvdEdHWndHb05qWkRFcEdzSUR0dlg3YTBWVGFMcmF1ckpkMWUzRnZTbWswUWNFaW93MjdFRzMtVkhZcGJhbmhJUTNoQlpvLW1pbkl3dkpoWi1qYlFDMFg0aHdLSFVpczZ5NjkwQXdfZ1hBek1hU0hwdW1vS3VXbXBMaFpRYmFMY19lOFdxaFZSUlhudnVtSjdGejhrWlE1ZF8xT2E0QjhJaUtETGhaS3FPT203djNlN1hYOUlKQUdnSmYzX0diSmN4LUFqV1RTdDNEbnVpUnN6U2lzWnF3amUtZGN3czMydHotNE1KbTEwNEhvSTZFVDlJLXpzaXZhY1NMLW1NZC1CQkU5Mk5OckhBZVVhbF9mWE5vX2M4RVNleTdhS01WSlpyRjN0TlZ1cjB5LUw5YThQdVZDSG13bFY0aEFEQlpGM0E3YjdMT0JQZHIzQWVqMlJ5em9QVGx2aFNpdVU?oc=5)
 
 
 ### 風險監控
 
 **Google TPU／ASIC 訂單流向**　（搜尋：Google TPU 訂單 轉單 ASIC 博通 聯發科）
-- 12/26 [AI推理重塑芯片格局！瑞穗：明年ASIC出貨量將超越GPU，博通成最大贏家 - 富途牛牛](https://news.google.com/rss/articles/CBMirAFBVV95cUxOVi1JRi1HZ2duYzF4QmtWNEduQmNUdW1CeThRRHRDYmhJc1NQaHg0eUswV3lPNTNMbmhvNVhKc0Fad185ZVhyRVgxWTNKdjBObmp6bHBOeFZZRDRyYWF1Tk1hVHc5OUJpTTNxcUxGRlVCa3RVb2ptOUNydTBrR3JWMVd5ME04aGRWSHJtOTlQR0hzSlZ3TUZvQTMyN2tkcC0zcG9TT3FfMVJMWjFp?oc=5)
+- 近兩日無相關新聞
 
 
 ### 瓶頸監控
@@ -188,13 +189,13 @@
 **AI 融資與信用風險（CoreWeave）**　（搜尋：CoreWeave 債券 殖利率 AI 融資 資料中心 債務）
 - 12/26 [Debtwire 估 2027 年全球發債 22 兆美元！高盛看五大雲端業者發債增至 4,400 億美元 - 動區動趨](https://news.google.com/rss/articles/CBMimwFBVV95cUxPNmlyLTc4UjhqRjJwdUtaUHhBSzROd3JKbjFnTmpaV1BPNnBMXzd2Y0VEcUc0ajdfalZLVTAtQVJPTHhrdVUzME9jRDIzd21BeGo4QlotRDc0YWlUYlFhUGY5Q0pXNzluWHFFRVRmeU1yZlFNNExrNnVtaEJKUW1sOXNwX3VKWWlYWDlic3E4TjVHNzFyWEJOcEp1NA?oc=5)
 - 12/26 [AI融資潮面臨2027年償債大考，全球債券發行規模2026年創歷史新高 - 鉅亨網](https://news.google.com/rss/articles/CBMiS0FVX3lxTE5mc0MxOE9YQjRIWUhWR294bDVmd1hMMENJTEtwaEJLY1diZURIVmRCR0xPN0RPTDY0b1JENTVhN19kM3Q2OWFHTUxYOA?oc=5)
-- 12/25 [2026年十大全球金融熱點事件複盤：油價、黃金、美債與AI股為何劇烈波動？ - EBC Financial Group](https://news.google.com/rss/articles/CBMiVEFVX3lxTE1wV0tKSl9PaDlCZ0YxN1RiTm9vNlZObjJ5dW5USEtDYnRVSlR1X0pBcEJPSDZNaHMxSHU1b3NkY213VU5veGFubmJ5ZklEbW1neS1FSQ?oc=5)
 
 
 ### 瓶頸監控
 
 **玻璃基板良率與量產時程**　（搜尋：玻璃基板 良率 量產 載板 CoPoS）
-- 近兩日無相關新聞
+- 12/28 [鈦昇(8027) 個股概覽 | 個股 - 股市 - CMoney](https://news.google.com/rss/articles/CBMiU0FVX3lxTFA5aXB4Q0I1dkdmZkdVRDFPcmNwU2x5Z1hhT1lOZmEybjFGNzdlbjc4c1N6Z2FSTnUxT2FPeU1QQng4c0NKR2MyTm5YOHZVWGxOVm9J?oc=5)
+- 12/27 [CoPoS碰壁？Google傳找台積電、景碩開發類EMIB，先進封裝戰場變天 - 加密城市 CryptoCity](https://news.google.com/rss/articles/CBMiekFVX3lxTFBDNkxqeFlIZ1B5Nzh4UFo3NVdVV05YdVRLa0ZqeEdwNlpZVUhvRlZSUFRPZFdaR2NVVkhudVl4dEdPNWpPQjZvR2FGM1hmaHVpM1RVVXhlcTkzOVd5NEpRZ2VsaTZESUg1a0p0Y2NlbFpWUlBJWFFYaUx3?oc=5)
 
 
 ### 風險監控
@@ -206,12 +207,12 @@
 ### 第9條觸發
 
 **NAND 現貨與合約價**　（搜尋：NAND 晶圓 現貨價 合約價 跌）
-- 12/25 [快閃記憶體價跳水 華強北部分現貨跌回一年多前水準 不利旺宏、群聯等 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sNmFkZmxuYm0wSWNrSXdFVDI5cDNaT1lnTmVjaDZiVjNhaU5mUnlfdFBhNnBSZGhCRC1KeUpPRDhBd3BOMHJfVXZfTHItM2UwaHpMejE3S25QZ9IBX0FVX3lxTE1vcGh0MGVLaU1FbVBXSHlkV3hadmNPdmhvSTBiUnlxRXpaZU9CR3V6OTlQWllEOFBBbWw2c0ZjZ0t3LTlfdndYNkJoT2tVZ0YwT19wYnh3cUZ1cFFHUEZV?oc=5)
-- 12/26 [NOR型快閃記憶體合約價一年翻倍創新高 AI伺服器需求推升報價 - 墨新聞-MORE News](https://news.google.com/rss/articles/CBMiQkFVX3lxTE9EWnUzWVhFd2t6Qkx5cjJrcm04ejc2NGxaYXdVMjRVUVowZkEtR1RlUU01VTNvZUQ5dVBHRmtJbXludw?oc=5)
-- 12/25 [記憶體價格反轉？NAND Flash高點崩跌59%、DDR5跌了18% - 鉅亨網](https://news.google.com/rss/articles/CBMiT0FVX3lxTE8zYXZZRE50V1dDdVR2Y0ZMSzY3d0R4bk1XdWFyYll2OXU4ZmYwd25aUDVVU0t2QjVDNGRzOWg5dU1YWndHb1V0M1kzMklFek0?oc=5)
-- 12/25 [記憶體盛宴要散場了？低價庫存紅利吃完 台廠下一步怎麼走？ - 工商時報](https://news.google.com/rss/articles/CBMiX0FVX3lxTE5lNnQtd29LWFpPakNENG5KZ3RibVg5dUI2Q043YXZManN0WnByZW1sWE81RlN0eG9DbXNONjdELXhsTjUwRmZFVGgxclgzOU9ZN3JEYm05LWtFajl1SjJZ?oc=5)
-- 12/25 [中國華強北記憶體價格高檔震盪：組裝電腦仍比去年低點貴約千元 - BigGo 財經](https://news.google.com/rss/articles/CBMiekFVX3lxTFA1Mk93eG5wc1Y5UG4yVE92SUx3bVlmcWxlUVBzS1lrM2VITTZraUVYOWpIM3UxNmJodjVMTGtKemRoNTRQRWhkQklzb1dPaW9tRlNTb2RsWkRmX004dmJxRkplUFpQX2JtbU5rT2Q0ZE1RVnk3aWRhWVVn?oc=5)
-- 12/25 [全球記憶體行情出現分歧 美銀示警 NAND Flash 價格看跌牽動台廠 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE1PVGlZMEZwSE1UWDk1U01Pd3hiWk5JLXdXN1pKQ085bk9Jb0hrcVpGU2x6akFwY2JPSEdLQ1VhUDRDc3o1SjVuNTBGXzZOdjlvV1lKeHoxb2hsZ9IBX0FVX3lxTFBCMWFTTnpTbXE1QXJsZ2o4Z1NjYm5SeG1rN1J5a2lNNmNrazZ5R0NxN2xscm9lVDdOS2hDUDZYTEMwMHpURW5KU3NWcVFYN1NxMGZYLWRtRHdWTllxTFFV?oc=5)
+- 12/28 [崩跌59％震撼彈！快閃記憶體打回原形「一文看懂南亞科、威剛、群聯誰抗跌」專家點名這時間點恐爆更大拋售潮 - 旺得富理財網](https://news.google.com/rss/articles/CBMiakFVX3lxTE5QMnNhbmRuLU5FdjdXLW9LbFkxNExhU0pLVWN5VzZvek5tQWxWcVROczB0VUZybGduamRiRGUtZEd5T2FiZVZXN3hXak4wRW1INlAxWk1CTHlRa0pXT0E4bk0yR0IyQUpXQkE?oc=5)
+- 12/28 [威剛、群聯、南亞科注意！NAND價格暴跌59％ 法人示警：2027下半年恐提前反應新產能壓力 - FTNN 新聞網](https://news.google.com/rss/articles/CBMiS0FVX3lxTE5ydWxxYjI4T2U1WUktc0hRTFRlbGs0UFp2dUtPdVNvc2l5RHZES3JKUmRkZzJFVmNEQ204VllIMUowdGNJc0d0RkNGYw?oc=5)
+- 12/26 [快閃記憶體價跳水 華強北部分現貨跌回一年多前水準 不利旺宏、群聯等 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5sNmFkZmxuYm0wSWNrSXdFVDI5cDNaT1lnTmVjaDZiVjNhaU5mUnlfdFBhNnBSZGhCRC1KeUpPRDhBd3BOMHJfVXZfTHItM2UwaHpMejE3S25QZ9IBX0FVX3lxTE1vcGh0MGVLaU1FbVBXSHlkV3hadmNPdmhvSTBiUnlxRXpaZU9CR3V6OTlQWllEOFBBbWw2c0ZjZ0t3LTlfdndYNkJoT2tVZ0YwT19wYnh3cUZ1cFFHUEZV?oc=5)
+- 12/27 [記憶體多頭警報響起？法巴示警NAND最慘恐崩七成DRAM也有補跌風險- 國際 - 工商時報](https://news.google.com/rss/articles/CBMiX0FVX3lxTE1ycFNyclpPZDFHWFJsendSYXJvNENocFdTbFpOYk91dEZFSWVaOHZPbVFpTVRsVXdGSEUzQUpwX0p4aWQ1b3JxNDZHeUF2dGF4eGlURk5Fc21BUXlRZ1Vr?oc=5)
+- 12/27 [快閃記憶體現貨價崩59％　股東笑不出來！股海老牛卻喊：太好了 - 三立新聞](https://news.google.com/rss/articles/CBMiSEFVX3lxTE5selBnWjd1cGVjaUExLS1RQWhjeGlSMmJzY0ZXazJFUmM0ZzBPZWhBTHdXSHpKUGZYMi1FTkdpc1NfMWc5emo2Q9IBTEFVX3lxTFBodUQ1cEF4MHR6QWVrSmc4cG5QYzJmMkFmcmZ2VTFYRFVoUlMtQk93Z09ycVlEeFZQZWhCcDhJcjF2VV9IeG9kRnQycVc?oc=5)
+- 12/28 [記憶體漲價神話破滅！NAND Flash兩周暴跌4成 DRAM也危險- 財經 - 中時新聞網](https://news.google.com/rss/articles/CBMibkFVX3lxTE5PTkRVRHFaUDQ2UVotb0drTmE1bUQzdGpaT2g5c0lRcmJiZUw4VE1lTlVDM3E0Mmx4c2htcnZBX0MzeDl3Y0wyNElmZzFTNFluMUx4bzlENWtqdXBIVVlWbUNnWVItLVVUV19zSU1n?oc=5)
 
 
 ### 風險監控
@@ -220,23 +221,23 @@
 - 近兩日無相關新聞
 
 **美國晶片出口管制新法**　（搜尋：美國 晶片出口管制法案 台灣 黑名單 台積電）
-- 12/27 [台股盤前／費半尾盤翻黑！台積電期貨跌17元 台股明開盤恐不妙 - Yahoo新聞](https://news.google.com/rss/articles/CBMihgNBVV95cUxQYVA5YVpoMU9xT20xd2ZjNExDQUFTcTZDNC10QXJNT2NMaWY3d0tHc2pzNUJUNHZ4bXQzcDdTUG51bzBDUEI1YjJJeU04M3FNTVMxV2lJU3Q5c2FKU0Rhc0E1XzFqby0tOEUtMDBUQVVhN3YxQ0tmcnNkbWx4RkRfRUVNbjJ1WHVlZXBJTG5kQ0c1Q3UxSjVjbjBKVXJONVMxakdiV1QzMlFGR0xVMy1fVnNnQlBEd2tDUDAzMldOakhmUGs4U0VCRy1FQWl3NWc4RE5LbWYyckxWZjZTZVExSzlNcUhzTjVpcmpGWXBHNmhBeGpUT0daNEdLTjRuZ3hHNnRKSVFyVm5CM2NfTjRNZ3hrZncwaWQxLVV2Tzh0QlFKMTd5RFlDWllyRWg2ZEtIVEt5bWdmQW1HdjJmTG5NWUZmNHh2UlpZaUxLRFRtMUZHWjVVa3NCcEFLc2ZHVnd2Wjg3d19KQ3VoWmVOLXI4dldZWlAxeFhvLXZxWDlUZ1JCc1V3aXc?oc=5)
+- 12/27 [記者編輯部| 【何溢誠專欄】川公移山！賴政府遞投名狀 - 梅花新聞網](https://news.google.com/rss/articles/CBMiWEFVX3lxTFBMTE9iUExoc3ptaHFYZEgyMHY3Ujl1N3dHRXUxQVk5akRGU0laaUdhRjdXSnN6YV9Eb0tuRTJTcnRGamZiM3BaVmFPRHB0T1JSNWZUMVNGdlY?oc=5)
+- 12/28 [美股收盤》川普稱將簽晶片管制法案！費半轉跌 台積電ADR走低 - 自由時報](https://news.google.com/rss/articles/CBMiWEFVX3lxTE1tZ1VSOEdWcVJPdWxlOEU2SkNZWUR6ZEJoVFU2MjJTU2hUQzljMXpnTjNjZ01Dam01bFRZcFNtTVVwUXlVMWw5NFlpSk5LWFNlLVQyTmRsSTA?oc=5)
+- 12/26 [美參院出重手！三大晶片管制法案過關 台積電、鴻海影響有別 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTFBCbEt4UktzMDV3YS1GbExVcmtYY1FQWkFxdnRDSVA0RlB0aWFZb1VFWkliY2JyX1o1dGVLUE9aeDR0dGR2V193TW9UVGpWYlVoeG0xX2owYVpRQdIBX0FVX3lxTE9MdU5JVEpHX21MdnppZUJrOWdpNTJWODdMQlMtUXZIV3J5X3hYbjllNU15dTBjSHd6MV90WExLeTJMVUdnNVdDd2dhX0F3N2VweUhsd19USW55dmZoeks0?oc=5)
+- 12/27 [輝達走私風暴襲台 學者：美管制越嚴對台越有利 - 大紀元](https://news.google.com/rss/articles/CBMiYkFVX3lxTE9RMnRtTUhKZEpMbng5bHdnVnhLTHZoaXVMN2xEV1lER2RQZnNYZ2ktdHpFTVJsa1pzanNWbjJ4YjZkYVNiSDRsUUMzTHZjRUNLTHpLdU9NbDJhdWpteHhxd2V30gFnQVVfeXFMT3BPMkE4dFBSSVNZTUNhNUV5dWw5cHlwUU9hNmU4b3JPNzNHVnE2VE5aa2hWa21BSFpSTG5HeG1EcnY0dG9jNU9fakRVckNWbV93Ukp4X1Q3MnphUjZoaWpuR1YxR1paUQ?oc=5)
 - 12/26 [「我們的晶片產業會被複製貼上！」北京三路滲透、華府再列台企黑名單，台灣「矽盾」承受兩面夾擊| 李忠謙 | 新聞 - 風傳媒](https://news.google.com/rss/articles/CBMiTkFVX3lxTFBQNnQwbFJGZU9MZF8wMF9FWFNVbXVaUlVGNWJZX2Q1Z05QVFlQUU0weFIxMHJUb2hCdUlDbnNBdG94UUZiOHhISXp6dHlJUQ?oc=5)
-- 12/26 [美台聯手阻堵AI晶片流入中國 美黑名單新增10家涉案台企 - 商傳媒 - SUN MEDIA](https://news.google.com/rss/articles/CBMijgNBVV95cUxNWVA1bk9KMUxGYURNWGRjeEI0Y01laUhYRGFVSW80WXk1Uk1JRVhaTmxPLU9HNjJJcGxnVE9iZF9FNl93ZmlPOWg5NXB2Rms3LS1aOUV4cjlMTzA5ZFNhNDNvVXR3a2VRaHREb1Q0MXh6RS0xT0hQYVlxeGFOS0l6VXJielFDdUZJRkhDSmRjUlAtSktSa3BvYWtMRzcwdW1kVWlFM3psSVFyMnpUT0JPamtTZFhOVTRPUTdRaWs3dUg3eC1xYUNxaWl2WXFVbFN1Rzl1RWhVdTVQcV9sR3dlcmlfV2RlMS1HQXFzSnRibVRWVWxwYk8tcWpJSkRXVkt5WU5tYjd1RDJQN3NNU3FMMTE3OTVFcTdSTzlmaFViSXdHa1dlNlFOdmhiVTlfSVNGRE5MR0o5RHdTM2syOWd1SDUwSDh6cEtMYnhfeTVPVllGaFlOTWhOblJ4X0l2Nzc2Nk83eXozcFY1MXg1OEFVWGd2ZGpoQzRQMGZIZWlUbVY2REJHcHpfUk10MXM4QQ?oc=5)
-- 12/26 [2330 台積電 - 川普同意簽署晶片法案對台灣供應鏈的影響- 股市爆料同學會 - CMoney](https://news.google.com/rss/articles/CBMiWEFVX3lxTE1mVEhlejZPYVkxZmMzdU5kVWJyeExDM1FUdGdhTHR0SEVjSURINlNUNkcxYUVsUjlvSTYzMlhUWjhQeExYSHh1WTJNdHZUc1NnN0xnbThWdnE?oc=5)
-- 12/25 [川普簽不簽法案無所謂？美議員擬推更嚴新招封殺晶片走私 或納入台灣 - 經濟日報](https://news.google.com/rss/articles/CBMiWkFVX3lxTE5NdWNTT1Znak16TUVGTWpFdWhzZzlSRFBpMklBZDNIUkpJRV9yLXZYdWZNSkpfaklIZkJQUDFMQlU3anlzVldQd1lONWYyaEVMcXNlQnZreFRSUdIBX0FVX3lxTE5ZUUdwaGt0Yk9JZ01jMnlRdklFbTJ5VjNRZ3B2TzBNQW9MS0dwcDE3M0NjcG10ZmtYc21HWko3STRpQnltcmpTVzV4dXpBaXI1ZW5KWVh3bTdEbHA3UnEw?oc=5)
-- 12/26 [《紐時》揭中共偷台灣晶片3大黑手！買通台積電副理、設人頭公司 - TVBS新聞](https://news.google.com/rss/articles/CBMiT0FVX3lxTE02dzg2VVc2d1duaUkwWFdfckVSWGxJWF9PZE0tMlM3ZFJkVzVKVXlfWU5ubGxRVHNCOGlob29Ub1EyS2VpRzVfUVdyZlhXZVk?oc=5)
+- 12/26 [川普將簽署史上最嚴晶片管制法案！台積電還剩多少自主空間？ - Yahoo新聞](https://news.google.com/rss/articles/CBMijANBVV95cUxOZ21hMWNyWFQ4RjJ4RzJUVk5WNk44czVacXduR2FzSXktWmtyTkNnMVFibUtUbUZxMWpiWWlRcmxPRjE2MTFhWksyaDloOW1SNGszd2lwaWxrSU5vYlZZY1E0b3o4ajBvNFFiYl85NGVCbk0wNFBWUGdZdHdMdDRITW93ekdHNzZsb2FUUEhxYXAzcDNsVXA4Y05QX3AtRWhUVll5ZU8yaEJYU3M0Q1lqTExTd25HUlVrNzM3NExsMzFkRmxpYlJPT3FzRW42cXNLR2drMExRVHFHaktjNm9lVGZUbkJhdURVejhlamM0UDktd0JWcDN6WjFYTDdGYWhQeVpoYktQWlFxYmZUa1d6dlhDNnNEeDU4UDVhWHlVVFhPU3JGek9RS3lrZUlLRWh6WDRWQWphbEhZNVA5N1Y4UHNQZGxkZnJqYWFuYTRBSmZJZWFwNlA1R3EyMVNueUVZbVRpMXZXRi1GWVdLbEJUQzBOblFyMU9Sc2VmRHd0TlR4TzVDS2E1ZEdwa0I?oc=5)
 
 **中國反制出口限制（光通訊材料／稀土）**　（搜尋：中國 反制 出口限制 磷化銦 稀土 光通訊）
-- 12/26 [新戰場？中反制美晶片法光模組掐華府AI命脈更值得關注的籌碼| 陸港經貿| 兩岸 - UDN](https://news.google.com/rss/articles/CBMiUEFVX3lxTE1rQUYtLUpjWmRUOVFmRDdTT1BBV3NxbHVxdUlqQ1NtM2liaHptcERTU2M2ZnJBSk4wT1FjS01xODRFLWY0LVdKN0lKYTB2ZDZF?oc=5)
-- 12/27 [陸反制打光通訊台廠 台股元月續低 - 中時新聞網](https://news.google.com/rss/articles/CBMia0FVX3lxTE5fM1pNaWNvUVppVXI0WUd0VEpFQTU4ZHRZN0RzV2FRYWl2RHJtektJMjNycWhXOHlfeXZGa0FXeFFhZkVPbkxLSzBBQThOLUZqbkk4bTg0LVhnU3NYUC1xdDI5N0dkQVo0SWpJ?oc=5)
-- 12/26 [【陳榮祥專欄】晶片法案簽署引爆「稀土＋磷化銦」反制！美日歐供應鏈佈局全解析：是墊高成本還是致命短缺？ - 蕃新聞](https://news.google.com/rss/articles/CBMiUkFVX3lxTE5zM19IdVlpSHAtZEx5MEMxRnJoalNSR1NCbnlhcWpxT1AwVDlDT1FwdzdfV1J1SEpWSmJHNUUtLXJ3TGtjUjhiMTdWd0F2V29WNEE?oc=5)
+- 12/27 [北京3招反制美國晶片管制！專家：中國經濟爛透恐有心無力 - 自由財經](https://news.google.com/rss/articles/CBMiX0FVX3lxTE5XWW9feVEwdF82Q0pjYnlXMXRKV0s0Y2hwODlaVTdZZTdkUm5sbnNlVm43NUxaNVljMHhDTUlrUUJrSnJxc0xCanlfeWU0NjlNMWJYeWpMQkRRM2xPV25B0gFkQVVfeXFMTndxZGFwZU1PUGw1TGJwWktiX3lJdEdsUTgzai1qZml3WXR1OXpHUzZjTmljSnI3WTFhSnBiYmdGejRzSVQ5T3Y1YWNpUmNPS2xleENDcWk1bXpBS00xS1BvNjM1Sg?oc=5)
+- 12/27 [海納百川》當晶片遇上稀土：美中報復賽局與AI供應鏈危機（王鳳生） - 中時新聞網](https://news.google.com/rss/articles/CBMiZ0FVX3lxTE1jMVhDS3V0aDYyUkJRY2dHeDkxSkJyX2I4U1EwNzRmRGJIRUxKOFo1NHRlaURRUEt3d1NBRjdXR3AzTnAyanJzSDhUdE1na1AwdVI5M2tGUjlySGY1T1pTMmZJZVNhbWc?oc=5)
+- 12/26 [新戰場？中反制美晶片法光模組掐華府AI命脈更值得關注的籌碼| 陸港經貿| 兩岸 - UDN](https://news.google.com/rss/articles/CBMic0FVX3lxTFAzMkNUUGU2NHVjOUFmYW9pU3NvOFhBUTd4TU9vcE9zQ1NhaE5WUm42UGVVQXBiS1pjUUlwMDI3RFltTV9fRGNFQTZzRy0ybkE1c0tpeEgwOGhwbGR1b0xpSWJiSjZrWEROY1JDeXpTOUNWeWs?oc=5)
 
 
 ### 瓶頸監控
 
 **資料中心電力設備交期（中壓開關／變壓器）**　（搜尋：資料中心 變壓器 中壓開關設備 交期 缺貨）
 - 12/26 [AI 缺電讓台灣重電訂單滿手，出貨卻在等一台板車 - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTE9jN3A0ZVc5TFVNeUVhVV9KNnI2YmVzaDZXSUI2LWpnekZnVjMySVhaTVdLb19OV0pkd0hUbnV5OW1FMWFqa1JHWXNrNmVQR2U5YVNhTndIa3hYSkpmS3fSAWNBVV95cUxQcmVGNEw4eDZsdExuMDdPcnRKTGVub1dnb0ZrR1l4d0pmWHdITVMtZXFtYUREMllXUHJVVnFQZ2Uwb2hzazFlWUQ5TXdzWWlacTk4Y09ldVl4anBkNWFiMTluenM?oc=5)
-- 12/25 [每週五分鐘看懂一個產業｜中壓開關設備交期9到15個月，GPU到了卻送不了電？ - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTFA2NldVVHVId3ZDT0w5emxHN2JUT2trN3VwYzhoYzlHR0pXWTY5T1plNmJwNDF5Z3I1dXN2ak9YRW9tRnFqaS1VbXZ6UkdFVDJnM0R5enZJZE9sTTB5cWfSAWNBVV95cUxNUmxFdjNNNGw1dTIxZEF4cGdNWXl2SnZqNkMzNGoyMWlVNEVlcWROM2g5MVh3Ri1vc2hTa0E4RW9FcTE2dmhpckxvZXpMa1IyYzdWM2wwSV9uVF9vazBMUkphbm8?oc=5)
+- 12/27 [每週五分鐘看懂一個產業｜固態變壓器SST直供800VDC，為何取代傳統變壓器？ - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTE1MN1ZpUm1WTDZCR2lsVEUyWF9vZ1h6WmJiRzlvYnQ5em1JYk8zMUNlV2w1YlJUblRHbUNxUktldWR5dFlhRFNZNGROb1NBNnhBTlBwd01Hdy1sZ3JxTHfSAWNBVV95cUxQUld4blNFanVvWkh2cDkycWZQdS1kejZDaVl5LUJZejZpaGZyTWd3ZWVHS0tJUHQyZnVqWnlVMnNzQmRpTEdaOWw2NTlDUUxJZWp5bkpZRkJKa2N6dDc1MTdOdVU?oc=5)
 - 12/26 [每週五分鐘看懂一個產業｜企業級SSD一顆122TB，QLC為何搶走硬碟地盤？ - vocus.cc](https://news.google.com/rss/articles/CBMiXkFVX3lxTE5leEozeXV0ZTNWVUYzeHJLRXZfMllrUFk1MmV0aEpuSkxTWHBwOG1tNy1IVnBPWHZiSzNoUlkyckNTakphSWJBVzY4QWVqTWMzbTJKcXo0Q2N6el9hSnfSAWNBVV95cUxPQzVPVkhuOHFaeFhIZjdDY0hvWGhnU2t6TmNpa0x5RzVnTVZnYnZCMVQ4SFBzNldnX2k3TFZ4eC1LR0ZxYTlPZGVPZDJxLWtHZUFDbmtwa1FJUjJxbTZERWZWQzQ?oc=5)
 
