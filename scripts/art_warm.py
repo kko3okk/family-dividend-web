@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""「手繪暖色」的分頁插畫：重畫 art/warm/*.svg。貓的花色、車色改 CAT／CAR 再跑一次。全部原創手繪。"""
+"""家的旅程的插畫（透明底細線稿）：重畫 art/warm/*.svg。貓的花色、車色改 CAT／CAR 再跑一次。全部原創手繪。"""
 import os
 CAR, CAT, PATCH, SCARF = "#d9493c", "#fffaf2", "#f0a04b", "#2c62a8"   # 花色、車色目前是假設
-INK = "#2b2a33"
+INK = "#3a393f"
 
 # 每個元件＝(色塊, 線稿)；色塊故意往右下偏一點，像印刷沒對準
 def car():
@@ -47,7 +47,7 @@ def coins(n):
 
 def put(o, x=0, y=0, k=1.5):
     t = f'transform="translate({x} {y}) scale({k})"'
-    return f'<g {t}>{o[0]}</g>', f'<g {t} stroke-width="{2.4 if k > 1.2 else 3}">{o[1]}</g>'
+    return f'<g {t}>{o[0]}</g>', f'<g {t} stroke-width="{round(2.7 / k, 2)}">{o[1]}</g>'
 def cloud(x, y, k=1.5):
     return put(("", '<path d="M0 0C-10 0 -12 -14 0 -14C2 -26 20 -26 22 -16C34 -20 40 -2 28 0C20 2 8 2 0 0"/>'), x, y, k)
 
@@ -63,12 +63,16 @@ SCENES = {
  "travel": [cloud(400, 165), cloud(660, 150), at(car(), 400, 1.6), at(cat(), 400, 1.6), at(blossom(), 220), at(blossom(), -190), at(pine(), 930), at(pine(), 1010, 1.2), at(blossom(), -400), at(pine(), 60)],
  "tcg":    [cloud(680, 165), sit(500), on(cards(), 660, 1.5), on(cards(), 800, 1.1), at(blossom(), -330), at(house(), 640, 1.3), at(pine(), 110), cloud(200, 150)],
 }
-def svg(items, sun=838):
+def svg(items, box="0 0 1200 400", fit="xMidYMax slice", hill=None):
+    """透明底的細線稿：只有主角、雲和一條地平線，放在卡片裡或頁尾。"""
     fills = "".join(i[0] for i in items); lines = "".join(i[1] for i in items)
-    grass = "".join(f"M{x} {386 + (x * 7) % 9}l7 -8" for x in range(30, 1200, 73))
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="s" x2="0" y2="1"><stop stop-color="#ffd2b8"/><stop offset="1" stop-color="#ffeadf"/></linearGradient><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".022" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="4"/></filter></defs><path d="M0 0H1200V400H0Z" fill="url(#s)"/><g filter="url(#w)"><circle cx="{sun}" cy="150" r="30" fill="#ff9e6e"/><path d="M-20 {G+6}C240 {G-8} 640 {G+14} 1220 {G}V420H-20Z" fill="#b9cfa6"/>{fills}<g fill="none" stroke="{INK}" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="{sun - 5}" cy="146" r="30"/><path d="M-20 {G}C240 {G-12} 640 {G+8} 1220 {G-6}"/><path d="{grass}"/>{lines}</g></g></svg>'''
+    land = hill or f"M-20 {G}C240 {G-14} 640 {G+10} 1220 {G-6}"
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="{box}" preserveAspectRatio="{fit}"><defs><filter id="w" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="2" seed="7"/><feDisplacementMap in="SourceGraphic" scale="3.5"/></filter></defs><g filter="url(#w)">{fills}<g fill="none" stroke="{INK}" stroke-linecap="round" stroke-linejoin="round"><path d="{land}" stroke="#a8713f" stroke-width="3"/>{lines}</g></g></svg>'''
+# 入口頁卡片用：右邊是家、車和貓，左邊留白放標題
+HUB = [cloud(170, 78, 1.4), cloud(600, 66, 1.5), at(house(), 470, 1.05), at(car(), 292, 1.05), at(cat(), 292, 1.05), at(blossom(), 462, 1.05)]
 if __name__ == "__main__":
     out = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "art", "warm")
     os.makedirs(out, exist_ok=True)
     for k, v in SCENES.items():
-        open(os.path.join(out, k + ".svg"), "w").write(svg(v, 590 if k == "home" else 838))
+        open(os.path.join(out, k + ".svg"), "w").write(svg(v))
+    open(os.path.join(out, "hub.svg"), "w").write(svg(HUB, "80 0 800 390", "xMaxYMax meet", f"M10 {G+14}C120 {G-10} 200 {G-30} 300 {G-2}C480 {G+8} 700 {G+4} 872 {G-4}"))

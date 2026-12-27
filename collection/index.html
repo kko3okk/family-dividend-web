@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<script src="../gate.js?v=12"></script>
+<script src="../gate.js?v=13"></script>
 <script src="../trip-kit/icons.js?v=12"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FDF7E1">
@@ -10,8 +10,8 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap">
-<link rel="stylesheet" href="../cards.css?v=2026.12.24-0040">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="../cards.css?v=2026.12.27-1700">
 <title>卡牌收藏帳本｜家的旅程</title>
 <!-- 收藏帳本分享頁（11/11）：?guest=1 免 Token。畫面和首頁「收藏」分頁同一支 cards.js、讀公開副本 data/cards.json（含 data/photos/）。 -->
 <style>
@@ -35,7 +35,7 @@
   .top small{font-size:12px;color:var(--mut);letter-spacing:.08em}
   main{max-width:1180px;margin:0 auto;padding:12px 16px 40px}
   .card{background:var(--card);border-radius:28px;padding:22px 20px 20px;box-shadow:var(--soft);margin-bottom:18px}
-  .card h3{display:flex;align-items:center;flex-wrap:wrap;row-gap:2px;gap:8px;font-size:18px;font-weight:700;color:var(--brown);letter-spacing:.14em;margin-bottom:14px}
+  .card h3{display:flex;align-items:center;flex-wrap:wrap;row-gap:2px;gap:8px;font-size:18px;font-weight:600;color:var(--brown);letter-spacing:.14em;margin-bottom:14px}
   .card h3::before{content:attr(data-en);flex:0 0 100%;order:-1;font-family:"Fredoka",sans-serif;font-size:11px;font-weight:600;letter-spacing:.28em;
     color:color-mix(in srgb,var(--chang) 80%,#5D3713)}
   .note{font-size:10.5px;color:var(--mut);line-height:1.8;margin-top:10px}
@@ -44,20 +44,22 @@
   .h-stats div{background:var(--card2);border-radius:20px;padding:12px 14px;line-height:1.35}
   .h-stats div div{padding:0;background:none;border-radius:0}
   .h-stats .k{font-size:10px;color:var(--mut);letter-spacing:.1em;margin-bottom:6px}
-  .h-stats .v{font-family:var(--mono);font-size:17px;font-weight:800;font-variant-numeric:tabular-nums}
+  .h-stats .v{font-family:var(--mono);font-size:17px;font-weight:600;font-variant-numeric:tabular-nums}
   .h-stats .v small{font-size:11px;color:var(--mut);font-weight:400}
   .k-why{margin-top:14px;background:var(--chang-soft);border-radius:16px;padding:10px 14px;font-size:13px;line-height:1.7;color:var(--ink)}
   .k-todo{display:grid;gap:8px}
   .k-td{display:flex;gap:10px;align-items:flex-start;font-size:13.5px;line-height:1.55;color:var(--ink)}
-  .k-w{flex:none;font-style:normal;font-size:10.5px;font-weight:800;border-radius:999px;padding:2px 9px;margin-top:2px;letter-spacing:.06em}
+  .k-w{flex:none;font-style:normal;font-size:10.5px;font-weight:600;border-radius:999px;padding:2px 9px;margin-top:2px;letter-spacing:.06em}
   .k-w.chang{background:var(--chang-soft);color:var(--brown)}
   .k-w.wife{background:var(--wife-soft);color:#A8456A}
   .k-w.both{background:var(--green-soft);color:#3C7F47}
   footer{text-align:center;font-size:11.5px;color:var(--mut2);letter-spacing:.2em;padding:0 0 30px}
   @media(max-width:420px){ .h-stats div{padding:10px} .card{padding:20px 16px 18px;border-radius:24px} }
-  html[data-theme="f"]{--paper:#F7F3F1;--card2:#FBF1EA;--line:#EADFD8;--ink:#2B2A33;--brown:#2B2A33;--mut:#685C5A;--mut2:#766966;--chang:#2C62A8;--chang-soft:#DFEAF7;--wife:#B9382D;--wife-soft:#FBE3DE;--green:#4C8A5C;--green-soft:#E1EFDF;--green-ink:#34693F;--dot:1px solid #EADFD8;--soft:0 10px 26px -20px rgba(120,70,45,.45)}
-  html[data-theme="f"] .card{border-radius:24px}
+  html[data-theme="f"] .top{padding-bottom:4px}
+  html[data-theme="f"] .top b{font-size:22px}
+  html[data-theme="f"] .top small{font-size:14px}
 </style>
+<link rel="stylesheet" href="../themes.css?v=2026.12.27-1700">
 </head>
 <body class="mode-tcg">
 <header class="top">
@@ -74,6 +76,6 @@
 </main>
 <footer>家的旅程</footer>
 <script>window.CARDS_PX="../data/";window.CARDS_SRC=[{url:"../data/cards.json",label:"網站的公開副本（記帳時同步）"}];window.CARDS_SHARE=location.href;</script>
-<script src="../cards.js?v=2026.12.24-0040"></script>
+<script src="../cards.js?v=2026.12.27-1700"></script>
 </body>
 </html>

@@ -2,7 +2,7 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<script src="../gate.js?v=12"></script>
+<script src="../gate.js?v=13"></script>
 <script src="../trip-kit/icons.js?v=12"></script>
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#FDF7E1">
@@ -10,6 +10,7 @@
 <link rel="apple-touch-icon" sizes="180x180" href="../apple-touch-icon.png">
 <title>球隊｜Fantasy 陣容助手｜家的旅程</title>
 <!-- 資料在私有庫 family-dividend-data/fantasy/today.json，由 Claude 排程任務每天早上更新；這頁只顯示，不會動到 Yahoo。 -->
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;600&display=swap">
 <style>
   :root{--paper:#FDF7E1;--card:#FFFFFF;--card2:#FBF3DA;--line:#EFE2BD;--ink:#4E3418;--brown:#5D3713;--mut:#7A6242;--ball:#C75A14;--good:#4C7410;--bad:#B2382C;
     --font:"Chiron GoRound TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
@@ -31,17 +32,27 @@
   .it{padding:12px 0;border-top:1px solid var(--line)}.it:first-of-type{border:0}
   .it b{color:var(--brown)}.it p{font-size:14px;color:var(--mut)}
   .row{display:flex;justify-content:space-between;gap:12px;align-items:baseline}
-  .up{color:var(--good);font-weight:700}.dn{color:var(--bad);font-weight:700}
+  .up{color:var(--good);font-weight:600}.dn{color:var(--bad);font-weight:600}
   .cat{display:grid;grid-template-columns:4.6em 3.4em 1fr 3.4em;gap:8px;align-items:center;font-size:14px;padding:5px 0;font-variant-numeric:tabular-nums}
   .cat i{display:block;height:10px;border-radius:5px;background:var(--card2);overflow:hidden}.cat i u{display:block;height:100%;background:var(--ball)}
   .cat span:nth-child(2){text-align:right}
   .pl{display:grid;grid-template-columns:3em 1fr auto;gap:10px;font-size:15px;padding:7px 0;border-top:1px solid var(--line)}.pl:first-of-type{border:0}
   .pl small{color:var(--mut)}
   .note{font-size:13px;color:var(--mut);margin-top:8px}
-  .go{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--brown);color:var(--card);font-weight:700;text-decoration:none}
-  html[data-theme="f"]{--paper:#F7F3F1;--card2:#F1E4DB;--line:#EADFD8;--ink:#2B2A33;--brown:#2B2A33;--mut:#685C5A;--ball:#2C62A8;--good:#34693F;--bad:#B9382D}
-  html[data-theme="f"] header{background:#2C62A8}
-  html[data-theme="f"] section{border-radius:24px}
+  .go{display:flex;align-items:center;justify-content:center;min-height:50px;border-radius:14px;background:var(--brown);color:var(--card);font-weight:600;text-decoration:none}
+  html[data-theme="f"]{--paper:#F4F3F2; --card:#FFFFFF; --card2:#F3F1F0; --glass:rgba(255,255,255,.74); --line:#E6E3E1;
+  --ink:#1C1C1F; --brown:#1C1C1F; --mut:#66656B; --mut2:#717077;
+  --chang:#2F74C9; --chang-soft:#E2EDFB; --wife:#C4573A; --wife-soft:#FBE7DF;
+  --green:#3F8F55; --green-soft:#E3F2E5; --green-ink:#2C6E3F; --rad:20px;
+  --dot:1px solid #ECE9E7; --soft:0 1px 0 rgba(255,255,255,.9) inset,0 2px 14px rgba(80,50,40,.06);--ball:#2F74C9;--good:#2C6E3F;--bad:#B4432A;--font:"Inter","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+  html[data-theme="f"] body{background:radial-gradient(90vw 420px at 100% 0,#F9CDB6 0,rgba(249,205,182,0) 72%) no-repeat,radial-gradient(80vw 380px at 0 0,#DFE2F4 0,rgba(223,226,244,0) 70%) no-repeat,var(--paper)}
+  html[data-theme="f"] header{background:none;color:var(--ink)}
+  html[data-theme="f"] section{border-radius:20px;background:var(--glass);box-shadow:var(--soft);margin-bottom:10px;padding:15px 16px}
+  html[data-theme="f"] h1{font-size:22px;font-weight:500}
+  html[data-theme="f"] h2{font-size:16px;font-weight:500}
+  html[data-theme="f"] .vs b{font-weight:400}
+  html[data-theme="f"] .cat i{height:6px;background:#E4E2E1}
+  html[data-theme="f"] .go{background:#2F74C9;color:#fff;border-radius:999px;font-weight:500}
 </style>
 </head>
 <body>

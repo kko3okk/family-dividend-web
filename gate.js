@@ -22,7 +22,7 @@
   (function theme() {
     document.documentElement.setAttribute("data-theme", "f");
     del("uiTheme"); del("themeE");
-    document.addEventListener("DOMContentLoaded", function () { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = "#FFD2B8"; });
+    document.addEventListener("DOMContentLoaded", function () { var m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = "#F3DED6"; });
   })();
 
   var tok = get("gh_token") || "";

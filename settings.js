@@ -8,7 +8,7 @@ const $ = id => document.getElementById(id);
 const page = $("setPage"); if (!page) return;
 page.classList.add("gone");
 const NAME = { chang: "CHANG", wife: "老婆" };
-const TAB = { last: "記住上次", today: "今天", home: "家", fin: "財務", health: "健康", tcg: "收藏", travel: "旅遊" };
+const TAB = { last: "記住上次", today: "今天", hub: "家", home: "買房", fin: "財務", health: "健康", tcg: "收藏", travel: "旅遊" };
 const LS_START = "startTab";
 const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({ "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;" }[c]));
 let stack = ["home"], conn = null, goneT = null;   // conn：最近一次測試連線結果 {ok, msg}
@@ -51,7 +51,7 @@ function showViews(anim){
 
 /* ── 內容 ── */
 function hasToken(){ try { return !!token(); } catch(e){ return false; } }
-function startTab(){ try { return localStorage.getItem(LS_START) || (localStorage.getItem("uiLayout") === "new" ? "today" : "last"); } catch(e){ return "last"; } }
+function startTab(){ try { return localStorage.getItem(LS_START) || "today"; } catch(e){ return "last"; } }
 function setText(id, t){ const el = $(id); if (el) el.textContent = t; }
 
 function refresh(){
@@ -66,9 +66,8 @@ function refresh(){
   if (syncV){ syncV.textContent = !t ? "未設定" : conn && !conn.ok ? "連線失敗" : "已連線";
     syncV.className = "sp-v " + (!t ? "warn" : conn && !conn.ok ? "warn" : "ok"); }
   setText("spStartV", TAB[startTab()] || "記住上次");
-  { let lv = ""; try { lv = localStorage.getItem("uiLayout") || ""; } catch(e){}
-    page.querySelectorAll("#spLayout button").forEach(b => b.classList.toggle("on", b.dataset.l === lv)); setText("spThemeV", lv === "new" ? "新排版" : "原本");
-    const tdRow = page.querySelector('.sp-row.pick[data-t="today"]'); if (tdRow) tdRow.hidden = lv !== "new"; }
+  { const m = window.Shell ? window.Shell.mid() : "fin"; setText("spThemeV", TAB[m]);
+    page.querySelectorAll("#spMid .sp-row").forEach(b => b.classList.toggle("on", b.dataset.mid === m)); }
   setText("spVerV", "v" + APP_VERSION);
   const sw = $("spSnd"); if (sw) sw.setAttribute("aria-checked", (typeof Snd !== "undefined" && Snd.on) ? "true" : "false");
 
@@ -160,12 +159,8 @@ page.addEventListener("click", async e => {
   if (who){ const d = document.querySelector(`#traveler div[data-p="${who.dataset.p}"]`); if (d) d.click(); refresh(); return; }
   const st = t.closest("#spStartList button");
   if (st){ try { localStorage.setItem(LS_START, st.dataset.t); } catch(e){} refresh(); setTimeout(back, 220); return; }
-  const lb = t.closest("#spLayout button");
-  if (lb){ let cur = ""; try { cur = localStorage.getItem("uiLayout") || ""; } catch(e){}
-    if (lb.dataset.l !== cur){ try { if (lb.dataset.l) localStorage.setItem("uiLayout", lb.dataset.l); else localStorage.removeItem("uiLayout");
-      if (!lb.dataset.l && localStorage.getItem(LS_START) === "today") localStorage.removeItem(LS_START); } catch(e){}
-      location.reload(); }
-    return; }
+  const mb = t.closest("#spMid [data-mid]");
+  if (mb){ try { localStorage.setItem("midTab", mb.dataset.mid); } catch(e){} window.Shell.sync(); refresh(); try { Snd.fx("tap"); } catch(e){} return; }
   if (t.closest("#spSnd")){ if (typeof Snd !== "undefined") Snd.toggle(); setTimeout(refresh, 60); return; }
   if (t.closest("#tokenSave")){ saveToken(); return; }
   if (t.closest("#spTest")){ test(); return; }

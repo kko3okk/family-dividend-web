@@ -29,7 +29,7 @@ body.mode-today .pseg,body.mode-today .mjseg,body.mode-today .fab{display:none!i
 .ly-ring .fg{stroke:var(--pcol,var(--chang));stroke-linecap:round;transform:rotate(-90deg);transform-origin:48px 48px;stroke-dasharray:0 251.3;transition:stroke-dasharray .8s cubic-bezier(.22,.61,.36,1)}
 .ly-ring text{font:600 19px/1 var(--mono);fill:var(--brown)}
 .ly-hero-t{display:flex;flex-direction:column;gap:3px;min-width:0}
-.ly-en{font:700 11px/1.2 var(--mono);letter-spacing:.2em;color:color-mix(in srgb,var(--pcol,var(--chang)) 72%,var(--brown))}
+.ly-en{font:600 11px/1.2 var(--mono);letter-spacing:.2em;color:color-mix(in srgb,var(--pcol,var(--chang)) 72%,var(--brown))}
 .ly-k{font-size:13px;color:var(--mut)}
 .ly-big{font:600 28px/1.1 var(--mono);color:var(--brown);font-variant-numeric:tabular-nums;letter-spacing:0}
 .ly-sub{font-size:12.5px;color:var(--mut);font-variant-numeric:tabular-nums}
@@ -46,7 +46,7 @@ body.mode-today .pseg,body.mode-today .mjseg,body.mode-today .fab{display:none!i
   transition:transform .15s}
 .ly-tile:active{transform:scale(.97)}
 .ly-tile[hidden]{display:none}
-.ly-tile .ly-t{font-size:15px;font-weight:700;color:var(--brown);letter-spacing:.06em;line-height:1.3}
+.ly-tile .ly-t{font-size:15px;font-weight:600;color:var(--brown);letter-spacing:.06em;line-height:1.3}
 .ly-tile .ly-s{font-size:12.5px;color:var(--mut);line-height:1.5;overflow-wrap:anywhere}
 .ly-tile.t-y{background:var(--chang-soft);box-shadow:none}
 .ly-tile.t-g{background:var(--green-soft);box-shadow:none}
@@ -81,40 +81,6 @@ body.mode-today .pseg,body.mode-today .mjseg,body.mode-today .fab{display:none!i
 body.ly-sheet-open{overflow:hidden}
 body.ly-sheet-open .tabbar,body.ly-sheet-open .fab{visibility:hidden}
 @media(prefers-reduced-motion:reduce){.ly-panel,.ly-scrim{transition:none}}
-
-/* ═══ 今天 ═══ */
-#todayApp{margin-top:4px}
-.td-head{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:0 4px 6px}
-.td-head b{font:600 20px/1.2 var(--mono);color:var(--brown)}
-.td-head span{font-size:13px;color:var(--mut)}
-.td-gh{margin:16px 0 8px 58px;font-size:13px;font-weight:700;color:color-mix(in srgb,var(--pcol,var(--chang)) 70%,var(--brown));letter-spacing:.16em}
-.td-list{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}
-.td-ev{display:grid;grid-template-columns:48px minmax(0,1fr);gap:10px}
-.td-when{padding-top:15px;text-align:right;font:600 12.5px/1.2 var(--mono);color:var(--mut)}
-.td-card{display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border-radius:20px;background:var(--card);box-shadow:var(--soft);cursor:pointer}
-.td-card[data-go=""][data-href=""]{cursor:default}
-.td-tag{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;background:var(--card2);color:var(--mut)}
-.td-tag.k-fin{background:var(--chang-soft);color:color-mix(in srgb,var(--chang) 60%,#000)}
-.td-tag.k-health{background:var(--green-soft);color:var(--green-ink)}
-.td-tag.k-mj{background:var(--wife-soft);color:color-mix(in srgb,var(--wife) 70%,#000)}
-.td-tag.k-home{background:color-mix(in srgb,var(--card2) 40%,#DDEFF1);color:#2F6E78}
-.td-tag.k-travel{background:color-mix(in srgb,var(--card2) 40%,#ECE4F7);color:#5E4594}
-.td-t{font-size:15px;color:var(--brown);letter-spacing:.04em;line-height:1.4}
-.td-s{font-size:12.5px;color:var(--mut);line-height:1.55}
-.td-act{margin-top:4px;border:none;padding:8px 16px;border-radius:999px;background:var(--brown);color:var(--card);font:700 12.5px/1 inherit;font-family:inherit;cursor:pointer}
-.td-ev.done .td-card{background:var(--green-soft);box-shadow:none}
-.td-ev.done .td-t{color:var(--green-ink)}
-@media(min-width:960px){ #todayApp{max-width:640px;margin-left:auto;margin-right:auto} }
-
-/* ── 主題細節 ── */
-
-/* 童話主題：時間線最上面落在夜空漸層上，日期與分組標題加一層底 */
-
-/* F｜手繪暖色 */
-html[data-theme="f"] .ly-hero-in{border-radius:24px;background:var(--ice)}
-html[data-theme="f"] .ly-hero-in *{color:#2B2A33}
-html[data-theme="f"] .ly-tile,html[data-theme="f"] .td-card{border-radius:24px}
-html[data-theme="f"] .td-act{background:var(--chang);color:#fff}
 
 /* ── 動態──
    只在切換分頁時進場一次（health.js setMode 加 mo-in），資料刷新不重播 */

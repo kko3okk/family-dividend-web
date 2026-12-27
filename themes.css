@@ -1,4 +1,4 @@
-/* ═══ 家的旅程 · 手繪暖色（2026-12-27 起唯一的外觀）═══
+/* ═══ 家的旅程 · 暖色玻璃（2026-12-27 起唯一的外觀）═══
    在 index.html 的基本樣式之後載入、覆蓋。<html data-theme="f"> 由每頁 <head> 的 gate.js 固定套上。
    舊主題（みのわ、A–E）12/27 刪除，要找回看 git 歷史。 */
 
@@ -11,82 +11,225 @@ html[data-theme] .sp-steps li::before{color:color-mix(in srgb,var(--chang) 75%,#
 html[data-theme] .sp-view.cur{box-shadow:-18px 0 30px -26px rgba(0,0,0,.4)}
 html[data-theme] .sp-view[data-v="home"]{box-shadow:none}
 
-/* ─────────────────────────────────────────────
-   手繪暖色（2026-12-27）：桃色天空、白色大圓角卡、歪歪的手繪線稿（art/warm/*.svg，由 scripts/art_warm.py 產生）
-   插畫畫在 body 背景最上面，導覽列往下讓出 --sn 的高度。
-   ───────────────────────────────────────────── */
+/* 桃色＋淡紫的柔和底、半透明白卡、Inter 字型。插圖只放在卡片裡和頁尾，不鋪滿版 */
 html[data-theme="f"]{
-  --paper:#F7F3F1; --card:#FFFFFF; --card2:#FBF1EA; --line:#EADFD8;
-  --ink:#2B2A33; --brown:#2B2A33; --mut:#685C5A; --mut2:#766966;
-  --chang:#2C62A8; --chang-soft:#DFEAF7;          /* 藍：貓的圍巾、屋頂 */
-  --wife:#B9382D;  --wife-soft:#FBE3DE;           /* 紅：車 */
-  --green:#4C8A5C; --green-soft:#E1EFDF; --green-ink:#34693F;
-  --sky:#FFE6D8; --dot:1px solid #EADFD8;
-  --soft:0 10px 26px -20px rgba(120,70,45,.45);
-  --serif:"Chiron GoRound TC","PingFang TC",sans-serif;
-  --font-round:"Chiron GoRound TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;
-  --ice:#FFE6D8;                                  /* 重點數字的底色 */
-  --sn:272px; --sc:url(art/warm/home.svg);
+  --paper:#F4F3F2; --card:#FFFFFF; --card2:#F3F1F0; --glass:rgba(255,255,255,.74); --line:#E6E3E1;
+  --ink:#1C1C1F; --brown:#1C1C1F; --mut:#66656B; --mut2:#717077;
+  --chang:#2F74C9; --chang-soft:#E2EDFB; --wife:#C4573A; --wife-soft:#FBE7DF;
+  --green:#3F8F55; --green-soft:#E3F2E5; --green-ink:#2C6E3F; --rad:20px;
+  --dot:1px solid #ECE9E7; --soft:0 1px 0 rgba(255,255,255,.9) inset,0 2px 14px rgba(80,50,40,.06);
+  --serif:"Inter","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif; --font-round:var(--serif); --mono:var(--serif); --ice:linear-gradient(100deg,#DCE9FB,#FBE4D9);
 }
-html[data-theme="f"] body.mode-health{--sc:url(art/warm/health.svg)}
-html[data-theme="f"] body.mode-travel{--sc:url(art/warm/travel.svg)}
-html[data-theme="f"] body.mode-tcg{--sc:url(art/warm/tcg.svg)}
-html[data-theme="f"] body:not(.mode-health):not(.mode-travel):not(.mode-tcg):not(.mode-home):not(.mode-today){--sc:url(art/warm/fin.svg)}
-html[data-theme="f"] body{letter-spacing:.02em;background:var(--paper) var(--sc) center top/100% var(--sn) no-repeat}
-/* 導覽列：接著天空的桃色 */
-html[data-theme="f"] .gnav{background:rgba(255,214,190,.94);box-shadow:none;margin-bottom:calc(var(--sn) - 66px)}
-html[data-theme="f"] .gnav .gtitle,html[data-theme="f"] .gbrand{color:#2B2A33;font-weight:800;letter-spacing:.06em}
-html[data-theme="f"] .glinks a{color:#5A4A45}
-html[data-theme="f"] .glinks a.on{background:#2B2A33;color:#FFFAF6;box-shadow:none}
-html[data-theme="f"] .gicon{color:#2B2A33}
-html[data-theme="f"] .gnav .traveler{background:#FFFAF6}
-html[data-theme="f"] .gnav .traveler div{color:#685C5A}
-html[data-theme="f"] .gnav .traveler div.on{color:#fff}
-html[data-theme="f"] .domain{background:#FFFAF6}
-html[data-theme="f"] .domain button{color:#5A4A45}
-html[data-theme="f"] .domain button.on{background:#2B2A33;color:#FFFAF6}
-/* 卡片：白色大圓角 */
-html[data-theme="f"] .card{border-radius:24px;box-shadow:var(--soft);position:relative}
-html[data-theme="f"] .card h3{font-weight:800;letter-spacing:.04em;color:var(--brown)}
-html[data-theme="f"] .card h3::before{letter-spacing:.06em;color:var(--pcol,var(--chang));font-family:var(--serif)}
-html[data-theme="f"] .h-title,html[data-theme="f"] .yrhead .big,html[data-theme="f"] dialog h2,html[data-theme="f"] .t-title{font-weight:800}
-/* 重點數字：桃色底 */
-html[data-theme="f"] .scene{border-radius:24px;box-shadow:var(--soft)}
-html[data-theme="f"] .scene .strip,html[data-theme="f"] .cg-hero,html[data-theme="f"] .t-cd:not(.now){background:var(--ice)}
-html[data-theme="f"] .scene .strip *,html[data-theme="f"] .cg-hv small,html[data-theme="f"] .cg-hv span,html[data-theme="f"] .cg-hv b,html[data-theme="f"] .t-cd:not(.now) *{color:#2B2A33}
-html[data-theme="f"] .t-cd:not(.now){border-radius:24px;box-shadow:none}
-html[data-theme="f"] .qbar,html[data-theme="f"] .h-bar,html[data-theme="f"] .pbar{background:#F1E4DB}
-html[data-theme="f"] .qbar i,html[data-theme="f"] .h-bar i,html[data-theme="f"] .pbar i{background:var(--pcol,var(--chang))}
+html[data-theme="f"] body{letter-spacing:0;background:radial-gradient(90vw 420px at 100% 0,#F9CDB6 0,rgba(249,205,182,0) 72%) no-repeat,radial-gradient(80vw 380px at 0 0,#DFE2F4 0,rgba(223,226,244,0) 70%) no-repeat,var(--paper);font-size:15px}
+/* 舊樣式很多地方把字距拉開，全部收回來 */
+html[data-theme="f"] body *{letter-spacing:0!important}
+html[data-theme="f"] .card,
+html[data-theme="f"] .scene,
+html[data-theme="f"] .sp-group,
+html[data-theme="f"] .sp-steps,
+html[data-theme="f"] .sp-me,
+html[data-theme="f"] .sp-hero,
+html[data-theme="f"] .sp-app:not(.center),
+html[data-theme="f"] .ly-tile,
+html[data-theme="f"] .ly-hero-in{border:0;border-radius:var(--rad);background:var(--glass);box-shadow:var(--soft)}
+html[data-theme="f"] .card{padding:15px 16px;margin-bottom:10px}
+html[data-theme="f"] .card h3{font-size:16px;font-weight:500;margin-bottom:11px;color:var(--ink)}
+html[data-theme="f"] .card h3[data-en]::before,
+html[data-theme="f"] .ly-en,
+html[data-theme="f"] .h-eyebrow,
+html[data-theme="f"] .sp-gl::before{display:none}
+html[data-theme="f"] .h-title,
+html[data-theme="f"] .t-title,
+html[data-theme="f"] dialog h2,
+html[data-theme="f"] .ly-sh-tt b{font-size:18px;font-weight:500;color:var(--ink)}
+/* 卡片裡的小塊 */
+html[data-theme="f"] .adv,
+html[data-theme="f"] .qsum,
+html[data-theme="f"] .exnext,
+html[data-theme="f"] .more,
+html[data-theme="f"] .h-chal,
+html[data-theme="f"] .h-stats div,
+html[data-theme="f"] .paysum div,
+html[data-theme="f"] .h-row,
+html[data-theme="f"] .cg-tile,
+html[data-theme="f"] .cg-hero,
+html[data-theme="f"] .preview,
+html[data-theme="f"] .exdate,
+html[data-theme="f"] .cg-d,
+html[data-theme="f"] .t-today{border-radius:14px}
+html[data-theme="f"] .h-row{border:0;background:var(--card2)}
+html[data-theme="f"] .h-row.done{background:var(--green-soft)}
+html[data-theme="f"] .scene .strip,
+html[data-theme="f"] .cg-hero,
+html[data-theme="f"] .sp-me{background:var(--ice)}
+html[data-theme="f"] .scene .strip::before{display:none}
+html[data-theme="f"] .scene .strip *,
+html[data-theme="f"] .cg-hv small,
+html[data-theme="f"] .cg-hv span,
+html[data-theme="f"] .cg-hv b,
+html[data-theme="f"] .sp-me-t,
+html[data-theme="f"] .sp-me-t *{color:var(--ink)}
+html[data-theme="f"] .sp-me{border-left:none}
+html[data-theme="f"] .t-cd:not(.now){background:var(--ice);border-radius:22px}
+html[data-theme="f"] .strip .v,
+html[data-theme="f"] .cg-hv b,
+html[data-theme="f"] .t-cd b,
+html[data-theme="f"] .h-stats .v,
+html[data-theme="f"] .exnext .big,
+html[data-theme="f"] .yrhead .big,
+html[data-theme="f"] .paysum .v,
+html[data-theme="f"] .ly-big{font-weight:400;color:var(--ink)}
+html[data-theme="f"] .qbar,
+html[data-theme="f"] .h-bar,
+html[data-theme="f"] .pbar,
+html[data-theme="f"] .cg-bar{height:6px;background:#E4E2E1;border-radius:9px}
+html[data-theme="f"] .qbar i,
+html[data-theme="f"] .h-bar i,
+html[data-theme="f"] .pbar i{background:linear-gradient(90deg,#8592b4,#74aef2);border-radius:9px}
 html[data-theme="f"] .h-row.done .h-bar i{background:var(--green)}
-html[data-theme="f"] .adv,html[data-theme="f"] .qsum,html[data-theme="f"] .exnext,html[data-theme="f"] .more,html[data-theme="f"] .h-chal,
-html[data-theme="f"] .h-stats div,html[data-theme="f"] .paysum div,html[data-theme="f"] .h-row{border-radius:20px}
-html[data-theme="f"] .yrcard::after{color:rgba(185,56,45,.06);letter-spacing:.02em}
-html[data-theme="f"] dialog{border-radius:26px}
-html[data-theme="f"] dialog::backdrop,html[data-theme="f"] .milestone{background:rgba(60,38,30,.5)}
-/* 按鈕、分頁列 */
-html[data-theme="f"] .btn,html[data-theme="f"] dialog button.go{border-radius:20px;box-shadow:none}
-html[data-theme="f"] .fab{box-shadow:0 0 0 3px #fff,0 10px 20px -8px rgba(120,70,45,.6)}
-html[data-theme="f"] .tabbar{background:#FFFAF6;border-radius:26px;box-shadow:0 8px 26px rgba(120,70,45,.2)}
-html[data-theme="f"] .tabbar button{color:#685C5A}
-html[data-theme="f"] .tabbar button.on{background:#2B2A33;color:#FFFAF6;border-radius:20px;box-shadow:none}
-html[data-theme="f"] .tabbar button.on svg{color:#FFC85A}
-html[data-theme="f"] .gsum b,html[data-theme="f"] .exnext .big,html[data-theme="f"] .adv .d b,html[data-theme="f"] .preview b{color:var(--pcol,var(--chang))}
-html[data-theme="f"] .toast,html[data-theme="f"] #sndMsg{background:#2B2A33;color:#fff}
+/* 切換、按鈕 */
+html[data-theme="f"] .mjseg,
+html[data-theme="f"] .pseg,
+html[data-theme="f"] .seg,
+html[data-theme="f"] .sp-seg,
+html[data-theme="f"] .tv-mode,
+html[data-theme="f"] .cg-cur,
+html[data-theme="f"] .h-bview{background:rgba(255,255,255,.7);border:0;border-radius:999px;padding:3px;box-shadow:0 1px 8px rgba(80,50,40,.07)}
+html[data-theme="f"] .card :is(.tv-mode,.cg-cur,.h-bview){background:var(--card2);box-shadow:none}
+html[data-theme="f"] .mjseg button,
+html[data-theme="f"] .pseg button,
+html[data-theme="f"] .sp-seg button,
+html[data-theme="f"] .tv-mode button,
+html[data-theme="f"] .cg-cur button,
+html[data-theme="f"] .h-bview button{font-size:14px;font-weight:500;color:var(--mut);border-radius:999px}
+html[data-theme="f"] .mjseg button.on,
+html[data-theme="f"] .pseg button.on{background:#19191C;color:#fff;box-shadow:none}
+html[data-theme="f"] .sp-seg button.on,
+html[data-theme="f"] .tv-mode button.on,
+html[data-theme="f"] .cg-cur button.on,
+html[data-theme="f"] .h-bview button.on{background:#fff;color:var(--ink);box-shadow:0 1px 4px rgba(60,40,30,.16)}
+html[data-theme="f"] .btn,
+html[data-theme="f"] dialog button.go,
+html[data-theme="f"] .sp-btn,
+html[data-theme="f"] .hs-map,
+html[data-theme="f"] .h-allbtn{font-size:15.5px;font-weight:500;border-radius:999px;box-shadow:none}
+html[data-theme="f"] .btn,
+html[data-theme="f"] .sp-btn.main,
+html[data-theme="f"] .hs-map{background:var(--chang);color:#fff}
+html[data-theme="f"] .mini,
+html[data-theme="f"] .h-btns button,
+html[data-theme="f"] .t-links a,
+html[data-theme="f"] .cg-chips button,
+html[data-theme="f"] .cg-share,
+html[data-theme="f"] .dlg-x,
+html[data-theme="f"] .delbtn,
+html[data-theme="f"] .sp-back,
+html[data-theme="f"] .sp-x,
+html[data-theme="f"] .ly-x{border:0;border-radius:999px;background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 4px rgba(60,40,30,.13)}
+html[data-theme="f"] .h-btns button,
+html[data-theme="f"] .t-links a,
+html[data-theme="f"] .cg-chips button{font-size:14px}
+html[data-theme="f"] .t-links a:first-child{background:var(--chang);color:#fff}
+html[data-theme="f"] .t-links a:first-child svg{color:#fff}
+html[data-theme="f"] .h-btns .pri{background:var(--pcol,var(--chang));color:#fff}
+html[data-theme="f"] .h-btns .ok{color:var(--green-ink)}
+html[data-theme="f"] .h-row.done .h-btns .ok{background:var(--green);color:#fff}
+html[data-theme="f"] .cg-chips button.on{background:#19191C;color:#fff}
+html[data-theme="f"] .txnav .mini{background:#fff;color:var(--ink)}
+html[data-theme="f"] .td-tag,
+html[data-theme="f"] .t-tag,
+html[data-theme="f"] .otag,
+html[data-theme="f"] .stb,
+html[data-theme="f"] .cg-v,
+html[data-theme="f"] .extag{border-radius:999px;font-weight:500}
+html[data-theme="f"] dialog{border-radius:24px;border:0;box-shadow:0 20px 60px rgba(60,40,30,.28)}
+html[data-theme="f"] dialog::backdrop{background:rgba(40,30,28,.36)}
+html[data-theme="f"] dialog input,
+html[data-theme="f"] .sp-in{border:0;border-radius:14px;background:var(--card2)}
+html[data-theme="f"] .toast,
+html[data-theme="f"] #sndMsg{background:#19191C;color:#fff}
+/* 磚塊、滑出視窗 */
+html[data-theme="f"] .ly-grid{gap:10px;margin-bottom:10px}
+html[data-theme="f"] .ly-tile{min-height:78px;padding:13px 14px;gap:4px;background:var(--glass)!important;box-shadow:var(--soft)!important}
+html[data-theme="f"] .ly-tile .ly-t{font-size:15px;font-weight:500;color:var(--ink)}
+html[data-theme="f"] .ly-tile .ly-s{font-size:13.5px}
+html[data-theme="f"] .ly-hero{margin-bottom:10px}
+html[data-theme="f"] .ly-panel{border-radius:26px 26px 0 0;background:var(--paper)}
 /* 設定頁 */
-html[data-theme="f"] .sp,html[data-theme="f"] .sp-view{background-color:var(--paper)}
-html[data-theme="f"] .sp-view[data-v="home"]{background:var(--paper) url(art/warm/home.svg) center top/100% 220px no-repeat}
-html[data-theme="f"] .sp-hd{background:rgba(255,214,190,.94);box-shadow:none}
-html[data-theme="f"] .sp-view[data-v="home"] .sp-hd{margin-bottom:140px}
-html[data-theme="f"] .sp-hd h2{color:#2B2A33;font-weight:800}
-html[data-theme="f"] .sp-back,html[data-theme="f"] .sp-x{background:#FFFAF6;color:#2B2A33;box-shadow:none}
-html[data-theme="f"] .sp-group,html[data-theme="f"] .sp-steps,html[data-theme="f"] .sp-me,html[data-theme="f"] .sp-hero,html[data-theme="f"] .sp-app:not(.center){border-radius:24px;box-shadow:var(--soft)}
-html[data-theme="f"] .sp-me{border-left:none;background:var(--ice)}
-html[data-theme="f"] .sp-me-t,html[data-theme="f"] .sp-me-t *{color:#2B2A33}
-html[data-theme="f"] .sp-ic.b{background:#DFEAF7;color:#2C62A8}
-html[data-theme="f"] .sp-btn.main{background:var(--chang);box-shadow:none;border-radius:20px}
+html[data-theme="f"] .sp,
+html[data-theme="f"] .sp-view{background:radial-gradient(90vw 420px at 100% 0,#F9CDB6 0,rgba(249,205,182,0) 72%) no-repeat,radial-gradient(80vw 380px at 0 0,#DFE2F4 0,rgba(223,226,244,0) 70%) no-repeat,var(--paper)}
+html[data-theme="f"] .sp-hd{background:none;box-shadow:none}
+html[data-theme="f"] .sp-hd h2{font-size:22px;font-weight:500;color:var(--ink)}
+html[data-theme="f"] .sp-gl{font-size:14px;font-weight:500;color:var(--mut)}
+html[data-theme="f"] .sp-l{font-weight:500}
+html[data-theme="f"] .sp-ic{border-radius:12px}
+html[data-theme="f"] .sp-ic.b{background:var(--chang-soft);color:var(--chang)}
 html[data-theme="f"] .sp-sw[aria-checked="true"]{background:var(--chang)}
-html[data-theme="f"] .sp-foot{color:var(--mut)}
-@media(min-width:761px){html[data-theme="f"]{--sn:340px}html[data-theme="f"] .gnav{margin-bottom:calc(var(--sn) - 34px)}html[data-theme="f"] .sp-view[data-v="home"]{background-size:100% 300px}html[data-theme="f"] .sp-view[data-v="home"] .sp-hd{margin-bottom:220px}}
-html[data-theme="f"] .domain button.on svg{color:#FFC85A}
-/* 「今天」沒有第二排連結，導覽列比較矮，插畫下方多讓一點 */
-@media(max-width:760px){html[data-theme="f"] body.mode-today .gnav{margin-bottom:calc(var(--sn) - 24px)}}
+/* 小字最小 13px */
+html[data-theme="f"] .note,
+html[data-theme="f"] .foot div,
+html[data-theme="f"] .sp-foot,
+html[data-theme="f"] .sp-me-t small,
+html[data-theme="f"] .sp-t,
+html[data-theme="f"] .mini,
+html[data-theme="f"] .t-dlh,
+html[data-theme="f"] .t-days,
+html[data-theme="f"] .t-days summary,
+html[data-theme="f"] .t-dl em,
+html[data-theme="f"] .t-share span,
+html[data-theme="f"] .t-yr span,
+html[data-theme="f"] .exdate .m,
+html[data-theme="f"] .extag,
+html[data-theme="f"] .t-cd small,
+html[data-theme="f"] .tv-cal .wd,
+html[data-theme="f"] .h-stats .k,
+html[data-theme="f"] .h-stats .v small,
+html[data-theme="f"] .strip .k,
+html[data-theme="f"] .paysum .k,
+html[data-theme="f"] summary,
+html[data-theme="f"] th,
+html[data-theme="f"] td,
+html[data-theme="f"] .h-sub,
+html[data-theme="f"] .h-legend span,
+html[data-theme="f"] .h-cal .wd,
+html[data-theme="f"] .h-day .dot,
+html[data-theme="f"] .h-sync,
+html[data-theme="f"] .h-mus i,
+html[data-theme="f"] .h-vid span,
+html[data-theme="f"] .h-vid2 span,
+html[data-theme="f"] .hb-row,
+html[data-theme="f"] .hb-row small,
+html[data-theme="f"] .hb-row .p,
+html[data-theme="f"] .hb-sub,
+html[data-theme="f"] .h-mv p,
+html[data-theme="f"] .h-mv .tag,
+html[data-theme="f"] figcaption,
+html[data-theme="f"] .cg-alt,
+html[data-theme="f"] .cg-bl span,
+html[data-theme="f"] .cg-bt small,
+html[data-theme="f"] .cg-bt span,
+html[data-theme="f"] .cg-d small,
+html[data-theme="f"] .cg-fx span,
+html[data-theme="f"] .cg-q,
+html[data-theme="f"] .cg-ra small,
+html[data-theme="f"] .cg-rn small,
+html[data-theme="f"] .cg-rs span,
+html[data-theme="f"] .cg-rt small,
+html[data-theme="f"] .cg-tr small,
+html[data-theme="f"] .cg-trh span,
+html[data-theme="f"] .cg-trx span,
+html[data-theme="f"] .cg-hv small,
+html[data-theme="f"] .cg-tp,
+html[data-theme="f"] .cg-more,
+html[data-theme="f"] .k-w,
+html[data-theme="f"] .legend,
+html[data-theme="f"] .adv .d,
+html[data-theme="f"] .qtxt,
+html[data-theme="f"] .t-place,
+html[data-theme="f"] .t-tm,
+html[data-theme="f"] .t-meta,
+html[data-theme="f"] .t-facts div,
+html[data-theme="f"] .hs-note{font-size:13px}
+html[data-theme="f"] .exdate .m{white-space:nowrap}
+html[data-theme="f"] :is(.mjseg,.pseg){margin-bottom:10px;width:100%;box-sizing:border-box}
+html[data-theme="f"] .t-cd:not(.now){box-shadow:none;border:0}

@@ -10,8 +10,8 @@ const n0 = v => { const n = +v; return Number.isFinite(n) ? n : 0; }, nt = v => 
 const css = document.createElement("style");
 css.textContent = `.sp-bars{display:flex;align-items:flex-end;gap:5px;height:120px;margin:12px 0 4px}
 .sp-bars button{all:unset;cursor:pointer;flex:1;height:100%;display:flex;flex-direction:column;justify-content:flex-end;text-align:center;font-size:11.5px;color:var(--mut)}
-.sp-bars i{display:block;border-radius:6px 6px 0 0;background:var(--line);min-height:2px}.sp-bars .on{color:var(--ink);font-weight:700}.sp-bars .on i{background:var(--pcol,var(--chang))}
-.sp-big{font-size:26px;font-weight:800}.sp-say{font-size:14px;line-height:1.6;margin:2px 0 8px}
+.sp-bars i{display:block;border-radius:6px 6px 0 0;background:var(--line);min-height:2px}.sp-bars .on{color:var(--ink);font-weight:600}.sp-bars .on i{background:var(--pcol,var(--chang))}
+.sp-big{font-size:26px;font-weight:600}.sp-say{font-size:14px;line-height:1.6;margin:2px 0 8px}
 .sp-r{display:flex;gap:8px;align-items:baseline;padding:8px 0;border-top:1px solid var(--line);font-size:14px}.sp-r span{flex:1}.sp-r small{min-width:86px;text-align:right;color:var(--mut)}`;
 document.head.appendChild(css);
 let D = null, sel = 0;

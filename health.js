@@ -519,8 +519,9 @@ function setMode(m, scroll){
     document.body.classList.add("mo-in"); clearTimeout(moT);
     moT = setTimeout(() => document.body.classList.remove("mo-in"), 420);
   }
-  const h = m === "health", t = m === "travel", k = m === "home", g = m === "tcg", td = m === "today";
+  const h = m === "health", t = m === "travel", k = m === "home", g = m === "tcg", td = m === "today", hub = m === "hub";
   document.body.classList.toggle("mode-today", td);
+  document.body.classList.toggle("mode-hub", hub);
   document.body.classList.toggle("mode-health", h);
   document.body.classList.toggle("mode-travel", t);
   document.body.classList.toggle("mode-home", k);
@@ -528,7 +529,7 @@ function setMode(m, scroll){
   $("domain").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.d === m));
   try { localStorage.setItem(LS_MODE, m); } catch(e){}
   const br = document.querySelector(".gbrand"); if (br) br.setAttribute("href", h ? "#secHToday" : t ? "#secTNext" : k ? "#secHsOver" : g ? "#secCgOver" : "#secMap");
-  if (td) { try { window.Today?.render(); } catch(e){} }
+  if (td || hub) { if (td) try { window.Today?.render(); } catch(e){} }
   else if (h) { render(); if (!TRIP.size) loadTrips(); if (!loaded && token()) pull(); }
   else if (t) { try { window.Travel?.render(); } catch(e){} }
   else if (k) { try { window.Home?.render(); } catch(e){} }
@@ -602,9 +603,7 @@ const hashK = /^#(secHs|home)/.test(location.hash);
 const hashG = /^#(secCg|tcg)/.test(location.hash);
 let mode = "fin"; try {
   const st = localStorage.getItem("startTab");            // 設定頁「打開時先看」
-  const lyNew = localStorage.getItem("uiLayout") === "new";   // 12/21：新排版才有「今天」
-  mode = st === null ? (lyNew ? "today" : (localStorage.getItem(LS_MODE) || "fin")) : st !== "last" ? st : (localStorage.getItem(LS_MODE) || "fin");
-  if (mode === "today" && !lyNew) mode = "fin";
+  mode = st === null ? "today" : st !== "last" ? st : (localStorage.getItem(LS_MODE) || "fin");
 } catch(e){}
 setMode(hashH ? "health" : hashT ? "travel" : hashK ? "home" : hashG ? "tcg" : mode, false);
 if (!document.body.classList.contains("mode-health")) pull();   // 背景先載入，切過去就有資料

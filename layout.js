@@ -17,9 +17,6 @@ const diff = (a, b) => Math.round((parse(b) - parse(a)) / 864e5);
 const md = s => { const d = parse(s); return `${d.getMonth() + 1}/${d.getDate()}`; };
 const WD = "日一二三四五六";
 
-const NEW = (() => { try { return localStorage.getItem("uiLayout") === "new"; } catch(e){ return false; } })();
-window.Layout = { isNew: NEW };
-if (!NEW) { window.Today = { render(){} }; return; }   // 原本排版：什麼都不動
 document.body.classList.add("ly");
 
 /* ── 磚塊設定：hero＝留在原位的重點卡；tiles＝收成磚塊的卡片 ── */
@@ -202,15 +199,15 @@ if ("MutationObserver" in window){
 
 /* ═══ 今天：時間線 ═══ */
 const TAG = { fin: "財務", health: "健康", mj: "猛健樂", home: "家", travel: "旅遊", tcg: "收藏", ball: "球隊" };
-function evHTML(e){
-  const act = e.act ? `<button type="button" class="td-act" data-go="${esc(e.go || "")}" data-open="${esc(e.open || "")}" data-href="${esc(e.href || "")}">${esc(e.act)}</button>` : "";
-  return `<li class="td-ev${e.done ? " done" : ""}">
-    <span class="td-when">${esc(e.when)}</span>
-    <div class="td-card" data-go="${esc(e.go || "")}" data-open="${esc(e.open || "")}" data-href="${esc(e.href || "")}">
-      <span class="td-tag k-${e.k}">${esc(TAG[e.k] || "")}</span>
-      <b class="td-t">${esc(e.t)}</b>${e.s ? `<span class="td-s">${esc(e.s)}</span>` : ""}${act}
+const KC = { fin: "#d6336c", health: "#3f9a53", mj: "#5661c9", home: "#c27a0a", travel: "#1f86b5", tcg: "#7a55c7", ball: "#d9622b" };
+function evHTML(e, i){
+  const at = `data-go="${esc(e.go || "")}" data-open="${esc(e.open || "")}" data-href="${esc(e.href || "")}"`;
+  return `<li class="td-ev${e.done ? " done" : ""}${e.first ? " first" : ""}" style="--k:${KC[e.k] || "#8a8990"}">
+    <div class="td-card" ${at}><span class="td-dot" aria-hidden="true"></span><span class="td-tag">${esc(TAG[e.k] || "")}</span>
+      <b class="td-t">${esc(e.t)}</b>${e.s ? `<span class="td-s">${esc(e.s)}</span>` : ""}<span class="td-when">${esc(e.when)}</span>${e.act ? `<button type="button" class="td-act" ${at}>${esc(e.act)}</button>` : ""}
     </div></li>`;
 }
+let tdAll = false;
 function nextHousingUpdate(){   // 房市排程：每月 2、12、22 日
   const t = new Date(); t.setHours(0, 0, 0, 0);
   for (let i = 0; i < 40; i++){ const d = new Date(t); d.setDate(t.getDate() + i); if ([2, 12, 22].includes(d.getDate())) return ymd(d); }
@@ -279,20 +276,22 @@ async function renderToday(){
     } catch(e){}
 
     evs.sort((a, b) => a.days - b.days || (a.now ? -1 : 0) - (b.now ? -1 : 0));
-    const groups = [["今天", e => e.days <= 0], ["這週", e => e.days >= 1 && e.days <= 7], ["之後", e => e.days > 7]];
-    const dt = new Date();
-    let h = `<div class="td-head"><b>${dt.getMonth() + 1}/${dt.getDate()}（${WD[dt.getDay()]}）</b><span>${evs.filter(e => e.days <= 0 && !e.done).length} 件今天要做</span></div>`;
-    groups.forEach(([name, f]) => {
-      const g = evs.filter(f); if (!g.length) return;
-      h += `<h2 class="td-gh">${name}</h2><ol class="td-list">${g.map(evHTML).join("")}</ol>`;
-    });
-    if (!evs.length) h += `<div class="t-empty">接下來沒有排定的事，好好休息。</div>`;
+    // 一張清單卡：第一件放大，其餘照日期；超過 6 件先收起來
+    const dt = new Date(), n = evs.filter(e => e.days <= 0 && !e.done).length;
+    let h = `<div class="td-c"><div class="td-top"><b>${dt.getMonth() + 1} 月 ${dt.getDate()} 日 星期${WD[dt.getDay()]}</b><span>${n ? `今天 ${n} 件` : "今天沒事"}</span></div>`;
+    const list = evs.slice(); if (list[0]) list[0].first = true;
+    const show = tdAll ? list : list.slice(0, 6);
+    if (show.length) h += `<ol class="td-list">${show.map(evHTML).join("")}</ol>`;
+    else h += `<div class="t-empty">接下來沒有排定的事，好好休息。</div>`;
+    if (list.length > 6) h += `<button type="button" class="td-more">${tdAll ? "收起來" : `還有 ${list.length - 6} 件`}</button>`;
+    h += "</div>";
     box.innerHTML = h;
   } finally { tdBusy = false; }
 }
 let tdT = null;
 function queueToday(){ clearTimeout(tdT); tdT = setTimeout(() => { if (document.body.classList.contains("mode-today")) renderToday(); }, 300); }
 $("todayApp").addEventListener("click", e => {
+  if (e.target.closest(".td-more")){ tdAll = !tdAll; renderToday(); return; }
   const el = e.target.closest("[data-go],[data-href]"); if (!el) return;
   const href = el.dataset.href, go = el.dataset.go, openId = el.dataset.open;
   if (href){ location.href = href; return; }
@@ -311,7 +310,9 @@ const tv = $("traveler"); if (tv) tv.addEventListener("click", () => setTimeout(
 document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") queueToday(); });
 
 window.Today = { render: renderToday };
-window.Layout = { isNew: true, open: openCard, close: closeSheet, refresh: refreshSums };
+const cards = [];
+Object.keys(CONF).forEach(m => { const c = CONF[m]; if (c.hero && $(c.hero)) cards.push({ m, id: c.hero, hero: true, t: heading($(c.hero)).t }); c.tiles.forEach(([id, , ex]) => { if ($(id)) cards.push({ m, id, t: heading($(id), ex).t }); }); });
+window.Layout = { isNew: true, cards: cards.filter(c => c.t), open: openCard, close: closeSheet, refresh: refreshSums };
 
 // 手機版右上角的設定按鈕（底部分頁列已改成「今天」）
 build();
