@@ -34,13 +34,14 @@ header p{max-width:19em;text-shadow:0 1px 8px #0c2550}
 #ask{display:flex;gap:8px;margin:-30px auto 0;position:relative;background:var(--card);border:2px solid var(--violet);border-radius:18px;padding:6px}
 #ask input{flex:1;border:0;background:none;padding:8px 10px;min-height:48px;outline:0}
 #ask button{border:0;border-radius:13px;background:var(--violet);color:var(--onv);font-weight:800;padding:0 18px}
-#ex{margin:10px 0 0}#ex .b{font-weight:400;font-size:15px}
+#ex{margin:10px 0 0}#ca{margin-top:12px}#ca .row{margin-top:4px}#ex .b{font-weight:400;font-size:15px}
 #reply{margin-top:12px;padding:12px 16px;background:var(--mist);border-radius:14px;white-space:pre-wrap}#reply:empty{display:none}
 </style>
 <header><img src="../art/snow/home.svg" alt="" width="1200" height="400"><div><div class="w" style="position:static"><a href="../index.html" style="color:#fff;display:inline-flex;min-height:44px;align-items:center;margin-top:-10px">‹ 家的旅程</a><h1>找房地圖</h1><p>沙鹿、龍井、西屯，用成交總價找家</p></div></div></header>
 <main class="w">
-<form id="ask"><input id="q" aria-label="想找什麼樣的家" placeholder="離中科近的三房，要有車位" autocomplete="off"><button id="go">找</button></form>
+<form id="ask"><input id="q" aria-label="想找什麼樣的家" placeholder="社區名稱，或「近中科三房」" autocomplete="off"><button id="go">找</button></form>
 <div class="row" id="ex"></div>
+<div id="ca" hidden><p class="s">你的候選社區</p><div class="row"></div></div>
 <div id="reply" role="status"></div>
 
 <style>
@@ -347,8 +348,14 @@ function apply(f){sel=null;const o={...F};const n=(v,a,b)=>Number.isFinite(+v)&&
  if(Array.isArray(f.rm)){const r=f.rm.map(Number).filter(x=>[2,3,4].includes(x));if(r.length)o.rm=r}if(Array.isArray(f.ds)){const d=DS.filter(x=>f.ds.includes(x));if(d.length)o.ds=d}
  if((v=n(f.age,0,99))!=null)o.age=v;if((v=n(f.bl,0,20))!=null)o.bl=v;if((v=n(f.zk,0,30))!=null)o.zk=v;if(typeof f.park=='boolean')o.park=f.park;if(f.zs){o.zs=f.zs;o.zm=o.ds.length==1?'d':o.zm||'a'}o.fav=o.nw=o.no=false;F=o;upd();home()}
 const sum=()=>`${F.ds.map(d=>d.slice(0,2)).join('、')}，${nf(F.lo)}–${nf(F.hi)} 萬，${F.rm.join('、')} 房${F.age<99?`，${F.age} 年內`:''}${F.park?'，平面車位':''}${F.bl?`，藍線 ${F.bl} km 內`:''}${F.zk?`，中科 ${F.zk} km 內`:''}${F.zs.length?`，${F.zs.map(i=>ZN[i]).join('、')}（${F.zm=='a'?'三區一起比':'各區自己比'}）`:''}：${res.length} 個社區。`;
-$('ask').onsubmit=e=>{e.preventDefault();const s=$('q').value.trim();if(!s)return;const f=parse(s);if(!Object.keys(f).length){$('reply').textContent='看不出條件。試試「沙鹿三房，近藍線，10 年內」。';return}
+$('ask').onsubmit=e=>{e.preventDefault();const s=$('q').value.trim();if(!s)return;
+ // 先找社區名稱或門牌，不受篩選條件限制
+ const nk=x=>x.replace(/[\s・台]/g,c=>c=='台'?'臺':'').toLowerCase(),w=nk(s),hs=w.length>1?H.filter(h=>h.n&&nk(h.n).includes(w)||/[路街道]/.test(w)&&/\d/.test(w)&&nk(h.d+h.a).includes(w)):[];
+ if(hs.length){const h=hs.sort((a,b)=>!!b.m-!!a.m||b.t.length-a.t.length)[0];$('reply').textContent=`找到 ${h.nm}${hs.length>1?`，另外還有 ${hs.length-1} 個名稱相近的`:''}。${okH(h)&&h.on?'':'它不符合目前的篩選條件，所以不在下面清單裡。'}`;show1(h);return}
+ const f=parse(s);if(!Object.keys(f).length){$('reply').textContent='看不出條件，資料裡也沒有這個社區。試試社區名稱，或「沙鹿三房，近藍線，10 年內」。';return}
  if(!/^(再|也|改|那|換|還要|加)/.test(s))F={...D0,ds:[...DS]};apply(f);$('reply').textContent=(res.length?'':'沒有找到。')+sum()};
+const show1=h=>{$('q').blur();pick(h,1);if($('mw').getBoundingClientRect().top>1)$('mw').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})};
+$('ca').onclick=e=>{const b=e.target.closest('[data-c]');if(b)show1(H[b.dataset.c])};
 $('ex').innerHTML=['沙鹿三房','蛋白區三房','近藍線、有平面車位','離中科近的新房'].map(x=>`<button type="button" class="b">${x}</button>`).join('');$('ex').onclick=e=>{if(e.target.matches('button')){$('q').value=e.target.textContent;$('ask').requestSubmit()}};
 if(document.fonts)document.fonts.ready.then(dirty);
 // 載入：成交與候選社區在私有庫，用這支裝置的 Token 讀
@@ -358,7 +365,7 @@ if(document.fonts)document.fonts.ready.then(dirty);
   M=b;H=d.homes.filter(h=>h.x!=null);H.forEach((h,i)=>h.i=i);
   if(q){D0.hi=q.budget.max;D0.lo=Math.max(400,Math.round(q.budget.max/100)*50);q.communities.forEach(c=>{const h=H.find(h=>h.m==c.id);if(h){h.n=c.name;h.info={...c,list:c.listings[c.listings.length-1]||{}}}})}
   F={...D0,ds:[...DS],...(sv&&sv.F||{})};if(sv&&sv.sort){sort=sv.sort;$('so').value=sort}LN=d.last_new||0;
-  prep();zones();H.forEach(h=>{const k=me+'|'+h.key;if(old.includes(h.ok)&&!MK[k])MK[k]={v:1,t:1,n:h.nm}});const off=d.homes.length-H.length;$('src').textContent=`成交資料：${d.source}，最新成交 ${dt(d.through)}，${d.updated_at.slice(0,10)} 更新。${off?`另有 ${off} 個新社區查不到位置，沒有列出。`:''}`;upd();home(1);
+  prep();zones();{const a=H.filter(h=>h.m&&h.info).sort((a,b)=>a.info.rank-b.info.rank);$('ca').hidden=!a.length;$('ca').lastElementChild.innerHTML=a.map(h=>`<button type="button" class="b" data-c="${h.i}">${esc(h.nm)}</button>`).join('')}H.forEach(h=>{const k=me+'|'+h.key;if(old.includes(h.ok)&&!MK[k])MK[k]={v:1,t:1,n:h.nm}});const off=d.homes.length-H.length;$('src').textContent=`成交資料：${d.source}，最新成交 ${dt(d.through)}，${d.updated_at.slice(0,10)} 更新。${off?`另有 ${off} 個新社區查不到位置，沒有列出。`:''}`;upd();home(1);
   pull().then(()=>{try{localStorage.setItem('hmMK',JSON.stringify(MK));localStorage.removeItem('hmFav')}catch(e){}search();ui();push()}).catch(e=>note('讀不到你們的標記（'+e.message+'），先用這支手機存的。'))}
  catch(e){$('reply').textContent='資料讀取失敗（'+e.message+'）。請回家的旅程「設定」確認 GitHub Token，或稍後再試。'}})();
 }</script></body></html>
