@@ -512,7 +512,13 @@ function render(){
 }
 
 /* ── 財務 / 健康 切換 ── */
+let moT = 0;
 function setMode(m, scroll){
+  if (scroll) {                                             // 使用者切換分頁：卡片進場一次
+    document.body.classList.remove("mo-in"); void document.body.offsetWidth;
+    document.body.classList.add("mo-in"); clearTimeout(moT);
+    moT = setTimeout(() => document.body.classList.remove("mo-in"), 420);
+  }
   const h = m === "health", t = m === "travel", k = m === "home", g = m === "tcg", td = m === "today";
   document.body.classList.toggle("mode-today", td);
   document.body.classList.toggle("mode-health", h);

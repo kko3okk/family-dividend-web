@@ -134,3 +134,15 @@ html[data-theme="e"] .ly-hero-in{border-radius:16px;background:var(--ice)}
 html[data-theme="e"] .ly-hero-in *{color:#0F2C54}
 html[data-theme="e"] .ly-tile,html[data-theme="e"] .td-card{border-radius:16px}
 html[data-theme="e"] .td-act{background:var(--chang);color:#fff}
+
+/* ── 動態（規範：Design System 雪鎮極光 project/motion.md）──
+   只在切換分頁時進場一次（health.js setMode 加 mo-in），資料刷新不重播 */
+@keyframes mo-enter{from{opacity:0;transform:translateY(8px)}}
+body.mo-in :is(.card,.scene,.ly-hero,.ly-tile,.td-head){animation:mo-enter .32s cubic-bezier(.22,1,.36,1) backwards}
+body.mo-in .ly-panel :is(.card,.scene){animation:none}
+.btn,.gicon,.domain button{transition:transform .14s cubic-bezier(.22,1,.36,1),background .2s,color .2s}
+.btn:active,.domain button:active{transform:scale(.97)}
+@media(prefers-reduced-motion:reduce){
+  body.mo-in :is(.card,.scene,.ly-hero,.ly-tile,.td-head),.sp-sw i,.ly-ring .fg,.h-bar i,.hb-row .hb-bar i,.gprog i,.cg-bbar i,.toast{animation:none!important;transition:none!important}
+  .btn:active,.domain button:active,.ly-tile:active,.ly-hero-in:active,.cg-tile:active,.tabbar button:active,.fab:active{transform:none}
+}

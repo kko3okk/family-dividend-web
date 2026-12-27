@@ -19,6 +19,10 @@ button,input,select{font:inherit;color:inherit}button{cursor:pointer}
 .b[aria-pressed=true]{background:var(--violet);border-color:var(--violet);color:var(--onv)}
 .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+/* 動態：按下回饋、詳細資料與回覆進場。數字與長條不做動畫 */
+.b,#ctl button,#ask button,.star{transition:transform .14s cubic-bezier(.22,1,.36,1)}.b:active,#ctl button:active,#ask button:active,.star:active{transform:scale(.96)}
+@keyframes enter{from{opacity:0;transform:translateY(10px)}}@keyframes rise{from{transform:translateY(100%)}}
+#reply:not(:empty),#det:not(:empty){animation:enter .42s cubic-bezier(.22,1,.36,1) backwards}
 </style></head><body>
 
 <style>
@@ -60,8 +64,9 @@ canvas{display:block;width:100%;height:min(56vh,540px);cursor:grab}
 #tip{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:#0c2550e8;border-radius:12px;padding:8px 14px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}#tip.on{opacity:1}
 canvas{touch-action:pan-y}
 @media(max-width:859px){.bar{display:flex}
- .sheet{position:fixed;inset:auto 0 0;z-index:40;margin:0!important;background:var(--card);border-radius:22px 22px 0 0!important;box-shadow:0 -6px 30px #0c255040;padding:0 18px max(18px,env(safe-area-inset-bottom))!important;overflow-y:auto;overscroll-behavior:contain;transition:transform .25s,visibility .25s}
+ .sheet{position:fixed;inset:auto 0 0;z-index:40;margin:0!important;background:var(--card);border-radius:22px 22px 0 0!important;box-shadow:0 -6px 30px #0c255040;padding:0 18px max(18px,env(safe-area-inset-bottom))!important;overflow-y:auto;overscroll-behavior:contain;transition:transform .42s cubic-bezier(.22,1,.36,1),visibility .42s}
  #bud.sheet{max-height:46vh;transform:translateY(105%);visibility:hidden}#bud.sheet.on{transform:none;visibility:visible}
+ #det.sheet:not(:empty){animation:rise .42s cubic-bezier(.22,1,.36,1) backwards}
  #det.sheet{max-height:248px;overflow:hidden}#det.sheet.up{max-height:86vh;overflow-y:auto}
  .hd{display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--card);z-index:2;min-height:48px;margin:0 -4px}
  #grab{flex:1;min-height:48px;border:0;background:none;color:var(--soft);font-size:15px;touch-action:none}#grab::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 4px}
@@ -183,19 +188,22 @@ const PH=matchMedia('(max-width:859px)');
 function up(v){$('det').classList.toggle('up',v);$('grab').textContent=v?'收起':'往上拉看每筆成交';$('grab').setAttribute('aria-expanded',v);if(!v)$('det').scrollTop=0}
 function grab(){const g=$('grab');let y=null,m=0;g.onpointerdown=e=>{y=e.clientY;m=0;g.setPointerCapture(e.pointerId)};g.onpointermove=e=>{if(y!=null)m=e.clientY-y};
  g.onpointerup=()=>{const d=m,o=$('det').classList.contains('up');y=null;if(Math.abs(d)<8)return;g.dataset.sw=1;setTimeout(()=>delete g.dataset.sw,50);d<0?up(true):o?up(false):pick(null)};g.onclick=()=>{if(!g.dataset.sw)up(!$('det').classList.contains('up'))}}
-function pick(h,go){filt(null);if(h!==sel)$('det').classList.remove('up');sel=h;detail();if(h&&go){V.x=h.x*CX;V.y=h.y;V.s=Math.max(V.s,.16);if(!PH.matches)$('mapbox').scrollIntoView({behavior:'smooth',block:'start'})}dirty()}
+function pick(h,go){filt(null);if(h!==sel)$('det').classList.remove('up');sel=h;detail();if(h&&go){fly({x:h.x*CX,y:h.y,s:Math.max(V.s,.16)});if(!PH.matches)$('mapbox').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})}dirty()}
 // 篩選抽屜（手機）：開啟時把地圖捲到看得到的位置
 function filt(g){const b=$('bud');b.classList.toggle('on',!!g);if(!g)return;if(sel)pick(null),b.classList.add('on');$('bar').scrollIntoView({block:'start'});b.scrollTop=g=='bud'?0:$(g).offsetTop-60}
 
 // 地圖：同一套投影，tilt=0 是 2D，tilt>0 是 3D
 const cv=$('cv'),c=cv.getContext('2d'),CX=.915,Z=Math.PI/180;let W=0,HH=0,V={x:0,y:0,s:.05,r:0,t:0},tT=0,q0=false;
-const home=()=>{const a=(res.length?res:H),xs=a.map(h=>h.x*CX),ys=a.map(h=>h.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);V.x=(x0+x1)/2;V.y=(y0+y1)/2;V.s=Math.min(.25,(W-70)/Math.max(800,x1-x0),(HH-90)/Math.max(800,y1-y0));V.r=0;dirty()};
+// 鏡頭移動：420ms 滑到定位，手一碰就停；系統開啟減少動態時直接到位
+const calm=matchMedia('(prefers-reduced-motion: reduce)');let fr=0;const stop=()=>cancelAnimationFrame(fr);
+const fly=(to,now)=>{stop();if(now||calm.matches){Object.assign(V,to);dirty();return}const a={...V},t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/420)),k=1-(1-p)**4;for(const i in to)V[i]=i=='s'?a.s*(to.s/a.s)**k:a[i]+(to[i]-a[i])*k;dirty();if(p<1)fr=requestAnimationFrame(go)};fr=requestAnimationFrame(go)};
+const home=now=>{const a=(res.length?res:H),xs=a.map(h=>h.x*CX),ys=a.map(h=>h.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);fly({x:(x0+x1)/2,y:(y0+y1)/2,s:Math.min(.25,(W-70)/Math.max(800,x1-x0),(HH-90)/Math.max(800,y1-y0)),r:0},now===1)};
 let sr,cr,st,ct;const P=(x,y,z=0)=>{const a=x-V.x,b=y-V.y,u=a*cr-b*sr,v=a*sr+b*cr;return[W/2+u*V.s,HH/2-v*V.s*ct-z*st]};
 function dirty(){if(!q0){q0=true;requestAnimationFrame(()=>{q0=false;draw()})}}
 function line(ls,w,s,dash){c.strokeStyle=s;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();for(const l of ls)l.forEach((p,i)=>{const a=P(p[0]*CX,p[1]);i?c.lineTo(...a):c.moveTo(...a)});c.stroke();c.setLineDash([])}
 function label(t,x,y,co,al='center',sz=13){c.font=`600 ${sz}px "Chiron GoRound TC","PingFang TC",sans-serif`;c.textAlign=al;c.lineWidth=4;c.strokeStyle='#0c2550';c.strokeText(t,x,y);c.fillStyle=co;c.fillText(t,x,y)}
 const shade=(h,k)=>{const n=parseInt(h.slice(1),16);return`rgb(${[n>>16,n>>8&255,n&255].map(v=>v*k|0).join()})`};
-function draw(){if(!W||!M)return;if(Math.abs(tT-V.t)>.5){V.t+=(tT-V.t)*.2;dirty()}else V.t=tT;
+function draw(){if(!W||!M)return;if(!calm.matches&&Math.abs(tT-V.t)>.5){V.t+=(tT-V.t)*.2;dirty()}else V.t=tT;
  sr=Math.sin(V.r);cr=Math.cos(V.r);st=Math.sin(V.t*Z);ct=Math.cos(V.t*Z);
  c.setTransform(cv.width/W,0,0,cv.width/W,0,0);c.fillStyle='#123566';c.fillRect(0,0,W,HH);c.lineJoin=c.lineCap='round';
  const k=Math.max(1,Math.min(3,V.s*14));
@@ -216,24 +224,24 @@ function draw(){if(!W||!M)return;if(Math.abs(tT-V.t)>.5){V.t+=(tT-V.t)*.2;dirty(
    c.fillStyle=co;c.beginPath();c.moveTo(h.sx-w,h.sy-z);c.lineTo(h.sx,h.sy+q-z);c.lineTo(h.sx+w,h.sy-z);c.lineTo(h.sx,h.sy-q-z);c.fill();c.globalAlpha=1;h.tz=z}}
  const used=[],put=h=>{const y=h.sy-(st>.02?h.tz+12:13),w=h.nm.length*13;if(h!==sel&&used.some(u=>Math.abs(u[0]-h.sx)<(u[2]+w)/2&&Math.abs(u[1]-y)<17))return;used.push([h.sx,y,w]);label(h.nm,Math.max(w/2+4,Math.min(W-w/2-4,h.sx)),y,h===sel?'#6ff0c8':'#fff')};
  if(sel)put(sel);B.filter(h=>h.m&&h.on&&h!==sel).forEach(put);if(V.s>.12)B.filter(h=>h.on&&!h.m&&h!==sel).forEach(put)}
-new ResizeObserver(()=>{const f=!W;W=cv.clientWidth;HH=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=HH*d;if(f&&H.length)home();draw()}).observe(cv);
+new ResizeObserver(()=>{const f=!W;W=cv.clientWidth;HH=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=HH*d;if(f&&H.length)home(1);draw()}).observe(cv);
 const ps=new Map();let mv=0,g0=null,tm=0;const full=()=>$('mapbox').classList.contains('full');
 // 手機：單指留給頁面捲動，兩指移動地圖；全螢幕時單指就能移動
 for(const t of['touchstart','touchmove'])cv.addEventListener(t,e=>{if((e.touches.length>1||full())&&e.cancelable)e.preventDefault()},{passive:false});
 const tip=()=>{$('tip').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('tip').classList.remove('on'),1100)};
 const pan=(dx,dy)=>{const u=dx/V.s,v=-dy/V.s/Math.max(.3,ct);V.x-=u*cr+v*sr;V.y-=-u*sr+v*cr};
-const zoom=k=>{V.s=Math.max(.02,Math.min(.9,V.s*k));dirty()};
-cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);ps.set(e.pointerId,[e.offsetX,e.offsetY]);if(ps.size==1)mv=0;g0=null};
+const zoom=k=>{stop();V.s=Math.max(.02,Math.min(.9,V.s*k));dirty()};
+cv.onpointerdown=e=>{stop();cv.setPointerCapture(e.pointerId);ps.set(e.pointerId,[e.offsetX,e.offsetY]);if(ps.size==1)mv=0;g0=null};
 cv.onpointermove=e=>{const o=ps.get(e.pointerId);if(!o)return;const n=[e.offsetX,e.offsetY];mv+=Math.hypot(n[0]-o[0],n[1]-o[1]);
  if(ps.size==1){if(e.pointerType!='touch'||full())pan(n[0]-o[0],n[1]-o[1]);else if(mv>24)tip()}ps.set(e.pointerId,n);
  if(ps.size==2){const[a,b]=[...ps.values()],g=[Math.hypot(a[0]-b[0],a[1]-b[1]),Math.atan2(b[1]-a[1],b[0]-a[0]),(a[0]+b[0])/2,(a[1]+b[1])/2];if(g0){zoom(g[0]/g0[0]);pan(g[2]-g0[2],g[3]-g0[3]);if(tT){let d=g[1]-g0[1];if(d>3)d-=2*Math.PI;if(d<-3)d+=2*Math.PI;V.r-=d}}g0=g;mv=99}dirty()};
 cv.onpointerup=cv.onpointercancel=e=>{ps.delete(e.pointerId);g0=null;if(e.type=='pointerup'&&mv<8&&!ps.size){let b=null,m=26;H.forEach(h=>{const y=tT?Math.max(0,Math.abs(e.offsetY-h.sy+(h.tz||0)/2)-(h.tz||0)/2):e.offsetY-h.sy,d=Math.hypot(e.offsetX-h.sx,y)+(h.on?0:9);if(d<m){m=d;b=h}});pick(b)}};
 cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015))},{passive:false});
-cv.onkeydown=e=>{const k={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(k){e.preventDefault();pan(...k);dirty()}if(e.key=='+')zoom(1.3);if(e.key=='-')zoom(.77)};
+cv.onkeydown=e=>{stop();const k={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(k){e.preventDefault();pan(...k);dirty()}if(e.key=='+')zoom(1.3);if(e.key=='-')zoom(.77)};
 $('bf').onclick=()=>{const f=$('mapbox').classList.toggle('full');$('bf').setAttribute('aria-pressed',f);document.documentElement.style.overflow=f?'hidden':'';if(f)filt(null);setTimeout(()=>sel||home(),80)};
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(full())$('bf').click();else if($('bud').classList.contains('on'))filt(null);else if(sel)pick(null)}});
-$('b3').onclick=()=>{tT=tT?0:58;$('b3').setAttribute('aria-pressed',!!tT);$('br').hidden=!tT;if(tT){V.r=.35}else V.r=0;leg();dirty()};
-$('bi').onclick=()=>zoom(1.45);$('bo').onclick=()=>zoom(.69);$('bh').onclick=home;$('br').onclick=()=>{V.r+=Math.PI/6;dirty()};
+$('b3').onclick=()=>{stop();tT=tT?0:58;$('b3').setAttribute('aria-pressed',!!tT);$('br').hidden=!tT;if(tT){V.r=.35}else V.r=0;leg();dirty()};
+$('bi').onclick=()=>zoom(1.45);$('bo').onclick=()=>zoom(.69);$('bh').onclick=home;$('br').onclick=()=>{stop();V.r+=Math.PI/6;dirty()};
 const leg=()=>{$('lg').innerHTML=CO.map((x,i)=>`<span><i style="background:${x}"></i>${i?nf(CB[i-1])+'+':'<1,000'}</span>`).join('');$('lt').textContent=tT?'樓高照總樓層，亮燈的是成交過的樓層。兩指可移動、縮放、旋轉。':'顏色是成交中位總價（萬），圓越大成交越多。'};leg();
 
 $('r1').oninput=e=>{F.lo=Math.min(+e.target.value,F.hi-50);upd()};$('r2').oninput=e=>{F.hi=Math.max(+e.target.value,F.lo+50);upd()};
@@ -280,7 +288,7 @@ if(document.fonts)document.fonts.ready.then(dirty);
   M=b;H=d.homes.filter(h=>h.x!=null);H.forEach((h,i)=>h.i=i);
   if(q){D0.hi=q.budget.max;D0.lo=Math.max(400,Math.round(q.budget.max/100)*50);q.communities.forEach(c=>{const h=H.find(h=>h.m==c.id);if(h){h.n=c.name;h.info={...c,list:c.listings[c.listings.length-1]||{}}}})}
   F={...D0,ds:[...DS],...(sv&&sv.F||{})};if(sv&&sv.sort){sort=sv.sort;$('so').value=sort}LN=d.last_new||0;
-  prep();H.forEach(h=>{const k=me+'|'+h.key;if(old.includes(h.ok)&&!MK[k])MK[k]={v:1,t:1,n:h.nm}});const off=d.homes.length-H.length;$('src').textContent=`成交資料：${d.source}，最新成交 ${dt(d.through)}，${d.updated_at.slice(0,10)} 更新。${off?`另有 ${off} 個新社區查不到位置，沒有列出。`:''}`;upd();home();
+  prep();H.forEach(h=>{const k=me+'|'+h.key;if(old.includes(h.ok)&&!MK[k])MK[k]={v:1,t:1,n:h.nm}});const off=d.homes.length-H.length;$('src').textContent=`成交資料：${d.source}，最新成交 ${dt(d.through)}，${d.updated_at.slice(0,10)} 更新。${off?`另有 ${off} 個新社區查不到位置，沒有列出。`:''}`;upd();home(1);
   pull().then(()=>{try{localStorage.setItem('hmMK',JSON.stringify(MK));localStorage.removeItem('hmFav')}catch(e){}search();ui();push()}).catch(e=>note('讀不到你們的標記（'+e.message+'），先用這支手機存的。'))}
  catch(e){$('reply').textContent='資料讀取失敗（'+e.message+'）。請回家的旅程「設定」確認 GitHub Token，或稍後再試。'}})();
 }</script></body></html>

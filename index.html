@@ -166,7 +166,7 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
   @keyframes fall{0%{transform:translateY(-20px) translateX(0) rotate(0)}
     100%{transform:translateY(105vh) translateX(60px) rotate(340deg);opacity:.15}}
   @media (prefers-reduced-motion:reduce){
-    .cloudA,.cloudB,.birds,.bob,.sway,.petal{animation:none}}
+    .cloudA,.cloudB,.cloudC,.birds,.bob,.sway,.petal{animation:none}}
 
 
   @media(max-width:480px){
@@ -190,7 +190,7 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
     box-shadow:0 3px 10px rgba(74,62,50,.18);display:flex;align-items:center;justify-content:center;
     font-size:17px;color:var(--mut);transition:transform .18s ease,opacity .18s;opacity:0}
   #ptr.spin{animation:ptrspin .9s linear infinite}
-  @keyframes ptrspin{to{transform:rotate(360deg)}}
+  @keyframes ptrspin{from{transform:translate(-50%,14px)}to{transform:translate(-50%,14px) rotate(360deg)}}
 
   .datewrap{width:100%;max-width:100%;overflow:hidden;border-radius:10px;display:block}
   .datewrap input[type=date]{width:100%!important;max-width:100%!important;min-width:0!important;
@@ -445,12 +445,12 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
     -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
   .milestone.on{display:grid}
   .mscard{background:var(--card);border-radius:24px;padding:28px 24px 22px;text-align:center;max-width:340px;width:100%;
-    animation:mspop .5s cubic-bezier(.2,1.4,.4,1)}
+    animation:mspop .42s cubic-bezier(.22,1,.36,1)}
   .msicon{font-size:56px}
   .mst{font-size:22px;font-weight:900;margin:6px 0 4px;color:var(--pcol,var(--chang))}
   .mss{font-size:13px;color:var(--mut);line-height:1.7;margin-bottom:16px}
   .mscard .btn{width:100%}
-  @keyframes mspop{from{transform:scale(.7);opacity:0}to{transform:none;opacity:1}}
+  @keyframes mspop{from{transform:scale(.94);opacity:0}to{transform:none;opacity:1}}
   @media (prefers-reduced-motion:reduce){.mscard{animation:none}}
   .scene .journey-map{max-height:40vh}
   @media(min-width:960px){
@@ -1372,7 +1372,7 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
 
   /* 開關 */
   .sp-sw{flex:none;position:relative;width:50px;height:30px;border:none;border-radius:999px;background:var(--line);cursor:pointer;transition:background .2s}
-  .sp-sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(93,55,19,.3);transition:transform .22s cubic-bezier(.3,1.4,.5,1)}
+  .sp-sw i{position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(93,55,19,.3);transition:transform .22s cubic-bezier(.22,1,.36,1)}
   .sp-sw[aria-checked="true"]{background:var(--green)}
   .sp-sw[aria-checked="true"] i{transform:translateX(20px)}
 
@@ -1440,7 +1440,7 @@ var fu={d:"family=Cinzel:wght@600;700"}[t];if(fu){var l=document.createElement("
 </style>
 <link rel="stylesheet" href="themes.css?v=2026.12.26-1700">
 <script>try{if(localStorage.getItem("uiLayout")==="new")document.documentElement.classList.add("ly-new")}catch(e){}</script>
-<link rel="stylesheet" href="layout.css?v=2026.12.26-1700">
+<link rel="stylesheet" href="layout.css?v=2026.12.27-1330">
 </head>
 <body>
 
@@ -2009,7 +2009,7 @@ function setSndIcon(state){const b=document.getElementById("sndBtn");if(!b)retur
   b.innerHTML=SND_ICON[state==="off"?"off":"on"];b.classList.toggle("dim",state==="pending");b.classList.toggle("on",state==="on");}
 setSndIcon("off");
 const TODO_ICON={"💰": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><ellipse cx=\"12\" cy=\"7\" rx=\"6.5\" ry=\"2.8\"/><path d=\"M5.5 7v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8V7\"/><path d=\"M5.5 12v5c0 1.5 2.9 2.8 6.5 2.8s6.5-1.3 6.5-2.8v-5\"/></svg>", "📅": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"4\" y=\"5.5\" width=\"16\" height=\"14.5\" rx=\"4\"/><path d=\"M8 3.5v4M16 3.5v4M4 10.5h16\"/></svg>", "📝": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M7 4h7l4 4v10.5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z\"/><path d=\"M14 4v4h4M8.5 12.5h7M8.5 16h4.5\"/></svg>", "🛒": "<svg viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.9\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5.5 8.5h13l-1.2 10a2 2 0 0 1-2 1.8H8.7a2 2 0 0 1-2-1.8Z\"/><path d=\"M9 8.5V7a3 3 0 0 1 6 0v1.5\"/></svg>"};
-const APP_VERSION="2026.12.27-0200";
+const APP_VERSION="2026.12.27-1330";
 const OWNER="kko3okk", REPO="family-dividend-data", FILE="data.json";
 const API=`https://api.github.com/repos/${OWNER}/${REPO}/contents/${FILE}`;
 const MILES=[{name:"旅遊站",amt:150000,icon:"🎈"},{name:"房貸站",amt:610000,icon:"🏡"},{name:"退休站",amt:1000000,icon:"🏯"}];
@@ -3408,7 +3408,7 @@ addEventListener("resize",()=>{ clearTimeout(_rz); _rz=setTimeout(()=>{ if(DATA)
 </script>
 <script src="travel.js?v=2026.12.26-0200"></script>
 <script src="housing.js?v=2026.12.26-0000"></script>
-<script src="health.js?v=2026.12.26-0030"></script>
+<script src="health.js?v=2026.12.27-1330"></script>
 <script src="mj.js?v=2026.12.26-0000"></script>
 <!-- 收藏帳本：資料讀 hic003cih/card-ledger 的 cards.json（只讀資料，不載入那邊的程式）；讀不到退回 data/cards.json -->
 <script>window.CARDS_PX="data/";window.CARDS_SRC=[{gh:"hic003cih/card-ledger/cards.json",label:"弟弟的 card-ledger（即時）"},{gh:"kko3okk/family-dividend-data/cards.json",label:"自己私有庫的副本（記帳時同步）"},{url:"https://raw.githubusercontent.com/hic003cih/card-ledger/main/cards.json",label:"弟弟的 card-ledger（公開網址）"},{url:"data/cards.json",label:"網站的公開副本（分享頁用，記帳時同步）"}];window.CARDS_SHARE=new URL("collection/?guest=1",location.href).href;</script>
