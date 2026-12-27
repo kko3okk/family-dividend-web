@@ -53,17 +53,17 @@ header p{max-width:19em;text-shadow:0 1px 8px #0c2550}
 .f{margin-top:14px}.f>span{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
 #pay{width:7em;min-height:44px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:4px 12px}
 #mapbox{position:relative;background:var(--night);border-radius:14px;border-top:12px solid #fff;overflow:hidden;color:#fff}
-canvas{display:block;width:100%;height:min(56vh,540px);cursor:grab}
+canvas{display:block;width:100%;height:clamp(220px,37vh,360px);cursor:grab}
 #ctl{position:absolute;right:10px;top:10px;display:grid;gap:8px}
 #ctl button{width:46px;height:46px;border:0;border-radius:14px;background:#0c2550e0;color:#fff;font-weight:800;font-size:18px}#ctl [aria-pressed=true]{background:#fff;color:#123566}
 @media(pointer:coarse){.zm{display:none}}#cnt{position:absolute;left:10px;top:10px;background:#0c2550e0;border-radius:12px;padding:4px 12px;font-weight:600;pointer-events:none}
 #leg{padding:8px 14px 12px;font-size:14px}#leg div{display:grid;grid-template-columns:repeat(6,1fr);gap:3px}#leg i{display:block;height:9px;border-radius:3px}
-.bar{display:none;gap:8px;overflow-x:auto;margin:0 -16px 10px;padding:2px 16px;scrollbar-width:none}.bar .b{flex:none;white-space:nowrap}.bar .on{border-color:var(--violet);color:var(--violet)}
+.bar{display:none;gap:8px;overflow-x:auto;margin:0 -16px 8px;padding:2px 16px;scrollbar-width:none}.bar .b{flex:none;white-space:nowrap}.bar .on{border-color:var(--violet);color:var(--violet)}
 .hd{display:none}.x{min-width:44px;min-height:44px;border:0;background:none;font-size:22px}
 #mapbox.full{position:fixed;inset:0;z-index:30;border:0;border-radius:0;display:flex;flex-direction:column}#mapbox.full canvas{flex:1;height:auto;min-height:0;touch-action:none}#mapbox.full #leg{padding-bottom:max(12px,env(safe-area-inset-bottom))}
 #tip{position:absolute;left:50%;bottom:86px;transform:translateX(-50%);background:#0c2550e8;border-radius:12px;padding:8px 14px;white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}#tip.on{opacity:1}
-canvas{touch-action:pan-y}
-@media(max-width:859px){.bar{display:flex}
+canvas{touch-action:pan-y}#mw.pin canvas{touch-action:none}#mw{position:sticky;top:0;z-index:20;align-self:start}
+@media(max-width:859px){#top{display:block}#mw{background:var(--snow);margin:0 -16px;padding:8px 16px 0;box-shadow:0 10px 14px -12px #0c255066}#mapbox{border-top-width:8px}#leg{padding:6px 12px 7px;font-size:13px}#leg i{height:6px}#lw{padding-top:18px;min-height:calc(100vh - 330px)}.bar{display:flex}
  .sheet{position:fixed;inset:auto 0 0;z-index:40;margin:0!important;background:var(--card);border-radius:22px 22px 0 0!important;box-shadow:0 -6px 30px #0c255040;padding:0 18px max(18px,env(safe-area-inset-bottom))!important;overflow-y:auto;overscroll-behavior:contain;transition:transform .42s cubic-bezier(.22,1,.36,1),visibility .42s}
  #bud.sheet{max-height:46vh;transform:translateY(105%);visibility:hidden}#bud.sheet.on{transform:none;visibility:visible}
  #det.sheet:not(:empty){animation:rise .42s cubic-bezier(.22,1,.36,1) backwards}
@@ -72,7 +72,8 @@ canvas{touch-action:pan-y}
  #grab{flex:1;min-height:48px;border:0;background:none;color:var(--soft);font-size:15px;touch-action:none}#grab::before{content:"";display:block;width:44px;height:5px;border-radius:9px;background:var(--line);margin:0 auto 4px}
  #det .kv{grid-template-columns:repeat(4,auto);gap:8px;margin:8px 0 14px}#det .kv b{font-size:17px}#det .kv .s{font-size:13px}#det h2{font-size:20px}
  #det>.top p{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}main{padding-bottom:40px}main:has(#det:not(:empty)){padding-bottom:270px}}
-@media(min-width:860px){#top{grid-template-columns:340px 1fr}canvas{height:560px}}
+@media(min-width:860px){.w{max-width:1360px}#top{grid-template-columns:400px 1fr;grid-template-areas:"f m" "l m";grid-template-rows:auto 1fr}#bud{grid-area:f}#mw{grid-area:m;top:12px}#lw{grid-area:l}canvas{height:calc(100vh - 100px);min-height:420px}
+ #mw #det{position:absolute;right:12px;bottom:74px;width:350px;max-height:calc(100% - 385px);min-height:230px;margin:0;overflow-y:auto;box-shadow:0 8px 30px #0c255066;padding:0 18px 16px}#det .hd{display:flex;justify-content:flex-end;position:sticky;top:0;background:var(--card);z-index:1;margin:0 -8px}#grab{display:none}#det .kv{grid-template-columns:1fr 1fr}}
 </style>
 <section id="top"><div id="bud" class="sheet" aria-label="篩選條件">
 <div class="hd"><b style="font-size:18px" id="bn"></b><button class="b" id="bx" type="button">完成</button></div>
@@ -86,10 +87,15 @@ canvas{touch-action:pan-y}
 <div class="f" id="go2"><span>其他</span><div class="row" id="fo"></div></div>
 <button class="b f" id="rst" type="button">回到預設條件</button>
 </div>
-<div><div class="bar" id="bar"></div><div id="mapbox"><canvas id="cv" tabindex="0" role="img" aria-label="社區成交地圖，下方清單有相同內容"></canvas><div id="cnt"></div>
+<div id="mw"><div class="bar" id="bar"></div><div id="mapbox"><canvas id="cv" tabindex="0" role="img" aria-label="社區成交地圖，下方清單有相同內容"></canvas><div id="cnt"></div>
 <div id="tip">用兩指移動地圖</div><div id="ctl"><button id="bf" aria-label="全螢幕" aria-pressed="false">⛶</button><button id="b3" aria-pressed="false">3D</button><button id="bi" class="zm" aria-label="放大">＋</button><button id="bo" class="zm" aria-label="縮小">－</button><button id="br" aria-label="旋轉" hidden>↻</button><button id="bh" aria-label="回到全區" style="font-size:14px">全區</button></div>
 <div id="leg"><div id="lg"></div><span id="lt"></span></div></div>
-<div id="det" class="sheet"></div></div></section>
+<div id="det" class="sheet"></div></div>
+<div id="lw"><div class="lh"><h2 id="lh"></h2><select id="so" aria-label="排序"><option value="s">推薦順序</option><option value="t">總價低到高</option><option value="u">單價低到高</option><option value="z">離中科近</option><option value="c">屋齡新到舊</option></select></div>
+<div class="row" style="margin:8px 0 4px"><button class="b" id="fol" type="button" aria-pressed="true">只列地圖範圍</button><button class="b" id="all" type="button" hidden></button></div>
+<details class="s"><summary>價格和推薦順序怎麼算</summary><p>右邊的價格是符合條件那幾筆的中位數。推薦順序看四件事：離中科近占 40 分、總價低占 25 分、離捷運藍線規劃路線近占 20 分、成交筆數多占 15 分。同社區有成交超出預算的，按比例扣分。</p></details>
+<div id="nw" hidden><span id="nwt"></span><button class="b" id="nwb" type="button">只看新的</button></div><ol id="ls"></ol><button class="b" id="more">再看 10 個</button></div>
+</section>
 
 <style>
 #det:empty{display:none}#det{margin-top:14px;background:var(--card);border-radius:14px;padding:18px}
@@ -98,19 +104,17 @@ canvas{touch-action:pan-y}
 table{width:100%;border-collapse:collapse;font-size:15px}td,th{padding:7px 4px;border-bottom:1px solid var(--line);text-align:right}td:first-child,th:first-child{text-align:left}th{font-weight:600;color:var(--soft)}tr.off td{opacity:.5}
 a{color:var(--violet);font-weight:600}
 main>section~section{margin-top:44px}
-#ls{list-style:none;margin:14px 0;padding:0;display:grid;gap:0 34px}
-#ls li{border-bottom:1px solid var(--line);display:flex;align-items:center}
+.lh{display:flex;align-items:center;justify-content:space-between;gap:10px}.lh h2{flex:1;font-size:20px}.lh select{flex:none}#ls{list-style:none;margin:10px 0 14px;padding:0}
+#ls li{border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px;margin:0 -8px;padding:0 0 0 8px;transition:background .22s cubic-bezier(.22,1,.36,1)}
+#ls li.hot{background:var(--mist)}#ls .no{flex:none;min-width:28px;height:28px;border-radius:14px;padding:0 5px;background:var(--night);color:#fff;font-size:14px;font-weight:800;display:grid;place-items:center}#ls li.hot .no{background:var(--violet)}
+#ls .rd{grid-column:1/-1;font-size:15px;color:var(--ink)}details.s summary{min-height:44px;padding:9px 0;cursor:pointer}
 #ls .g{flex:1;display:grid;grid-template-columns:1fr auto;gap:0 12px;text-align:left;background:none;border:0;padding:13px 0}
 #ls strong{font-size:18px;font-weight:800;line-height:1.4}#ls em{font-style:normal;font-weight:800;font-size:20px;white-space:nowrap}#ls small{font-size:14px;color:var(--soft)}#ls small:last-child{text-align:right}
 .star{width:46px;height:46px;border:0;background:none;font-size:24px;color:var(--violet)}
-@media(min-width:860px){#ls{grid-template-columns:1fr 1fr}}
 #nw{display:flex;gap:12px;align-items:center;justify-content:space-between;background:var(--mist);border-radius:14px;padding:10px 14px;margin:14px 0}#nw[hidden]{display:none}#nw .b{flex:none}
 .nt{display:inline-block;background:var(--violet);color:var(--onv);border-radius:7px;padding:0 7px;font-size:13px;font-weight:800;font-style:normal;margin-left:6px;vertical-align:2px}#ls .nd{grid-column:1/-1;text-align:left!important;color:var(--violet)}
 #so{min-height:44px;border:2px solid var(--line);border-radius:14px;background:var(--card);padding:4px 10px}
 </style>
-<section><div class="row" style="justify-content:space-between"><h2 id="lh"></h2><select id="so" aria-label="排序"><option value="s">推薦順序</option><option value="t">總價低到高</option><option value="u">單價低到高</option><option value="z">離中科近</option><option value="c">屋齡新到舊</option></select></div>
-<p class="s">推薦順序看四件事：離中科近占 40 分、總價低占 25 分、離捷運藍線規劃路線近占 20 分、成交筆數多占 15 分。同社區有成交超出預算的，按比例扣分。右邊的價格是符合條件那幾筆的中位數。</p>
-<div id="nw" hidden><span id="nwt"></span><button class="b" id="nwb" type="button">只看新的</button></div><ol id="ls"></ol><button class="b" id="more">再看 10 個</button></section>
 
 <style>
 #an{display:grid;gap:34px}@media(min-width:860px){#an{grid-template-columns:1.2fr 1fr}}
@@ -128,10 +132,17 @@ footer{margin:44px 0 60px;border-top:1px solid var(--line);padding-top:14px}foot
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),nf=n=>Math.round(n).toLocaleString('en-US');
 const med=a=>{a=[...a].sort((x,y)=>x-y);const m=a.length>>1;return a.length%2?a[m]:(a[m-1]+a[m])/2};
 let H=[],M=null;const DS=['沙鹿區','龍井區','西屯區'],NOW=new Date().getFullYear()+new Date().getMonth()/12;
-const prep=()=>H.forEach(h=>{h.nm=h.n||h.a;h.yr=+h.c.slice(0,3)+1911;h.age=Math.max(0,NOW-h.yr-(+h.c.slice(3)-1)/12);h.key=h.k;h.ok=h.d+h.a+h.c});
+let RD=[],RN={};
+// 路名：roads.json 每筆 [路名, 等級 0–4, [[x,y,dx,dy…]…]]
+const RE=/^(.+?(?:路|街|大道)(?:[一二三四五六七八九十]+段)?)/,ds=(p,a,b)=>{const X=b[0]-a[0],Y=b[1]-a[1],L=X*X+Y*Y,t=L?Math.max(0,Math.min(1,((p[0]-a[0])*X+(p[1]-a[1])*Y)/L)):0;return Math.hypot(p[0]-a[0]-t*X,p[1]-a[1]-t*Y)};
+function roads(j){RD=j.map(([n,k,l])=>{let b=[1e9,1e9,-1e9,-1e9];l=l.map(q=>{let x=0,y=0;const o=[];for(let i=0;i<q.length;i+=2){x+=q[i];y+=q[i+1];const X=x*.915;o.push([X,y]);b=[Math.min(b[0],X),Math.min(b[1],y),Math.max(b[2],X),Math.max(b[3],y)]}return o});return RN[n]={n,k,l,b}}).sort((a,b)=>b.k-a.k)}
+// 最近的大路（主要道路，不含自己那條），直線公尺
+const near=h=>{if(h.nr!==undefined||!RD.length)return h.nr;const p=[h.x*.915,h.y];let m=700,r=null;for(const o of RD){if(o.k>3||o.k<1||o.n==h.rd)continue;if(p[0]<o.b[0]-m||p[0]>o.b[2]+m||p[1]<o.b[1]-m||p[1]>o.b[3]+m)continue;for(const l of o.l)for(let i=1;i<l.length;i++){const d=ds(p,l[i-1],l[i]);if(d<m){m=d;r=o.n}}}return h.nr=r?[r,Math.round(m*1.11/10)*10]:null};
+const by=h=>{const n=near(h);return n?`${n[1]<30?'緊鄰':'近'}${n[0]}${n[1]<30?'':` ${n[1]} 公尺`}`:''};
+const prep=()=>H.forEach(h=>{h.rd=(h.a.match(RE)||[])[1]||'';h.nm=h.n||h.a;h.yr=+h.c.slice(0,3)+1911;h.age=Math.max(0,NOW-h.yr-(+h.c.slice(3)-1)/12);h.key=h.k;h.ok=h.d+h.a+h.c});
 const CO=['#d6f6fb','#86cdf0','#7f9ff7','#b18cf7','#f08fd0','#ff7f9c'],CB=[1000,1300,1600,2000,2800];const col=t=>CO[CB.filter(b=>t>=b).length];
 const D0={lo:400,hi:4000,ds:[...DS],rm:[3],age:7,park:true,bl:0,zk:0,fav:false,nw:false,no:false};
-let F={...D0,ds:[...DS]},sel=null,show=10,sort='s',res=[],LN=0;
+let F={...D0,ds:[...DS]},sel=null,hot=null,show=10,sort='s',res=[],lst=[],fol=true,vw=null,LN=0;
 // 房貸試算：貸 8 成、30 年、2.2%
 const R=.022/12,K=R/(1-(1+R)**-360),monthly=p=>p*1e4*.8*K,fromPay=m=>m/K/.8/1e4;
 
@@ -162,9 +173,11 @@ function ui(){
  $('bar').innerHTML=[[`${nf(F.lo)}–${nf(F.hi)} 萬`,'bud',F.lo!=D0.lo||F.hi!=D0.hi],[F.rm.join('、')+' 房','gr',F.rm.join()!=D0.rm.join()],[F.age<99?F.age+' 年內':'屋齡不限','ga',F.age!=D0.age],[F.ds.length==3?'三區':F.ds.map(d=>d.slice(0,2)).join('、'),'gd',F.ds.length<3],[o.join('・')||'其他','go2',F.bl||F.zk||F.fav||F.no||!F.park]].map(x=>`<button type="button" class="b ${x[2]?'on':''}" data-g="${x[1]}">${x[0]} ▾</button>`).join('');
  const n=res.reduce((s,h)=>s+h.k.length,0);$('cnt').textContent=`${res.length} 個社區・${n} 筆成交`;$('bn').textContent=`${res.length} 個社區符合`;list();stats();detail();dirty()}
 function list(){
- $('lh').textContent=res.length?`${res.length} 個社區有符合的成交`:'沒有符合的成交，放寬預算或屋齡試試';
- $('ls').innerHTML=res.slice(0,show).map(h=>`<li><button class="g" data-k="${h.i}"><strong>${esc(h.nm)}${h.k.some(isN)?'<i class="nt">新</i>':''}</strong><em>${nf(h.md)} 萬</em><small>${h.d}・${h.yr} 年・${h.f} 樓<br>中科 ${h.zk} km・藍線 ${h.bl} km</small><small>${h.k.length} 筆・${h.pg.toFixed(0)} 坪</small>${h.k.filter(isN).slice(0,3).map(t=>`<small class="nd">${dt(t[0])} 成交 ${t[1]} 樓・${t[5]} 坪・${nf(t[6])} 萬</small>`).join('')}${other(h)}</button>${star(h)}</li>`).join('');
- const nn=[];H.forEach(h=>{if(okH(h))h.t.forEach(t=>isN(t)&&hit(t,h)&&nn.push(t))});$('nw').hidden=!nn.length&&!F.nw;$('nwt').textContent=`${Math.floor(LN/100)%100}/${LN%100} 更新多了 ${nn.length} 筆符合條件的成交`;$('nwb').textContent=F.nw?'看全部':'只看新的';$('more').hidden=res.length<=show}
+ lst=fol?res.filter(seen):res;H.forEach(h=>h.no=0);lst.slice(0,show).forEach((h,i)=>h.no=i+1);const out=res.length-lst.length;
+ $('lh').textContent=!res.length?'沒有符合的成交，放寬預算或屋齡試試':!lst.length?'這個範圍沒有符合的社區':out?`地圖範圍內 ${lst.length} 個社區`:`${lst.length} 個社區有符合的成交`;
+ $('fol').setAttribute('aria-pressed',fol);$('all').hidden=!out;$('all').textContent=`範圍外還有 ${out} 個，看全部`;if(hot&&!hot.no)hot=null;
+ $('ls').innerHTML=lst.slice(0,show).map(h=>`<li class="${h===(sel||hot)?'hot':''}"><span class="no" aria-hidden="true">${h.no}</span><button class="g" data-k="${h.i}"><strong>${esc(h.nm)}${h.k.some(isN)?'<i class="nt">新</i>':''}</strong><em>${nf(h.md)} 萬</em><span class="rd">${h.n?esc(h.a)+'，':''}${by(h)}</span><small>${h.d}・${h.yr} 年・${h.f} 樓<br>中科 ${h.zk} km・藍線 ${h.bl} km</small><small>${h.k.length} 筆・${h.pg.toFixed(0)} 坪</small>${h.k.filter(isN).slice(0,3).map(t=>`<small class="nd">${dt(t[0])} 成交 ${t[1]} 樓・${t[5]} 坪・${nf(t[6])} 萬</small>`).join('')}${other(h)}</button>${star(h)}</li>`).join('');
+ const nn=[];H.forEach(h=>{if(okH(h))h.t.forEach(t=>isN(t)&&hit(t,h)&&nn.push(t))});$('nw').hidden=!nn.length&&!F.nw;$('nwt').textContent=`${Math.floor(LN/100)%100}/${LN%100} 更新多了 ${nn.length} 筆符合條件的成交`;$('nwb').textContent=F.nw?'看全部':'只看新的';$('more').hidden=lst.length<=show}
 const star=h=>`<button class="star" data-s="${h.i}" aria-pressed="${mk(h)==1}" aria-label="想看 ${esc(h.nm)}">${mk(h)==1?'★':'☆'}</button>`;
 const ot=()=>me=='chang'?'wife':'chang',other=h=>mk(h,ot())?`<small class="nd">${NM[ot()]}：${mk(h,ot())==1?'想看':'不考慮'}</small>`:'';
 function stats(){
@@ -177,7 +190,7 @@ const dt=d=>`${Math.floor(d/100)+1911}/${d%100}`;
 function detail(){const h=sel;if(!h){$('det').innerHTML='';$('det').classList.remove('up');return}
  const up=$('det').classList.contains('up'),pos=$('det').scrollTop;
  const T=[...h.t].sort((a,b)=>b[0]-a[0]),ok=okH(h),all=h.t.filter(t=>t[2]==3),b=all.length?all:h.t,q=h.info,g='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent('台中市'+h.d+(h.m=='wq'?h.n:h.a));
- $('det').innerHTML=`<div class="hd"><button id="grab" type="button" aria-expanded="${up}">${up?'收起':'往上拉看每筆成交'}</button><button class="x" id="cx" type="button" aria-label="關閉">✕</button></div><div class="top" style="display:flex;gap:8px;align-items:start"><div style="flex:1"><h2>${esc(h.nm)}</h2><p class="s">${h.d}${esc(h.a)}・${h.yr} 年 ${+h.c.slice(3)} 月完工・${h.f} 層${h.pr>1?'・約略位置':''}</p></div>${star(h)}</div>
+ $('det').innerHTML=`<div class="hd"><button id="grab" type="button" aria-expanded="${up}">${up?'收起':'往上拉看每筆成交'}</button><button class="x" id="cx" type="button" aria-label="關閉">✕</button></div><div class="top" style="display:flex;gap:8px;align-items:start"><div style="flex:1"><h2>${esc(h.nm)}</h2><p style="font-weight:600">${h.d}${esc(h.a)}</p><p class="s">${by(h)?by(h)+'・':''}${h.yr} 年 ${+h.c.slice(3)} 月完工・${h.f} 層${h.pr>1?'・約略位置':''}</p></div>${star(h)}</div>
  <div class="kv"><div><span class="s">${all.length?'三房':'成交'}中位總價</span><b>${nf(med(b.map(t=>t[6])))} 萬</b></div><div><span class="s">每坪（含車位）</span><b>${med(b.map(t=>t[6]/t[5])).toFixed(1)} 萬</b></div><div><span class="s">離中科</span><b>${h.zk} km</b></div><div><span class="s">離藍線</span><b>${h.bl} km</b></div></div>
  <div class="row" style="margin-bottom:10px"><button class="b" type="button" data-m="1" aria-pressed="${mk(h)==1}">想看</button><button class="b" type="button" data-m="2" aria-pressed="${mk(h)==2}">不考慮</button>${other(h)}</div>
  ${q?`<div class="memo"><b>你的候選社區</b>，${q.households} 戶，${esc(q.builder)}，目標 ${nf(q.target)} 萬。${esc(q.note)}。${esc(q.commute)}，${esc(q.noise)}。<br>${esc(q.list.date)} 在售：591 有 ${q.list.n591??'查無'} 筆，${esc(q.list.range||'')}。</div>`:''}
@@ -188,61 +201,102 @@ const PH=matchMedia('(max-width:859px)');
 function up(v){$('det').classList.toggle('up',v);$('grab').textContent=v?'收起':'往上拉看每筆成交';$('grab').setAttribute('aria-expanded',v);if(!v)$('det').scrollTop=0}
 function grab(){const g=$('grab');let y=null,m=0;g.onpointerdown=e=>{y=e.clientY;m=0;g.setPointerCapture(e.pointerId)};g.onpointermove=e=>{if(y!=null)m=e.clientY-y};
  g.onpointerup=()=>{const d=m,o=$('det').classList.contains('up');y=null;if(Math.abs(d)<8)return;g.dataset.sw=1;setTimeout(()=>delete g.dataset.sw,50);d<0?up(true):o?up(false):pick(null)};g.onclick=()=>{if(!g.dataset.sw)up(!$('det').classList.contains('up'))}}
-function pick(h,go){filt(null);if(h!==sel)$('det').classList.remove('up');sel=h;detail();if(h&&go){fly({x:h.x*CX,y:h.y,s:Math.max(V.s,.16)});if(!PH.matches)$('mapbox').scrollIntoView({behavior:calm.matches?'auto':'smooth',block:'start'})}dirty()}
+// go＝從清單點的：地圖飛過去。沒有 go＝點地圖：清單捲到那一個。關閉時地圖回到剛才的範圍
+function pick(h,go){filt(null);const was=sel;if(h!==sel)$('det').classList.remove('up');sel=h;hot=null;detail();
+ if(h&&go){const s=Math.max(V.s,.3),o=PH.matches||W<720?0:175/s;fly({x:h.x*CX+o*Math.cos(V.r),y:h.y-o*Math.sin(V.r),s})}
+ else if(h){const i=lst.indexOf(h);if(i>=show){show=Math.ceil((i+1)/10)*10;list()}}
+ else if(was&&vw)fly({...vw});
+ mark2();if(h&&!go)toRow(h);dirty()}
+const row=h=>{const b=h&&$('ls').querySelector(`[data-k="${h.i}"]`);return b&&b.closest('li')};
+const mark2=()=>{const r=row(sel||hot);for(const l of $('ls').children)l.classList.toggle('hot',l===r)};
+function toRow(h){const r=row(h);if(!r||full())return;const y=r.getBoundingClientRect().top;scrollTo({top:scrollY+y-(PH.matches?$('mw').offsetHeight+10:innerHeight*.35),behavior:calm.matches?'auto':'smooth'})}
+// 清單捲到哪一個，地圖就亮哪一個（手機看固定地圖下方第一列，電腦看滑鼠）
+function setHot(h){if(sel||h===hot)return;hot=h;mark2();if(h&&!onS(h))fly({x:h.x*CX,y:h.y});dirty()}
+let sq=0;const onScroll=()=>{sq=0;const m=$('mw'),t=m.getBoundingClientRect(),pin=PH.matches&&t.top<=1&&$('lw').getBoundingClientRect().top<=t.bottom+2;m.classList.toggle('pin',pin);if(!PH.matches||sel||full())return;
+ if(!pin)return setHot(null);for(const l of $('ls').children){const r=l.getBoundingClientRect();if(r.bottom>t.bottom+r.height*.45)return setHot(r.top<innerHeight?H[l.querySelector('.g').dataset.k]:null)}setHot(null)};
+addEventListener('scroll',()=>{if(!sq)sq=requestAnimationFrame(onScroll)},{passive:true});
+$('ls').addEventListener('pointerover',e=>{if(e.pointerType=='mouse'&&!PH.matches){const l=e.target.closest('li');if(l)setHot(H[l.querySelector('.g').dataset.k])}});
+$('ls').addEventListener('pointerleave',e=>{if(e.pointerType=='mouse'&&!PH.matches)setHot(null)});
+$('ls').addEventListener('focusin',e=>{const l=e.target.closest('li');if(l&&!PH.matches)setHot(H[l.querySelector('.g').dataset.k])});
 // 篩選抽屜（手機）：開啟時把地圖捲到看得到的位置
-function filt(g){const b=$('bud');b.classList.toggle('on',!!g);if(!g)return;if(sel)pick(null),b.classList.add('on');$('bar').scrollIntoView({block:'start'});b.scrollTop=g=='bud'?0:$(g).offsetTop-60}
+function filt(g){const b=$('bud');b.classList.toggle('on',!!g);if(!g)return;if(sel)pick(null),b.classList.add('on');if($('mw').getBoundingClientRect().top>1)$('mw').scrollIntoView({block:'start'});b.scrollTop=g=='bud'?0:$(g).offsetTop-60}
 
 // 地圖：同一套投影，tilt=0 是 2D，tilt>0 是 3D
 const cv=$('cv'),c=cv.getContext('2d'),CX=.915,Z=Math.PI/180;let W=0,HH=0,V={x:0,y:0,s:.05,r:0,t:0},tT=0,q0=false;
 // 鏡頭移動：420ms 滑到定位，手一碰就停；系統開啟減少動態時直接到位
 const calm=matchMedia('(prefers-reduced-motion: reduce)');let fr=0;const stop=()=>cancelAnimationFrame(fr);
-const fly=(to,now)=>{stop();if(now||calm.matches){Object.assign(V,to);dirty();return}const a={...V},t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/420)),k=1-(1-p)**4;for(const i in to)V[i]=i=='s'?a.s*(to.s/a.s)**k:a[i]+(to[i]-a[i])*k;dirty();if(p<1)fr=requestAnimationFrame(go)};fr=requestAnimationFrame(go)};
-const home=now=>{const a=(res.length?res:H),xs=a.map(h=>h.x*CX),ys=a.map(h=>h.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);fly({x:(x0+x1)/2,y:(y0+y1)/2,s:Math.min(.25,(W-70)/Math.max(800,x1-x0),(HH-90)/Math.max(800,y1-y0)),r:0},now===1)};
+const fly=(to,now,end)=>{stop();if(now||calm.matches){Object.assign(V,to);dirty();end&&end();return}const a={...V},t0=performance.now(),go=t=>{const p=Math.min(1,Math.max(0,(t-t0)/420)),k=1-(1-p)**4;for(const i in to)V[i]=i=='s'?a.s*(to.s/a.s)**k:a[i]+(to[i]-a[i])*k;dirty();if(p<1)fr=requestAnimationFrame(go);else end&&end()};fr=requestAnimationFrame(go)};
+// vw＝清單依據的地圖範圍。只有自己移動地圖才更新，飛到某個社區時清單不會跟著縮
+const proj=(h,v)=>{const a=h.x*CX-v.x,b=h.y-v.y,q=Math.cos(v.r),z=Math.sin(v.r),t=tT*Z;return[W/2+(a*q-b*z)*v.s,HH/2-(a*z+b*q)*v.s*Math.cos(t)]};
+const inn=(h,v)=>{if(!W)return true;const p=proj(h,v);return p[0]>-4&&p[0]<W+4&&p[1]>-4&&p[1]<HH+(tT?60:4)},seen=h=>!vw||inn(h,vw),onS=h=>{const p=proj(h,V);return p[0]>18&&p[0]<W-18&&p[1]>26&&p[1]<HH-18&&!(p[0]<200&&p[1]<70)&&!(p[0]>W-66&&p[1]<220)};
+let vt=0;const sync=()=>{vw={x:V.x,y:V.y,s:V.s,r:V.r};if(!H.length)return;const o=lst.map(h=>h.i).join(),m=$('mw'),pin=m.classList.contains('pin');if(fol&&res.filter(seen).map(h=>h.i).join()!=o){show=10;hot=null;list();
+ if(pin&&!sel){const y=$('lw').getBoundingClientRect().top-m.getBoundingClientRect().bottom;if(y<0)scrollBy(0,y)}}mark2();dirty()},moved=()=>{clearTimeout(vt);vt=setTimeout(sync,160)};
+const home=now=>{const a=(res.length?res:H),xs=a.map(h=>h.x*CX),ys=a.map(h=>h.y),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);fly({x:(x0+x1)/2,y:(y0+y1)/2,s:Math.min(.25,(W-70)/Math.max(800,x1-x0),(HH-90)/Math.max(800,y1-y0)),r:0},now===1,sync)};
 let sr,cr,st,ct;const P=(x,y,z=0)=>{const a=x-V.x,b=y-V.y,u=a*cr-b*sr,v=a*sr+b*cr;return[W/2+u*V.s,HH/2-v*V.s*ct-z*st]};
 function dirty(){if(!q0){q0=true;requestAnimationFrame(()=>{q0=false;draw()})}}
 function line(ls,w,s,dash){c.strokeStyle=s;c.lineWidth=w;c.setLineDash(dash||[]);c.beginPath();for(const l of ls)l.forEach((p,i)=>{const a=P(p[0]*CX,p[1]);i?c.lineTo(...a):c.moveTo(...a)});c.stroke();c.setLineDash([])}
 function label(t,x,y,co,al='center',sz=13){c.font=`600 ${sz}px "Chiron GoRound TC","PingFang TC",sans-serif`;c.textAlign=al;c.lineWidth=4;c.strokeStyle='#0c2550';c.strokeText(t,x,y);c.fillStyle=co;c.fillText(t,x,y)}
 const shade=(h,k)=>{const n=parseInt(h.slice(1),16);return`rgb(${[n>>16,n>>8&255,n&255].map(v=>v*k|0).join()})`};
+// 畫路並回傳要標路名的候選；放得越大，標的路越小條。目前社區所在的路用 aurora 標出來
+function road(k,cur,h){const hw=W/V.s*.75+60/V.s,hh=HH/V.s/Math.max(.35,ct)*.75+60/V.s,rr=Math.max(hw,hh),cs=[[1.9,'#4d7fb8'],[1.8,'#4a7cb8'],[1.5,'#3b6ca8'],[1.1,'#2f5f9b'],[.8,'#27528a']],mk=V.s<.035?2:V.s<.1?3:4,vis=[];
+ for(const r of RD){const me=r.n==cur;if(r.k>mk&&!me)continue;const b=r.b;if(b[0]>V.x+rr||b[2]<V.x-rr||b[1]>V.y+rr||b[3]<V.y-rr)continue;r.p=(me?r.l.filter(l=>l.some((q,i)=>i&&ds([h.x*CX,h.y],l[i-1],q)<1800)):r.l).map(l=>l.map(q=>P(q[0],q[1])));vis.push(r);if(me)continue;
+  c.strokeStyle=cs[r.k][1];c.lineWidth=k*cs[r.k][0];c.beginPath();for(const l of r.p)l.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}
+ const m=vis.find(r=>r.n==cur);if(m){for(const[w,s]of[[k*1.4+7,'#0c2550'],[k*1.2+3,'#6ff0c8']]){c.strokeStyle=s;c.lineWidth=w;c.beginPath();for(const l of m.p)l.forEach((q,i)=>i?c.lineTo(q[0],q[1]):c.moveTo(q[0],q[1]));c.stroke()}}
+ return vis.sort((a,b)=>(b.n==cur)-(a.n==cur)||a.k-b.k)}
+// 路名沿著路的方向寫，每條路標一次，跟別的字重疊就不標
+function names(vis,cur,used){const lim=[.012,.012,.018,.07,.16],far=V.s<.06,done=new Set();let n=0;for(const r of vis){const me=r.n==cur,t0=far&&!me?r.n.replace(/[一二三四五六七八九十]+段$/,''):r.n;if(!me&&(V.s<lim[r.k]||n>42||t0.length>8||done.has(t0)))continue;const sz=me?15:r.k<3?13:12,w=t0.length*sz;let best=null;
+  for(const l of r.p){for(let i=1;i<l.length;i++){let j=i,a=l[i-1];const an=Math.atan2(l[i][1]-a[1],l[i][0]-a[0]);while(j+1<l.length){let d=Math.atan2(l[j+1][1]-l[j][1],l[j+1][0]-l[j][0])-an;d=Math.abs(Math.atan2(Math.sin(d),Math.cos(d)));if(d>.3)break;j++}
+    let b=l[j];const q=clip(a,b);if(q){const L=Math.hypot(q[2]-q[0],q[3]-q[1]);if(L>w*(me?.6:1.05))for(const t of[.5,.3,.7]){const x=q[0]+(q[2]-q[0])*t,y=q[1]+(q[3]-q[1])*t;let g=Math.atan2(q[3]-q[1],q[2]-q[0]);if(g>Math.PI/2)g-=Math.PI;if(g<=-Math.PI/2)g+=Math.PI;const e=[-.42,-.2,0,.2,.42].map(u=>[x+Math.cos(g)*w*u,y+Math.sin(g)*w*u]);if(e.some(o=>o[0]<8||o[0]>W-8||o[1]<10||o[1]>HH-8||o[1]<46&&o[0]<190||o[0]>W-62&&o[1]<225))continue;if(used.some(u=>e.some(o=>Math.abs(o[0]-u[0])<u[2]/2+sz*.7&&Math.abs(o[1]-u[1])<(u[3]||9)+sz*.6)))continue;const sc=L-(t!=.5)*20;if(!best||sc>best.sc)best={x,y,g,sc,e}}}i=j}}
+  if(!best)continue;n++;done.add(t0);best.e.forEach(o=>used.push([o[0],o[1],sz,sz*.5]));c.save();c.translate(best.x,best.y);c.rotate(best.g);c.textBaseline='middle';label(t0,0,0,me?'#6ff0c8':r.k<3?'#e2eefc':'#b9d1ee','center',sz);c.restore()}}
+const clip=(a,b)=>{let t0=0,t1=1;const dx=b[0]-a[0],dy=b[1]-a[1];for(const[p,q]of[[-dx,a[0]-6],[dx,W-6-a[0]],[-dy,a[1]-6],[dy,HH-6-a[1]]]){if(!p){if(q<0)return null}else{const r=q/p;if(p<0){if(r>t1)return null;if(r>t0)t0=r}else{if(r<t0)return null;if(r<t1)t1=r}}}return[a[0]+dx*t0,a[1]+dy*t0,a[0]+dx*t1,a[1]+dy*t1]};
 function draw(){if(!W||!M)return;if(!calm.matches&&Math.abs(tT-V.t)>.5){V.t+=(tT-V.t)*.2;dirty()}else V.t=tT;
  sr=Math.sin(V.r);cr=Math.cos(V.r);st=Math.sin(V.t*Z);ct=Math.cos(V.t*Z);
  c.setTransform(cv.width/W,0,0,cv.width/W,0,0);c.fillStyle='#123566';c.fillRect(0,0,W,HH);c.lineJoin=c.lineCap='round';
  const k=Math.max(1,Math.min(3,V.s*14));
- M.ad.forEach(a=>line(a[1],1.2,'#6f93c4',[3,5]));line(M.se,k,'#27548d');line(M.pr,k*1.4,'#33659f');line(M.ra,1.2,'#5d7ca6',[6,4]);line(M.tr,k*1.6,'#3f73ae');line(M.mw,k*1.9,'#4d7fb8');
+ M.ad.forEach(a=>line(a[1],1.2,'#6f93c4',[3,5]));
+ const cur=sel||hot,on=RD.length?road(k,cur&&cur.rd,cur):(line(M.se,k,'#27548d'),line(M.pr,k*1.4,'#33659f'),line(M.tr,k*1.6,'#3f73ae'),[]);line(M.ra,1.2,'#5d7ca6',[6,4]);line(M.mw,k*1.9,'#4d7fb8');
  line(M.gr,3,'#79c98f');line(M.bl,3,'#56b8ff',[9,6]);
  const bl=M.bl[0],m=bl[Math.floor(bl.length*.6)];{const a=P(m[0]*CX,m[1]);label('捷運藍線（規劃）',a[0],a[1]-8,'#a9dcff')}
  {const a=P(11620*CX,7650);c.fillStyle='#ffe08a';c.fillRect(a[0]-5,a[1]-5,10,10);label('中科',a[0]+10,a[1]+5,'#ffe08a','left',14)}
  if(V.s<.14)[['沙鹿',5900,9600],['龍井',4300,5200],['西屯',13200,4700]].forEach(d=>{const a=P(d[1]*CX,d[2]);label(d[0],a[0],a[1],'#9fbde2','center',17)});
  if(V.s>.07)M.st.forEach(s=>{const a=P(s[1]*CX,s[2]);c.fillStyle='#fff';c.beginPath();c.arc(a[0],a[1],3,0,7);c.fill();label(s[0],a[0],a[1]-8,'#d5e6fa','center',12)});
- const B=H.map(h=>{const p=P(h.x*CX,h.y);h.sx=p[0];h.sy=p[1];return h}).filter(h=>h.sx>-60&&h.sx<W+60&&h.sy>-60&&h.sy<HH+200).sort((a,b)=>(a.on||0)-(b.on||0)||a.sy-b.sy);
- if(st>.02)B.sort((a,b)=>a.sy-b.sy);
- for(const h of B){const co=h===sel?'#6ff0c8':h.on?col(h.md):'#3d6aa3';
-  if(st<.02){c.globalAlpha=h.on||h===sel?1:.6;c.fillStyle=co;c.beginPath();c.arc(h.sx,h.sy,h===sel?11:h.on?5+Math.min(5,Math.sqrt(h.k.length)):3,0,7);c.fill();if(h.on){c.strokeStyle='#0c2550';c.lineWidth=1.5;c.stroke()}c.globalAlpha=1}
+ const B=H.map(h=>{const p=P(h.x*CX,h.y);h.sx=p[0];h.sy=p[1];return h}).filter(h=>h.sx>-60&&h.sx<W+60&&h.sy>-60&&h.sy<HH+200).sort((a,b)=>(a.on||0)-(b.on||0)||(b.no||999)-(a.no||999));
+ if(st>.02)B.sort((a,b)=>a.sy-b.sy);else if(cur&&B.includes(cur))B.push(B.splice(B.indexOf(cur),1)[0]);
+ const numb=(h,y)=>{c.font=`800 ${h===cur?14:12}px "Chiron GoRound TC","PingFang TC",sans-serif`;c.textAlign='center';c.textBaseline='middle';c.fillStyle='#0c2550';c.fillText(h.no,h.sx,y);c.textBaseline='alphabetic'};
+ for(const h of B){const co=h===cur?'#6ff0c8':h.on?col(h.md):'#3d6aa3';
+  if(st<.02){c.globalAlpha=h.on||h===cur?1:.6;c.fillStyle=co;c.beginPath();c.arc(h.sx,h.sy,h===cur?14:h.no?10.5:h.on?5+Math.min(4,Math.sqrt(h.k.length)):3,0,7);c.fill();if(h.on){c.strokeStyle='#0c2550';c.lineWidth=h===cur?3:1.5;c.stroke()}c.globalAlpha=1;if(h.no)numb(h,h.sy+.5)}
   else{const w=Math.max(h.on?5:3,Math.min(17,V.s*34)),u=Math.max(1.5,V.s*11),z=h.f*u*st,q=w*ct;c.globalAlpha=h.on||h===sel?1:.4;
    c.fillStyle=shade(co,.62);c.beginPath();c.moveTo(h.sx-w,h.sy);c.lineTo(h.sx,h.sy+q);c.lineTo(h.sx,h.sy+q-z);c.lineTo(h.sx-w,h.sy-z);c.fill();
    c.fillStyle=shade(co,.8);c.beginPath();c.moveTo(h.sx+w,h.sy);c.lineTo(h.sx,h.sy+q);c.lineTo(h.sx,h.sy+q-z);c.lineTo(h.sx+w,h.sy-z);c.fill();
    if(h.on||h===sel){c.fillStyle='#ffe08a';const fl=new Set((h.on?h.k:h.t).map(t=>t[1]));fl.forEach(f=>{if(!f)return;const a=(f-.8)*u*st,b=Math.max(1.2,u*st*.6);c.beginPath();c.moveTo(h.sx-w*.85,h.sy+q*.15-a);c.lineTo(h.sx,h.sy+q-a);c.lineTo(h.sx+w*.85,h.sy+q*.15-a);c.lineTo(h.sx+w*.85,h.sy+q*.15-a-b);c.lineTo(h.sx,h.sy+q-a-b);c.lineTo(h.sx-w*.85,h.sy+q*.15-a-b);c.fill()})}
    c.fillStyle=co;c.beginPath();c.moveTo(h.sx-w,h.sy-z);c.lineTo(h.sx,h.sy+q-z);c.lineTo(h.sx+w,h.sy-z);c.lineTo(h.sx,h.sy-q-z);c.fill();c.globalAlpha=1;h.tz=z}}
- const used=[],put=h=>{const y=h.sy-(st>.02?h.tz+12:13),w=h.nm.length*13;if(h!==sel&&used.some(u=>Math.abs(u[0]-h.sx)<(u[2]+w)/2&&Math.abs(u[1]-y)<17))return;used.push([h.sx,y,w]);label(h.nm,Math.max(w/2+4,Math.min(W-w/2-4,h.sx)),y,h===sel?'#6ff0c8':'#fff')};
- if(sel)put(sel);B.filter(h=>h.m&&h.on&&h!==sel).forEach(put);if(V.s>.12)B.filter(h=>h.on&&!h.m&&h!==sel).forEach(put)}
+ const top=h=>h.sy-(st>.02?h.tz||0:0),num=B.filter(h=>h.no);
+ if(st>.02)num.forEach(h=>{c.fillStyle=h===cur?'#6ff0c8':'#fff';c.beginPath();c.arc(h.sx,top(h)-9,9,0,7);c.fill();numb(h,top(h)-8.5)});
+ // 字的優先順序：目前社區 → 它的路 → 候選社區 → 路名 → 其他社區
+ const used=num.map(h=>[h.sx,top(h),20,10]),put=(h,must)=>{const w=h.nm.length*13+4,y=top(h)-(h.no||h===cur?st>.02?24:17:13);const x=Math.max(w/2+4,Math.min(W-w/2-4,h.sx));if(!must&&used.some(u=>Math.abs(u[0]-x)<(u[2]+w)/2&&Math.abs(u[1]-y)<(u[3]||9)+8))return;used.push([x,y-4,w,9]);label(h.nm,x,y,must?'#6ff0c8':'#fff','center',must?15:13)};
+ if(cur){put(cur,1);if(cur.n){const w=cur.a.length*13,x=Math.max(w/2+4,Math.min(W-w/2-4,cur.sx)),y=cur.sy+30;used.push([x,y-4,w,9]);label(cur.a,x,y,'#fff')}}
+ names(on.filter(r=>r.n==(cur&&cur.rd)),cur&&cur.rd,used);
+ B.filter(h=>h.m&&h.on&&h!==cur).forEach(h=>put(h));names(on.filter(r=>r.n!=(cur&&cur.rd)),'',used);if(V.s>.12)B.filter(h=>h.on&&!h.m&&h!==cur).forEach(h=>put(h))}
 new ResizeObserver(()=>{const f=!W;W=cv.clientWidth;HH=cv.clientHeight;const d=Math.min(2,devicePixelRatio||1);cv.width=W*d;cv.height=HH*d;if(f&&H.length)home(1);draw()}).observe(cv);
-const ps=new Map();let mv=0,g0=null,tm=0;const full=()=>$('mapbox').classList.contains('full');
-// 手機：單指留給頁面捲動，兩指移動地圖；全螢幕時單指就能移動
-for(const t of['touchstart','touchmove'])cv.addEventListener(t,e=>{if((e.touches.length>1||full())&&e.cancelable)e.preventDefault()},{passive:false});
+const ps=new Map();let mv=0,g0=null,tm=0;const full=()=>$('mapbox').classList.contains('full'),free=()=>full()||$('mw').classList.contains('pin');
+// 手機：地圖固定在上方或全螢幕時單指移動；還沒固定時單指留給頁面捲動，兩指移動
+for(const t of['touchstart','touchmove'])cv.addEventListener(t,e=>{if((e.touches.length>1||free())&&e.cancelable)e.preventDefault()},{passive:false});
 const tip=()=>{$('tip').classList.add('on');clearTimeout(tm);tm=setTimeout(()=>$('tip').classList.remove('on'),1100)};
 const pan=(dx,dy)=>{const u=dx/V.s,v=-dy/V.s/Math.max(.3,ct);V.x-=u*cr+v*sr;V.y-=-u*sr+v*cr};
 const zoom=k=>{stop();V.s=Math.max(.02,Math.min(.9,V.s*k));dirty()};
 cv.onpointerdown=e=>{stop();cv.setPointerCapture(e.pointerId);ps.set(e.pointerId,[e.offsetX,e.offsetY]);if(ps.size==1)mv=0;g0=null};
 cv.onpointermove=e=>{const o=ps.get(e.pointerId);if(!o)return;const n=[e.offsetX,e.offsetY];mv+=Math.hypot(n[0]-o[0],n[1]-o[1]);
- if(ps.size==1){if(e.pointerType!='touch'||full())pan(n[0]-o[0],n[1]-o[1]);else if(mv>24)tip()}ps.set(e.pointerId,n);
+ if(ps.size==1){if(e.pointerType!='touch'||free())pan(n[0]-o[0],n[1]-o[1]);else if(mv>24)tip()}ps.set(e.pointerId,n);
  if(ps.size==2){const[a,b]=[...ps.values()],g=[Math.hypot(a[0]-b[0],a[1]-b[1]),Math.atan2(b[1]-a[1],b[0]-a[0]),(a[0]+b[0])/2,(a[1]+b[1])/2];if(g0){zoom(g[0]/g0[0]);pan(g[2]-g0[2],g[3]-g0[3]);if(tT){let d=g[1]-g0[1];if(d>3)d-=2*Math.PI;if(d<-3)d+=2*Math.PI;V.r-=d}}g0=g;mv=99}dirty()};
-cv.onpointerup=cv.onpointercancel=e=>{ps.delete(e.pointerId);g0=null;if(e.type=='pointerup'&&mv<8&&!ps.size){let b=null,m=26;H.forEach(h=>{const y=tT?Math.max(0,Math.abs(e.offsetY-h.sy+(h.tz||0)/2)-(h.tz||0)/2):e.offsetY-h.sy,d=Math.hypot(e.offsetX-h.sx,y)+(h.on?0:9);if(d<m){m=d;b=h}});pick(b)}};
-cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015))},{passive:false});
-cv.onkeydown=e=>{stop();const k={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(k){e.preventDefault();pan(...k);dirty()}if(e.key=='+')zoom(1.3);if(e.key=='-')zoom(.77)};
-$('bf').onclick=()=>{const f=$('mapbox').classList.toggle('full');$('bf').setAttribute('aria-pressed',f);document.documentElement.style.overflow=f?'hidden':'';if(f)filt(null);setTimeout(()=>sel||home(),80)};
+cv.onpointerup=cv.onpointercancel=e=>{ps.delete(e.pointerId);g0=null;if(mv>=8&&!ps.size)moved();if(e.type=='pointerup'&&mv<8&&!ps.size){let b=null,m=26;H.forEach(h=>{const y=tT?Math.max(0,Math.abs(e.offsetY-h.sy+(h.tz||0)/2)-(h.tz||0)/2):e.offsetY-h.sy,d=Math.hypot(e.offsetX-h.sx,y)+(h.on?0:9);if(d<m){m=d;b=h}});pick(b)}};
+cv.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(-e.deltaY*.0015));moved()},{passive:false});
+cv.onkeydown=e=>{stop();const k={ArrowLeft:[40,0],ArrowRight:[-40,0],ArrowUp:[0,40],ArrowDown:[0,-40]}[e.key];if(k){e.preventDefault();pan(...k);dirty();moved()}if(e.key=='+'){zoom(1.3);moved()}if(e.key=='-'){zoom(.77);moved()}};
+$('bf').onclick=()=>{const f=$('mapbox').classList.toggle('full');$('bf').setAttribute('aria-pressed',f);document.documentElement.style.overflow=f?'hidden':'';if(f)filt(null);setTimeout(()=>sel||home(),80);onScroll()};
 addEventListener('keydown',e=>{if(e.key=='Escape'){if(full())$('bf').click();else if($('bud').classList.contains('on'))filt(null);else if(sel)pick(null)}});
-$('b3').onclick=()=>{stop();tT=tT?0:58;$('b3').setAttribute('aria-pressed',!!tT);$('br').hidden=!tT;if(tT){V.r=.35}else V.r=0;leg();dirty()};
-$('bi').onclick=()=>zoom(1.45);$('bo').onclick=()=>zoom(.69);$('bh').onclick=home;$('br').onclick=()=>{stop();V.r+=Math.PI/6;dirty()};
-const leg=()=>{$('lg').innerHTML=CO.map((x,i)=>`<span><i style="background:${x}"></i>${i?nf(CB[i-1])+'+':'<1,000'}</span>`).join('');$('lt').textContent=tT?'樓高照總樓層，亮燈的是成交過的樓層。兩指可移動、縮放、旋轉。':'顏色是成交中位總價（萬），圓越大成交越多。'};leg();
+$('b3').onclick=()=>{stop();tT=tT?0:58;$('b3').setAttribute('aria-pressed',!!tT);$('br').hidden=!tT;if(tT){V.r=.35}else V.r=0;leg();dirty();moved()};
+$('bi').onclick=()=>{zoom(1.45);moved()};$('bo').onclick=()=>{zoom(.69);moved()};$('bh').onclick=$('all').onclick=()=>{if(sel){sel=null;detail()}home()};$('br').onclick=()=>{stop();V.r+=Math.PI/6;dirty();moved()};
+$('fol').onclick=()=>{fol=!fol;show=10;list();mark2();dirty()};
+const leg=()=>{$('lg').innerHTML=CO.map((x,i)=>`<span><i style="background:${x}"></i>${i?nf(CB[i-1])+'+':'<1,000'}</span>`).join('');$('lt').textContent=tT?'樓高照總樓層，亮燈的是成交過的樓層。兩指可縮放、旋轉。':'顏色是總價（萬），數字是清單編號'};leg();
 
 $('r1').oninput=e=>{F.lo=Math.min(+e.target.value,F.hi-50);upd()};$('r2').oninput=e=>{F.hi=Math.max(+e.target.value,F.lo+50);upd()};
 $('payb').onclick=()=>{const v=+$('pay').value.replace(/\D/g,'');if(v>5000){F.hi=Math.max(500,Math.min(4000,Math.floor(fromPay(v)/50)*50));F.lo=Math.min(F.lo,F.hi-50);upd()}};
@@ -272,7 +326,7 @@ function parse(s){s=s.replace(/,|，(?=\d{3})/g,'');const f={},say=[];let m;
  const d=DS.filter(x=>s.includes(x.slice(0,2)));if(/東海/.test(s)&&!d.includes('龍井區'))d.push('龍井區');if(d.length)f.ds=d;
  if(/不要車位|不用車位|不限車位/.test(s))f.park=false;else if(/車位/.test(s))f.park=true;
  if(/藍線|捷運/.test(s))f.bl=1;if(m=s.match(/中科\D{0,3}(\d+(?:\.\d+)?)\s*(?:km|公里)/i))f.zk=+m[1];else if(/中科/.test(s))f.zk=5.5;return f}
-function apply(f){const o={...F};const n=(v,a,b)=>Number.isFinite(+v)&&v!==null&&v!==''?Math.max(a,Math.min(b,+v)):null;let v;
+function apply(f){sel=null;const o={...F};const n=(v,a,b)=>Number.isFinite(+v)&&v!==null&&v!==''?Math.max(a,Math.min(b,+v)):null;let v;
  if((v=n(f.lo,400,3950))!=null)o.lo=v;if((v=n(f.hi,450,4000))!=null)o.hi=v;if(o.lo>=o.hi)o.lo=f.lo!=null&&f.hi==null?(o.hi=4000,o.lo):Math.max(400,o.hi-600);
  if(Array.isArray(f.rm)){const r=f.rm.map(Number).filter(x=>[2,3,4].includes(x));if(r.length)o.rm=r}if(Array.isArray(f.ds)){const d=DS.filter(x=>f.ds.includes(x));if(d.length)o.ds=d}
  if((v=n(f.age,0,99))!=null)o.age=v;if((v=n(f.bl,0,20))!=null)o.bl=v;if((v=n(f.zk,0,30))!=null)o.zk=v;if(typeof f.park=='boolean')o.park=f.park;o.fav=o.nw=o.no=false;F=o;upd();home()}
@@ -284,7 +338,7 @@ if(document.fonts)document.fonts.ready.then(dirty);
 // 載入：成交與候選社區在私有庫，用這支裝置的 Token 讀
 (async()=>{let old=[],sv=null;try{tk=localStorage.getItem('gh_token')||'';me=localStorage.getItem('person')=='wife'?'wife':'chang';MK=JSON.parse(localStorage.getItem('hmMK')||'{}');old=JSON.parse(localStorage.getItem('hmFav')||'[]');sv=JSON.parse(localStorage.getItem('hmF')||'null')}catch(e){}
  const g=f=>fetch('https://api.github.com/repos/kko3okk/family-dividend-data/contents/'+f+'?t='+Date.now(),{headers:{Accept:'application/vnd.github.raw+json',Authorization:'Bearer '+tk},cache:'no-store'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json()});
- try{const[d,b,q]=await Promise.all([g('housemap.json'),fetch('base.json?v=1').then(r=>r.json()),g('housing.json').catch(()=>null)]);
+ try{const[d,b,q]=await Promise.all([g('housemap.json'),fetch('base.json?v=1').then(r=>r.json()),g('housing.json').catch(()=>null),fetch('roads.json?v=1').then(r=>r.json()).then(roads).catch(()=>{})]);
   M=b;H=d.homes.filter(h=>h.x!=null);H.forEach((h,i)=>h.i=i);
   if(q){D0.hi=q.budget.max;D0.lo=Math.max(400,Math.round(q.budget.max/100)*50);q.communities.forEach(c=>{const h=H.find(h=>h.m==c.id);if(h){h.n=c.name;h.info={...c,list:c.listings[c.listings.length-1]||{}}}})}
   F={...D0,ds:[...DS],...(sv&&sv.F||{})};if(sv&&sv.sort){sort=sv.sort;$('so').value=sort}LN=d.last_new||0;
