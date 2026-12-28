@@ -108,7 +108,7 @@ ask.innerHTML = `<div class="sh-res" id="shRes"></div><input id="shQ" aria-label
 B.appendChild(ask);
 const IDX = [];
 const reg = (t, sub, fn, more) => IDX.push({ t, sub, fn, key: (t + sub + (more || "")).toLowerCase() });
-Object.keys(PAGE).forEach(m => reg(PAGE[m], "頁面", () => go(m), { fin: "股票 股息 投資", health: "運動 壺鈴 猛健樂", home: "房子 社區 實價登錄", tcg: "寶可夢 卡片 卡牌", travel: "旅行 行程" }[m]));
+Object.keys(PAGE).forEach(m => reg(PAGE[m], "頁面", () => go(m), { fin: "股票 股息 投資", health: "運動 壺鈴 猛健樂", home: "房子 社區 實價登錄", tcg: "寶可夢 卡片 卡牌 小車", travel: "旅行 行程" }[m]));
 reg("球隊", "頁面", () => { location.href = "fantasy/"; }, "fantasy 陣容"); reg("找房地圖", "頁面", () => { location.href = "housemap/"; }); reg("設定", "頁面", () => window.Settings.open(), "token 同步 排程");
 reg("記一筆買進", "財務", () => { go("fin"); $("addBtn").click(); }, "股票 交易");
 (window.Layout.cards || []).forEach(c => reg(c.t, PAGE[c.m] || "健康", () => { go(c.m === "mj" ? "health" : c.m); if (c.m === "mj" || c.m === "health") try { window.MJ.setSub(c.m === "mj" ? "mj" : "kb"); } catch(e){} setTimeout(() => c.hero ? $(c.id).scrollIntoView({ block: "start" }) : window.Layout.open(c.id), 80); }));

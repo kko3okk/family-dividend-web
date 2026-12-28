@@ -123,3 +123,12 @@ body.mode-tcg #traveler{display:none}
 .cg-trx{display:flex;justify-content:space-between;gap:8px;font-size:11px;color:var(--mut);font-variant-numeric:tabular-nums}
 .cg-tr small{display:block;margin-top:6px;font-size:11px;line-height:1.6;color:var(--mut)}
 .cg-wk{margin-top:-1px}
+/* Tomica 查價（12/28，只在首頁） */
+.tm-f input{width:100%;min-height:48px;border:1px solid var(--line);border-radius:14px;background:var(--card2);color:var(--ink);font:inherit;font-size:16px;padding:0 14px}
+.tm-h{font-size:13px;font-weight:500;color:var(--mut);margin:14px 0 8px}
+.tm-s{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tm-s a{display:flex;align-items:center;justify-content:center;min-height:46px;border-radius:14px;background:var(--card2);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none;text-align:center}
+.tm-go{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;margin-top:16px;border-radius:999px;background:var(--ink);color:var(--card);font-size:15px;font-weight:500;text-decoration:none}
+.tm-go svg{width:20px;height:20px}
+.tm-n{font-size:13px;line-height:1.6;color:var(--mut);margin:10px 0 0}
+@media(min-width:960px){#secCgTom{order:2}}

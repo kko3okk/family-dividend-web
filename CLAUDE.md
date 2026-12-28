@@ -136,6 +136,7 @@
 - **實物照片（12/5）**：品項可有 `photo`（例 `photos/bn-1204-hh.jpg`，弟弟自己拍的，不放網路照片）。照片跟 `cards.json` 放在同一個來源的 `photos/`：私人 repo 用 Token 走 API 讀成 blob，捲到附近才讀、不存快取，讀不到留示意圖。記帳加照片時，`photos/` 也要複製到 `family-dividend-data/photos/` 和本 repo 的 `data/photos/`（分享頁用，12/17 Chang 同意公開；推之前確認照片沒有 EXIF／定位、沒拍到人臉或地址）一起推。
 - 金額預設換成台幣顯示（可切 NT$／US$），匯率讀 open.er-api.com、讀不到用備用值；「原價／貴／超過上限」一律用美元依 `rule` 算。預算進度條讀 `funds`。
 - **自動市價（12/24）**：`card_prices.yml` 每天 05:25 跑 `scripts/card_prices.py`，從 TCGCSV（TCGplayer 市價的每日整理）把市價加進 `data/card-prices.json`（一天一筆的歷史）。品名對應的商品編號在 `data/card-price-map.json`，**key 要跟 `cards.json` 的 `name` 完全一樣**；記帳新增或改品名時，順便在這裡補對應（新商品的編號從 TCGCSV 的 `/tcgplayer/<分類>/<系列>/products` 找，寶可夢＝3、Lorcana＝71），推上去會立刻抓一次。不確定是哪個商品就不要對，會繼續用帳本手動填的 `market`。目前沒有自動市價的：Topps NBA Blaster（來源沒有運動卡）、First Partner Illustration Collection（不知道第幾系列）、30th Anniversary Display Box（品名截斷）、Mewtwo 贈品卡。帳本 `cards.json` 不會被改。
+- **Tomica 查價（12/28 Chang 要求）**：卡片「Tomica 查價」（`#secCgTom`，`tomica.js`，樣式在 `cards.css` 最後）。打字直接開蝦皮、露天、Mercari 等賣場的搜尋結果；拍照和比價開 Claude 的「Tomica 查價」頁（artifact，用自己的 Claude 帳號，查過的車存在那邊）。本站不接 AI、不存價格。日本賣場的中文詞對照在 `JA`，搜不到時補詞。分享頁 `collection/` 不放這張卡。
 
 ## Fantasy 陣容助手（12/24）
 

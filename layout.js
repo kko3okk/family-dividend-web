@@ -36,6 +36,7 @@ const SUM = {
   secMap: () => { const v = txt("famDiv"); return v && v !== "–" ? `家庭合計 ${v}` : "存股里程碑地圖"; },
   secHsMap: () => "用總價和距離找社區",
   secHsPre: () => window.Presale ? window.Presale.sum() : "",
+  secCgTom: () => "打字或拍照找在賣的",
   secHBody: () => "今天練到的部位",
   secHMoves: () => "動作圖解與每日目標",
 };
@@ -44,7 +45,7 @@ const CONF = {
   health: { hero: "secHToday", tiles: [["secHBody"],["secHCal"],["secHMoves","g"]] },
   mj:     { hero: "secMJNext", tiles: [["secMJPen"],["secMJLog","p"],["secMJGuide"]] },
   home:   { hero: "secHsOver", tiles: [["secHsMap","v"],["secHsTrade"],["secHsPre"],["secHsList"],["secHsArea"],["secHsLog"]] },
-  tcg:    { hero: "secCgOver", tiles: [["secCgShelf","v"],["secCgLog"],["secCgTodo","y"]] },
+  tcg:    { hero: "secCgOver", tiles: [["secCgShelf","v"],["secCgTom","g"],["secCgLog"],["secCgTodo","y"]] },
   travel: { hero: "secTNext",  tiles: [["secTCal"],["secTLog","v"]] },
 };
 
