@@ -154,6 +154,7 @@ function empty(msg){
 }
 async function render(){
   if (!$("hsOverBox")) return;
+  if (window.Presale) window.Presale.render();   // 預售解約自己讀、自己顯示錯誤
   try {
     await load();
     renderOverview(); renderTrades(); renderArea(); renderListings(); renderLog();
