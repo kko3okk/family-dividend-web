@@ -71,7 +71,7 @@
     var nav = x.el.getAttribute("data-nav"), tr = x.el.querySelector(".transit"), al = x.el.querySelector(".altbox");
     return '<div class="tn-s ' + cls + '"><div class="tn-k">' + k + (x.lab ? "<b>" + esc(x.lab) + "</b>" : "") + '</div><div class="tn-t">' + esc(x.t) + "</div>" +
       '<div class="tn-a">' + (nav ? '<a class="go" href="' + esc(gmap(nav)) + '" target="_blank" rel="noopener">📍 導航</a>' : "") +
-      (cls === "cur" ? '<button type="button" data-act="done">完成 ✓</button>' : "") + "</div>" +
+      (cls === "cur" ? '<button type="button" data-act="done">完成 ✓</button>' : "") + (nav && window.tripGuide ? '<button type="button" data-near="' + day + '" data-near-at="' + esc(nav) + '">附近找</button>' : "") + "</div>" +
       (tr ? "<details><summary>🚇 怎麼去</summary>" + tr.innerHTML + "</details>" : "") + (al ? "<details><summary>🔁 備案</summary>" + al.innerHTML + "</details>" : "") + "</div>";
   }
   var box = null, sig = "", curItem = null, day = 0, timer = null;

@@ -191,7 +191,7 @@ function panel(){
     <div class="cal"><div class="ch"><span>${t.start.slice(0, 4)} 年 ${+t.start.slice(5,7)} 月</span><span>${need ? `${need} 間餐廳要訂` : `${n} 天都排好`}</span></div><div class="dd">${cells}</div>
     <p><b>第 ${i + 1} 天</b>${esc((t.days || [])[i] || "還沒排")}</p>${on(i).map(b => `<p class="bk">${esc(b.time)} ${esc(b.name)}，${b.status === "booked" ? "已訂" : "還沒訂"}</p>`).join("")}</div>
     ${pg[0] ? `<a class="cta" href="${esc(X.fresh(t.path + pg[0].href))}"><span>打開行程</span>${RT}</a>` : ""}
-    <div class="sub">${pg.slice(1).map(q => `<a href="${esc(X.fresh(t.path + q.href))}">${esc(q.label)}</a>`).join("")}<button type="button" data-share="${esc(t.id)}">分享</button></div></div>`;
+    <div class="sub">${pg.slice(1).map(q => `<a href="${esc(X.fresh(t.path + q.href))}">${esc(q.label)}</a>`).join("")}${pg[0] ? `<a href="${esc(X.fresh(t.path + pg[0].href))}#near">附近找</a>` : ""}<button type="button" data-share="${esc(t.id)}">分享</button></div></div>`;
 }
 
 async function render(x){                 // travel.js 每次重畫都會呼叫
